@@ -447,6 +447,7 @@
     var overlay = h('div', { class: 'stage overlay' }); vp.appendChild(overlay);
     S.els.viewport = vp; S.els.stage = stage; S.els.capture = cap; S.els.overlay = overlay; S.prot = null;
     bindPointer(cap);
+    if (teacher && NB.recorder) NB.recorder.mount(top, vp, status);
     loadSpread(spreadId);
   }
 
@@ -455,8 +456,8 @@
     var tabs = S.els.tabs; tabs.innerHTML = '';
     var pick = h('select', { class: 'spreadpick', 'aria-label': 'Notebook pages' });
     (o.spreads || []).forEach(function (sid) {
-      var m = spreadMeta(sid);
-      var opt = h('option', { value: sid }, esc(pagesLabel(m) + (m.title ? ' · ' + m.title : '')));
+      var m = spreadMeta(sid), t = m.title || (NB.spreads[sid] && NB.spreads[sid].title) || '';
+      var opt = h('option', { value: sid }, esc(pagesLabel(m) + (t ? ' · ' + t : '')));
       if (sid === S.spreadId) opt.selected = true;
       pick.appendChild(opt);
     });

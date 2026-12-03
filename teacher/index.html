@@ -250,7 +250,17 @@
     catch (e) { return { error: 'This file has an error in it (' + e.message + '). Ask Claude for a fresh copy.' }; }
     if (!got || !got.id) return { error: 'This doesn\'t look like a notebook page file. Notebook page files are named like Spread_76_77.js.' };
     var nums = (got.pages || []).map(function (p) { return p.num; }).filter(function (n) { return /^\d+$/.test(String(n)); });
-    return { id: String(got.id), code: code, pages: nums, label: String(got.id).replace(/-/g, '–') };
+    return { id: String(got.id), code: code, pages: nums, label: String(got.id).replace(/-/g, '–'), title: spreadTitle(got, code) };
+  }
+  /* The title students see, pulled from the page file: its title: field, or the top comment ("Spread 62–63: Factor by Box Method. …"). */
+  function spreadTitle(got, code) {
+    var t = got && typeof got.title === 'string' ? got.title.trim() : '';
+    if (!t) {
+      var m = String(code).match(/\/\*\s*(?:Spread|Pages?)\s+[\d–\-]+\s*:\s*([^\n]*)/i);
+      if (m) t = m[1].replace(/\*\/.*$/, '').split(/\.\s+(?=[A-Z(])|\.\s*$/)[0].trim();
+    }
+    t = t.replace(/\s+/g, ' ').replace(/[.\s]+$/, '');
+    return /^(page|pages|plain pages|title)?$/i.test(t) ? '' : t;
   }
   function cleanVideoUrl(u) {
     var m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
@@ -572,7 +582,8 @@
     }
     box.innerHTML = '<div class="preview"><dl class="facts"><dt>File</dt><dd>' + esc(d.name) + '</dd><dt>Pages</dt><dd><b>' + esc(d.label) + '</b></dd></dl>' +
       (ex ? '<div class="msg info">These pages are already in the notebook. This <b>replaces</b> them. Ink stays.</div>' : '<div class="msg info">These are <b>new pages</b>.</div>') +
-      '<div class="row2"><div><label class="f" for="pgTitle">Title students see</label><input type="text" id="pgTitle" value="' + esc(ex ? ex.title || '' : '') + '" placeholder="e.g. Quadratic Formula"></div>' +
+      '<div class="row2"><div><label class="f" for="pgTitle">Title students see</label><input type="text" id="pgTitle" value="' + esc(d.title || (ex ? ex.title || '' : '')) + '" placeholder="e.g. Quadratic Formula">' +
+        (d.title ? '<p class="muted" style="margin:4px 0 0;font-size:12px">Filled in from the file.' + (ex && ex.title && ex.title !== d.title ? ' It was “' + esc(ex.title) + '”.' : '') + ' You can change it.</p>' : '') + '</div>' +
       '<div><label class="f" for="pgObj">SLO</label><select id="pgObj">' + sloOptions(c, guessObj) + '</select></div></div>' +
       '<div class="actions"><button class="btn primary" id="pgGo">' + (ex ? 'Replace pages' : 'Add pages') + '</button><button class="btn" id="pgCancel">Cancel</button></div><div id="pgMsg"></div></div>';
     $('#pgCancel').onclick = function () { S.draftPage = null; box.innerHTML = ''; };

@@ -117,7 +117,9 @@
       signedInNotTeacher: !!email && !teacher ? email : ''
     };
     document.title = window.NB_BOOT.config.title;
-    return loadScript('engine.js');
+    return loadScript('engine.js').then(function () {
+      if (teacher) return loadScript('recorder.js').catch(function () {});   // lesson recorder: teacher only
+    });
   }).then(function () {
     var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
     return Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]);
