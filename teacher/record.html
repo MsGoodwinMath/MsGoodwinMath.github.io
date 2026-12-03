@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a lesson · Algebra 3/4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Lexend:wght@400;500;600&display=swap">
+<style>
+  :root { color-scheme: light; --bg:#f3f5f9; --card:#fff; --ink:#1d2433; --muted:#556073; --line:#d9dee8; --soft:#eef1f6;
+          --accent:#2f5d9e; --ok:#1f6b45; --okbg:#e6f4ec; --warn:#8a3b2e; --warnbg:#fbeeea; --rec:#d93a3f; --new:#1f8a52; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.5 "Lexend", system-ui, sans-serif; }
+  a { color: var(--accent); }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #6aa1f0; outline-offset: 2px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.small { height: 30px; padding: 0 10px; font-size: 13px; }
+  .msg { font-size: 14px; padding: 9px 12px; border-radius: 9px; margin: 8px 0; }
+  .msg.ok { background: var(--okbg); color: var(--ok); } .msg.err { background: var(--warnbg); color: var(--warn); } .msg.info { background: #e8eefb; color: #24446f; }
+  .muted { color: var(--muted); }
+
+  /* start screen */
+  .pick { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+  .pick h1 { font-family: "League Spartan", "Lexend", sans-serif; font-size: 34px; line-height: 1.1; margin: 4px 0 6px; }
+  .pick h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  .pick .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .pick ul { list-style: none; padding: 0; margin: 0; }
+  .pick li a { display: flex; gap: 12px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+  .pick li a:hover { background: var(--soft); }
+  .pick li .pg { width: 70px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; background: var(--soft); cursor: pointer; }
+  .drop.over { border-color: var(--accent); }
+
+  /* recorder */
+  #app { height: 100%; }
+  .rec { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .bar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 16px; background: #1e2a3e; color: #eef2f8; }
+  .bar a.back { color: #eef2f8; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .bar .t { flex: 1; min-width: 200px; }
+  .bar .t b { font-family: "League Spartan", "Lexend", sans-serif; font-size: 20px; display: block; line-height: 1.1; }
+  .bar .t small { color: #a9b4c8; font-size: 13px; }
+  .bar .btn { border-color: #3b4a66; background: #2a3852; color: #fff; }
+  .bar .btn.primary { background: #f4c531; border-color: #f4c531; color: #2a2306; }
+  .main { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  .list { overflow-y: auto; background: #fff; border-right: 1px solid var(--line); padding: 8px 6px 30px; }
+  .list h4 { margin: 12px 10px 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .clip { display: flex; gap: 9px; align-items: flex-start; width: 100%; text-align: left; border: 0; background: none; border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.35; }
+  .clip:hover { background: var(--soft); }
+  .clip[aria-current="true"] { background: #e8eefb; box-shadow: inset 3px 0 0 var(--accent); }
+  .clip .dot { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 2px solid #c3cad8; display: grid; place-items: center; font-size: 11px; color: #fff; }
+  .clip.old .dot { border-color: #8d98ad; background: #8d98ad; }
+  .clip.new .dot { border-color: var(--new); background: var(--new); }
+  .clip .tx { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .clip .ed { color: #8a5a00; font-size: 11px; font-weight: 600; }
+  .work { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+  .stage { position: relative; min-height: 0; padding: 12px 16px 0; }
+  .stage iframe { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: block; }
+  .count { position: absolute; inset: 12px 16px 0; display: grid; place-items: center; background: rgba(255,255,255,.55); border-radius: 12px; font-family: "League Spartan", sans-serif; font-size: 120px; color: var(--rec); pointer-events: none; }
+  .desk { padding: 12px 16px 14px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; }
+  .capbox label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .capbox textarea { width: 100%; min-height: 112px; resize: vertical; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 18px; line-height: 1.5; background: #fff; }
+  .capbox.live textarea { border-color: var(--rec); box-shadow: 0 0 0 3px rgba(217,58,63,.15); }
+  .heard { margin-top: 8px; font-size: 14px; background: #fff7e0; border-radius: 9px; padding: 8px 10px; }
+  .side { display: flex; flex-direction: column; gap: 8px; }
+  .big { height: 58px; border-radius: 14px; border: 0; background: var(--rec); color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .big .rd { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .big.on { background: #1d2433; } .big.on .rd { border-radius: 3px; animation: blink 1s infinite; background: var(--rec); }
+  @keyframes blink { 50% { opacity: .3; } }
+  .state { font-size: 13px; color: var(--muted); min-height: 20px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .meter { height: 7px; background: var(--soft); border-radius: 9px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--new); transition: width .06s; }
+  details.set { font-size: 13px; }
+  details.set summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+  details.set label { display: block; margin-top: 6px; }
+  details.set select { width: 100%; border: 1.5px solid var(--line); border-radius: 7px; padding: 4px 6px; }
+  .keys { font-size: 12px; color: var(--muted); }
+  kbd { font: 600 11px "Lexend", sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+  .modal { position: fixed; inset: 0; background: rgba(15,22,35,.5); display: grid; place-items: center; padding: 16px; z-index: 50; }
+  .modal .box { background: #fff; border-radius: 16px; width: min(560px, 100%); padding: 18px 20px; max-height: calc(100vh - 32px); overflow: auto; }
+  .modal h2 { margin: 0 0 8px; font-size: 20px; }
+  .modal label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 3px; }
+  .modal input { width: 100%; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  @media (max-width: 900px) { .main { grid-template-columns: 1fr; } .list { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); } .desk { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="app"><main class="pick"><p class="muted">Loading…</p></main></div>
+<script src="/vendor/firebase-app-compat.js"></script>
+<script src="/vendor/firebase-auth-compat.js"></script>
+<script src="/vendor/firebase-database-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script src="/vendor/webm-muxer.js"></script>
+<script>
+(function () {
+  'use strict';
+  var MAX = 9.5 * 1048576;   // one database value can be 10 MB
+  var app = document.getElementById('app');
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mb(n) { return (n / 1048576).toFixed(1) + ' MB'; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  function secs(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function dec(t) { return t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
+  var params = new URLSearchParams(location.search);
+
+  /* ---------------- sign-in ---------------- */
+  var db = null, auth = null, TEACHERS = (window.NB_TEACHER_EMAILS || []).map(function (e) { return String(e).toLowerCase(); });
+  try { firebase.initializeApp(window.NB_FIREBASE_CONFIG); db = firebase.database(); auth = firebase.auth(); } catch (e) {}
+  if (!auth) { app.innerHTML = '<main class="pick"><div class="msg err">The site couldn\'t connect. Refresh the page.</div></main>'; return; }
+  var started = false;
+  auth.onAuthStateChanged(function (u) {
+    if (started) return;
+    var email = u && u.email ? u.email.toLowerCase() : '';
+    if (TEACHERS.indexOf(email) < 0) {
+      app.innerHTML = '<main class="pick"><span class="muted">Teacher hub</span><h1>Record a lesson</h1><div class="msg info">Sign in on the <a href="./">Teacher hub</a> first, then come back to this page.</div></main>';
+      return;
+    }
+    started = true; boot();
+  });
+
+  /* ---------------- lessons list ---------------- */
+  var LIST = [], DBL = {};
+  function dbGet(path, fallback) { return db.ref(path).once('value').then(function (s) { return s.val(); }, function () { return fallback; }); }
+  function lessonKey(name) {
+    return String(name).replace(/\.html?$/i, '').replace(/^copy of\s+/i, '').replace(/\s*\(\d+\)\s*$/, '').replace(/^\d+[\s._-]*/, '')
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function lessonInfo(text) {
+    var head = text.slice(0, 8000), body = text.slice(0, 200000);
+    var t = head.match(/<title>([^<]*)<\/title>/i), g = head.match(/<meta\s+name=["']lesson-group["']\s+content=["']([^"']+)["']/i);
+    var pm = body.match(/Notes p\. ?(\d+)(?:\s*[–-]\s*(\d+))?/);
+    var parts = [], re = /<section\b[^>]*>/g, m;
+    while ((m = re.exec(body))) {
+      var tag = m[0], at = function (k) { var x = tag.match(new RegExp('data-' + k + '="([^"]*)"')); return x ? dec(x[1]) : ''; };
+      var v = at('view'); if (!v || v === 'tour' || v === 'key') continue;
+      parts.push({ v: v, t: at('title'), p: at('pg') });
+    }
+    var title = t ? dec(t[1].trim()) : '';
+    return { title: title, group: (g && g[1].trim()) || 'More lessons', pages: pm ? (pm[2] ? pm[1] + '–' + pm[2] : pm[1]) : '', parts: parts };
+  }
+  function boot() {
+    app.innerHTML = '<main class="pick"><p class="muted">Loading lessons…</p></main>';
+    Promise.all([
+      fetch('/lessons/lessons.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      dbGet('content/lessons', {})
+    ]).then(function (r) {
+      DBL = r[1] || {};
+      var map = {};
+      (r[0] || []).forEach(function (l) { map[l.slug] = { slug: l.slug, title: l.title, group: l.group, pages: l.pages, file: l.file, spread: l.spread || '', builtIn: true }; });
+      Object.keys(DBL).forEach(function (slug) {
+        var e = DBL[slug] || {}, cur = map[slug] || { slug: slug };
+        if (e.size) { cur.title = e.title || slug; cur.group = e.group; cur.pages = e.pages; cur.db = true; }
+        else { if (e.title) cur.title = e.title; if (e.group) cur.group = e.group; if (e.pages != null) cur.pages = e.pages; }
+        if (e.spread) cur.spread = e.spread;
+        cur.hidden = !!e.hidden;
+        if (cur.title) map[slug] = cur;
+      });
+      LIST = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+        return String(a.group).localeCompare(String(b.group)) || (parseInt(a.pages, 10) || 9999) - (parseInt(b.pages, 10) || 9999);
+      });
+      var want = params.get('lesson');
+      var cur = LIST.filter(function (l) { return l.slug === want; })[0];
+      if (cur) openFromSite(cur); else showPicker(want);
+    });
+  }
+  function showPicker(missing) {
+    var html = '<main class="pick"><a href="./">← Teacher hub</a><h1>Record a lesson</h1>' +
+      '<p class="muted">Pick a lesson, then record each caption in your own voice. When you save, the lesson on the site plays your recordings.</p>' +
+      (missing ? '<div class="msg err">There\'s no lesson called “' + esc(missing) + '”.</div>' : '') +
+      '<div class="card"><b>New lesson file from Claude?</b><p class="muted" style="margin:2px 0 10px">Open the .html file. You can record it, then add it to the site from here.</p>' +
+      '<input type="file" id="file" accept=".html,.htm,text/html" hidden><div class="drop" id="drop" tabindex="0" role="button"><b style="color:var(--accent)">Choose a lesson file</b> or drop it here</div><div id="ferr"></div></div>';
+    var grp = null;
+    LIST.forEach(function (l) {
+      if (l.group !== grp) { if (grp !== null) html += '</ul>'; grp = l.group; html += '<h3>' + esc(grp) + '</h3><ul>'; }
+      html += '<li><a href="?lesson=' + encodeURIComponent(l.slug) + '"><span class="pg">' + (l.pages ? 'p. ' + esc(l.pages) : '') + '</span><span>' + esc(l.title) + (l.hidden ? ' <span class="muted">(hidden)</span>' : '') + '</span></a></li>';
+    });
+    app.innerHTML = html + (grp !== null ? '</ul>' : '') + '</main>';
+    var input = $('#file'), zone = $('#drop');
+    zone.onclick = function () { input.click(); };
+    zone.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
+    input.onchange = function () { if (input.files[0]) openFile(input.files[0]); };
+    zone.ondragover = function (e) { e.preventDefault(); zone.classList.add('over'); };
+    zone.ondragleave = function () { zone.classList.remove('over'); };
+    zone.ondrop = function (e) { e.preventDefault(); zone.classList.remove('over'); if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); };
+  }
+  function openFile(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      var text = String(r.result);
+      var slug = lessonKey(file.name) || 'lesson';
+      var ex = LIST.filter(function (l) { return l.slug === slug; })[0];
+      var info = lessonInfo(text);
+      start({ slug: slug, title: info.title || slug, group: info.group, pages: info.pages, spread: ex ? ex.spread : '', fromFile: file.name, exists: !!ex }, text,
+        function (err) { $('#ferr').innerHTML = '<div class="msg err">' + esc(file.name) + ': ' + esc(err) + '</div>'; });
+    };
+    r.readAsText(file, 'utf-8');
+  }
+  function openFromSite(l) {
+    app.innerHTML = '<main class="pick"><p class="muted">Opening ' + esc(l.title) + '…</p></main>';
+    var p = l.db ? dbGet('content/lessonFiles/' + l.slug, null).then(function (t) { if (!t) throw new Error('missing'); return String(t); })
+      : fetch('/lessons/files/' + (l.file || l.slug + '.html'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('missing'); return r.text(); });
+    p.then(function (text) { start(l, text, function (err) { app.innerHTML = '<main class="pick"><a href="record.html">← All lessons</a><div class="msg err">' + esc(err) + '</div></main>'; }); },
+      function () { app.innerHTML = '<main class="pick"><a href="record.html">← All lessons</a><div class="msg err">That lesson\'s file didn\'t load. Check your internet connection and try again.</div></main>'; });
+  }
+
+  /* ---------------- reading the lesson ---------------- */
+  function jsonBlock(text, id) {
+    var open = '<script type="application/json" id="' + id + '">';
+    var a = text.indexOf(open); if (a < 0) return null;
+    var b = text.indexOf('<\/script>', a + open.length); if (b < 0) return null;
+    return { a: a + open.length, b: b, value: (function () { try { return JSON.parse(text.slice(a + open.length, b)); } catch (e) { return null; } })() };
+  }
+  function safeJson(v) { return JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
+  function readLesson(text) {
+    var s = jsonBlock(text, 'scripts'), a = jsonBlock(text, 'audio'), d = jsonBlock(text, 'durs');
+    if (!s || !s.value || !a || !a.value) return null;
+    var doc = new DOMParser().parseFromString(text, 'text/html');
+    var clips = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('section.slide'), function (sec, si) {
+      if (sec.classList.contains('practice')) return;
+      (sec.getAttribute('data-audio') || '').split(',').filter(Boolean).forEach(function (id, j) {
+        clips.push({ id: id.trim(), slide: si, step: j, title: sec.getAttribute('data-title') || ('Slide ' + (si + 1)), pg: sec.getAttribute('data-pg') || '' });
+      });
+    });
+    Object.keys(s.value).forEach(function (id) { if (!clips.some(function (c) { return c.id === id; })) clips.push({ id: id, slide: -1, step: 0, title: 'Other', pg: '' }); });
+    return { scripts: s.value, audio: a.value, durs: (d && d.value) || {}, clips: clips };
+  }
+
+  /* ---------------- saved takes (kept in this browser until you save) ---------------- */
+  var idb = null;
+  function openDb() {
+    if (idb) return Promise.resolve(idb);
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open('nb-lesson-recorder', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('takes', { keyPath: 'key' }); };
+      r.onsuccess = function () { idb = r.result; res(idb); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function tx(mode, fn) { return openDb().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction('takes', mode), st = t.objectStore('takes'), out = fn(st); t.oncomplete = function () { res(out && out.result); }; t.onerror = function () { rej(t.error); }; }); }); }
+  function putTake(t) { return tx('readwrite', function (st) { st.put(t); }); }
+  function delTake(key) { return tx('readwrite', function (st) { st.delete(key); }); }
+  function allTakes(slug) {
+    return openDb().then(function (d) { return new Promise(function (res) {
+      var out = {}, req = d.transaction('takes').objectStore('takes').openCursor();
+      req.onsuccess = function () { var c = req.result; if (!c) return res(out); if (c.value.slug === slug) out[c.value.id] = c.value; c.continue(); };
+      req.onerror = function () { res(out); };
+    }); }, function () { return {}; });
+  }
+
+  /* ---------------- recorder ---------------- */
+  var L = null, R = { i: 0, state: 'idle', takes: {}, caps: {}, mic: null, actx: null, mr: null, chunks: [], sr: null, heard: '', cdTimer: 0, player: new Audio() };
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SET = { countdown: +(store('rec.cd') || 3), beep: store('rec.beep') !== '0', auto: store('rec.auto') !== '0', listen: store('rec.listen') === '1', mic: store('rec.mic') || '' };
+
+  function start(meta, text, onErr) {
+    var les = readLesson(text);
+    if (!les) return onErr('This doesn\'t look like one of the narrated lesson slideshows (it has no caption list).');
+    L = { meta: meta, text: text, les: les };
+    try { R.caps = JSON.parse(store('rec.caps.' + meta.slug) || '{}') || {}; } catch (e) { R.caps = {}; }
+    allTakes(meta.slug).then(function (t) {
+      R.takes = t;
+      var first = 0; les.clips.some(function (c, j) { if (!R.takes[c.id] && !les.audio[c.id]) { first = j; return true; } });
+      R.i = first;
+      render();
+      openMic();
+    });
+    if (!meta.fromFile) history.replaceState(null, '', '?lesson=' + encodeURIComponent(meta.slug));
+  }
+
+  function render() {
+    var m = L.meta;
+    app.innerHTML = '<div class="rec">' +
+      '<header class="bar"><a class="back" href="record.html">← Lessons</a><div class="t"><b>' + esc(m.title) + '</b><small id="sum"></small></div>' +
+      '<button class="btn" id="dl" type="button">Download file</button><button class="btn primary" id="save" type="button">Save to site</button></header>' +
+      '<div class="main"><nav class="list" id="list" aria-label="Clips"></nav>' +
+      '<div class="work"><div class="stage"><iframe id="pv" title="Slide preview" tabindex="-1"></iframe><div class="count" id="cd" hidden></div></div>' +
+      '<div class="desk"><div class="capbox" id="capbox"><label for="cap"><span id="capLab"></span><span id="capEd"></span></label><textarea id="cap" spellcheck="true"></textarea><div class="heard" id="heard" hidden></div></div>' +
+      '<div class="side"><button class="big" id="go" type="button"><span class="rd"></span><span id="goT">Record</span></button>' +
+      '<div class="meter" aria-hidden="true"><i id="lvl"></i></div><div class="state" id="state" aria-live="polite"></div>' +
+      '<div class="row"><button class="btn small" id="prev" type="button">← Back</button><button class="btn small" id="next" type="button">Next →</button>' +
+      '<button class="btn small" id="play" type="button">▶ Play</button><button class="btn small" id="drop" type="button" hidden>Remove take</button></div>' +
+      '<details class="set"><summary>Settings</summary>' +
+        '<label>Microphone<select id="sMic"><option value="">Default microphone</option></select></label>' +
+        '<label>Countdown<select id="sCd"><option value="0">Off</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option></select></label>' +
+        '<label><input type="checkbox" id="sBeep"> Beep on each count</label>' +
+        '<label><input type="checkbox" id="sAuto"> Go to the next clip after a take</label>' +
+        (SR ? '<label><input type="checkbox" id="sListen"> Write down what I say (to fix captions)</label>' : '') +
+      '</details>' +
+      '<div class="keys"><kbd>Space</kbd> record / stop · <kbd>Esc</kbd> throw out take · <kbd>←</kbd> <kbd>→</kbd> clips · <kbd>P</kbd> play</div></div></div></div></div></div>';
+    buildPreview();
+    renderList();
+    $('#sCd').value = String(SET.countdown); $('#sBeep').checked = SET.beep; $('#sAuto').checked = SET.auto; if ($('#sListen')) $('#sListen').checked = SET.listen;
+    $('#sCd').onchange = function () { SET.countdown = +this.value; store('rec.cd', this.value); };
+    $('#sBeep').onchange = function () { SET.beep = this.checked; store('rec.beep', this.checked ? '1' : '0'); };
+    $('#sAuto').onchange = function () { SET.auto = this.checked; store('rec.auto', this.checked ? '1' : '0'); };
+    if ($('#sListen')) $('#sListen').onchange = function () { SET.listen = this.checked; store('rec.listen', this.checked ? '1' : '0'); };
+    $('#sMic').onchange = function () { SET.mic = this.value; store('rec.mic', this.value); openMic(); };
+    $('#go').onclick = toggle;
+    $('#prev').onclick = function () { go(R.i - 1); };
+    $('#next').onclick = function () { go(R.i + 1); };
+    $('#play').onclick = playCur;
+    $('#drop').onclick = removeTake;
+    $('#cap').oninput = function () {
+      var id = cur().id, v = $('#cap').value;
+      if (v === (L.les.scripts[id] || '')) delete R.caps[id]; else R.caps[id] = v;
+      store('rec.caps.' + L.meta.slug, Object.keys(R.caps).length ? JSON.stringify(R.caps) : null);
+      showEdited(); markClip(R.i); summary();
+    };
+    $('#dl').onclick = download;
+    $('#save').onclick = saveToSite;
+    go(R.i);
+  }
+  function cur() { return L.les.clips[R.i]; }
+  function capOf(id) { return R.caps[id] != null ? R.caps[id] : (L.les.scripts[id] || ''); }
+  function clipClass(c) { return R.takes[c.id] ? 'new' : L.les.audio[c.id] ? 'old' : ''; }
+  function renderList() {
+    var html = '', last = null;
+    L.les.clips.forEach(function (c, j) {
+      if (c.slide !== last) { last = c.slide; html += '<h4>' + esc((c.pg ? c.pg + ' · ' : '') + c.title) + '</h4>'; }
+      html += '<button type="button" class="clip ' + clipClass(c) + '" data-j="' + j + '"' + (j === R.i ? ' aria-current="true"' : '') + '>' + dotHtml(c) +
+        '<span><span class="tx">' + esc(capOf(c.id)) + '</span>' + (R.caps[c.id] != null ? '<span class="ed">Caption edited</span>' : '') + '</span></button>';
+    });
+    var list = $('#list'); list.innerHTML = html;
+    list.onclick = function (e) { var b = e.target.closest('.clip'); if (b && R.state === 'idle') go(+b.dataset.j); };
+    summary();
+  }
+  function dotHtml(c) { var k = clipClass(c); return '<span class="dot" aria-label="' + (k === 'new' ? 'Recorded' : k === 'old' ? 'Has older audio' : 'Not recorded') + '">' + (k ? '✓' : '') + '</span>'; }
+  function markClip(j) {
+    var c = L.les.clips[j], b = document.querySelector('.clip[data-j="' + j + '"]'); if (!b) return;
+    b.className = 'clip ' + clipClass(c);
+    b.innerHTML = dotHtml(c) + '<span><span class="tx">' + esc(capOf(c.id)) + '</span>' + (R.caps[c.id] != null ? '<span class="ed">Caption edited</span>' : '') + '</span>';
+  }
+  function summary() {
+    var n = L.les.clips.length, rec = 0, old = 0;
+    L.les.clips.forEach(function (c) { if (R.takes[c.id]) rec++; else if (L.les.audio[c.id]) old++; });
+    var ed = Object.keys(R.caps).length;
+    $('#sum').textContent = rec + ' of ' + n + ' clips recorded' + (old ? ' · ' + old + ' still use older audio' : '') + (ed ? ' · ' + ed + ' captions edited' : '') + (L.meta.fromFile ? ' · from ' + L.meta.fromFile : '');
+  }
+  function showEdited() {
+    var id = cur().id, ed = $('#capEd');
+    if (R.caps[id] != null) { ed.innerHTML = '<a href="#" id="undoCap">Undo my edit</a>'; $('#undoCap').onclick = function (e) { e.preventDefault(); delete R.caps[id]; store('rec.caps.' + L.meta.slug, Object.keys(R.caps).length ? JSON.stringify(R.caps) : null); $('#cap').value = capOf(id); showEdited(); markClip(R.i); summary(); }; }
+    else ed.innerHTML = '';
+  }
+  function go(j) {
+    if (R.state !== 'idle') return;
+    j = Math.max(0, Math.min(L.les.clips.length - 1, j));
+    R.player.pause();
+    var prevB = document.querySelector('.clip[aria-current]'); if (prevB) prevB.removeAttribute('aria-current');
+    R.i = j;
+    var b = document.querySelector('.clip[data-j="' + j + '"]'); if (b) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); }
+    var c = cur(), sameSlide = L.les.clips.filter(function (x) { return x.slide === c.slide; }).length;
+    $('#capLab').textContent = (c.pg ? c.pg + ' · ' : '') + c.title + (sameSlide > 1 ? ' · part ' + (c.step + 1) + ' of ' + sameSlide : '') + ' · read this:';
+    $('#cap').value = capOf(c.id);
+    $('#heard').hidden = true;
+    showEdited();
+    $('#prev').disabled = j === 0; $('#next').disabled = j === L.les.clips.length - 1;
+    var t = R.takes[c.id];
+    $('#play').disabled = !t && !L.les.audio[c.id];
+    $('#play').textContent = t ? '▶ My take' : '▶ Older audio';
+    $('#drop').hidden = !t;
+    setState(t ? 'Recorded (' + t.dur.toFixed(1) + ' s). Press Space to record again.' : L.les.audio[c.id] ? 'Has older audio. Press Space to record your own.' : 'Press Space to record.');
+    preview(c);
+  }
+  function setState(t) { $('#state').textContent = t; }
+
+  /* slide preview: the lesson's own page, showing this clip's step */
+  var pvReady = false, pvQueue = null;
+  function buildPreview() {
+    var html = L.text, s = html.indexOf("JSON.parse($('#scripts')");
+    if (s >= 0) { var a = html.lastIndexOf('<script>', s), b = html.indexOf('<\/script>', s); if (a >= 0 && b > a) html = html.slice(0, a) + html.slice(b + 9); }
+    var css = '<style>header,footer,.menu,.scrim,.bigplay,#bigPlay{display:none!important}.app{display:block!important;height:auto!important}.body{display:block!important;overflow:visible!important}main{overflow:visible!important;padding:18px!important}html,body{height:auto!important;overflow-x:hidden}[data-s]{transition:none!important}.slide [data-s].on.write{animation:none!important}</style>';
+    var js = '<script>(function(){var slides=[].slice.call(document.querySelectorAll(".slide")),page=document.getElementById("page");' +
+      'document.querySelectorAll(".m").forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=[];while(w.nextNode())n.push(w.currentNode);n.forEach(function(t){if(!/[xy]/.test(t.nodeValue))return;var f=document.createDocumentFragment();t.nodeValue.split(/((?<![A-Za-z])[xy](?![A-Za-z]))/).forEach(function(p){if(p==="x"||p==="y"){var i=document.createElement("i");i.textContent=p;f.appendChild(i)}else if(p)f.appendChild(document.createTextNode(p))});t.parentNode.replaceChild(f,t)})});' +
+      'function fit(){if(!page)return;page.style.zoom=1;var need=page.offsetHeight+40,h=innerHeight;if(need>h)page.style.zoom=Math.max(.45,Math.floor(h/need*98)/100)}' +
+      'addEventListener("resize",fit);' +
+      'addEventListener("message",function(e){var d=e.data||{};if(d.t!=="show")return;slides.forEach(function(s,j){s.classList.toggle("cur",j===d.slide)});var s=slides[d.slide];if(!s)return;if(page)page.dataset.pg=s.dataset.pg||"";' +
+      's.querySelectorAll("[data-s]").forEach(function(el){var n=+el.dataset.s;el.classList.toggle("on",n<=d.k);el.classList.toggle("now",n===d.k&&d.k>0);el.classList.toggle("past",d.k>0&&n<d.k)});' +
+      's.querySelectorAll("[data-cue]").forEach(function(el){el.classList.remove("cuewait");el.classList.add("on")});scrollTo(0,0);fit()});' +
+      'parent.postMessage({t:"pvready"},"*")})();<\/script>';
+    html = html.replace(/<\/head>/i, css + '</head>').replace(/<\/body>(?![\s\S]*<\/body>)/i, js + '</body>');
+    pvReady = false;
+    $('#pv').srcdoc = html;
+  }
+  window.addEventListener('message', function (e) { if (e.data && e.data.t === 'pvready') { pvReady = true; if (pvQueue) sendPv(pvQueue); } });
+  function preview(c) { pvQueue = c; if (pvReady) sendPv(c); }
+  function sendPv(c) { var f = $('#pv'); if (f && f.contentWindow && c.slide >= 0) f.contentWindow.postMessage({ t: 'show', slide: c.slide, k: c.step }, '*'); }
+
+  /* microphone */
+  function openMic() {
+    if (R.mic) R.mic.getTracks().forEach(function (t) { t.stop(); });
+    R.mic = null;
+    var c = { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 };
+    if (SET.mic) c.deviceId = { exact: SET.mic };
+    navigator.mediaDevices.getUserMedia({ audio: c }).then(function (s) {
+      R.mic = s; meter(); fillMics();
+    }, function (err) {
+      if (SET.mic) { SET.mic = ''; store('rec.mic', null); return openMic(); }
+      setState(/NotAllowed|Permission/i.test(err && err.name) ? 'The mic is blocked. Select the icon at the left of the address bar, allow Microphone, then refresh.' : 'No microphone found. Plug one in, then refresh.');
+    });
+  }
+  function fillMics() {
+    var sel = $('#sMic'); if (!sel) return;
+    navigator.mediaDevices.enumerateDevices().then(function (list) {
+      sel.innerHTML = '<option value="">Default microphone</option>' + list.filter(function (d) { return d.kind === 'audioinput' && d.deviceId !== 'default' && d.deviceId !== 'communications'; })
+        .map(function (d, i) { return '<option value="' + esc(d.deviceId) + '"' + (d.deviceId === SET.mic ? ' selected' : '') + '>' + esc(d.label || 'Microphone ' + (i + 1)) + '</option>'; }).join('');
+    });
+  }
+  function actx() { if (!R.actx) R.actx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }); if (R.actx.state === 'suspended') R.actx.resume(); return R.actx; }
+  var meterRaf = 0;
+  function meter() {
+    try {
+      var an = actx().createAnalyser(); an.fftSize = 1024; actx().createMediaStreamSource(R.mic).connect(an);
+      var buf = new Uint8Array(an.fftSize);
+      cancelAnimationFrame(meterRaf);
+      (function loop() { an.getByteTimeDomainData(buf); var p = 0; for (var i = 0; i < buf.length; i++) p = Math.max(p, Math.abs(buf[i] - 128)); var el = $('#lvl'); if (el) el.style.width = Math.min(100, p / 64 * 100) + '%'; meterRaf = requestAnimationFrame(loop); })();
+    } catch (e) {}
+  }
+  function beep(f, ms) {
+    if (!SET.beep) return;
+    try { var a = actx(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(0.18, a.currentTime + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + ms / 1000); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + ms / 1000 + 0.02); } catch (e) {}
+  }
+
+  /* record / stop */
+  function toggle() {
+    if (R.state === 'idle') countdown();
+    else if (R.state === 'countdown') cancelCountdown();
+    else if (R.state === 'recording') stopRec(true);
+  }
+  function countdown() {
+    if (!R.mic) { openMic(); setState('Waiting for the microphone…'); return; }
+    R.player.pause(); $('#cap').blur();
+    var n = SET.countdown;
+    if (!n) return startRec();
+    R.state = 'countdown'; $('#goT').textContent = 'Cancel';
+    var cd = $('#cd'); cd.hidden = false; cd.textContent = n; beep(660, 120);
+    setState('Get ready…');
+    R.cdTimer = setInterval(function () {
+      n--;
+      if (n > 0) { cd.textContent = n; beep(660, 120); return; }
+      clearInterval(R.cdTimer); cd.hidden = true; startRec();
+    }, 1000);
+  }
+  function cancelCountdown() { clearInterval(R.cdTimer); $('#cd').hidden = true; R.state = 'idle'; uiIdle(); setState('Canceled.'); }
+  function pickMime() {
+    var l = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'];
+    for (var i = 0; i < l.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported(l[i])) return l[i];
+    return '';
+  }
+  function startRec() {
+    R.state = 'recording'; R.chunks = []; R.heard = '';
+    var mime = pickMime();
+    R.mr = new MediaRecorder(R.mic, mime ? { mimeType: mime, audioBitsPerSecond: 64000 } : {});
+    R.mr.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
+    R.mr.start(250);
+    $('#go').classList.add('on'); $('#goT').textContent = 'Stop'; $('#capbox').classList.add('live');
+    setState('Recording… press Space when you finish.');
+    if (SET.listen && SR) listen();
+  }
+  function uiIdle() { $('#go').classList.remove('on'); $('#goT').textContent = 'Record'; $('#capbox').classList.remove('live'); }
+  function stopRec(keep) {
+    var mr = R.mr, c = cur(); R.mr = null;
+    if (R.sr) { try { R.sr.stop(); } catch (e) {} }
+    R.state = keep ? 'busy' : 'idle'; uiIdle();
+    if (!mr) return;
+    mr.onstop = function () {
+      if (!keep) { setState('Take thrown out.'); return; }
+      setState('Saving take…');
+      var raw = new Blob(R.chunks, { type: (mr.mimeType || 'audio/webm').split(';')[0] });
+      setTimeout(function () {   // let the last speech-to-text result arrive
+        processTake(raw, mr.mimeType || 'audio/webm').then(function (t) {
+          t.key = L.meta.slug + '|' + c.id; t.slug = L.meta.slug; t.id = c.id; t.at = Date.now();
+          return putTake(t).then(function () { return t; }, function () { return t; });
+        }).then(function (t) {
+          R.takes[c.id] = t; R.state = 'idle';
+          markClip(L.les.clips.indexOf(c)); summary();
+          var heard = R.heard.trim(), mismatch = heard && similarity(heard, capOf(c.id)) < 0.85;
+          if (t.silent) { go(L.les.clips.indexOf(c)); setState('That take was silent. Check the mic and record again.'); return; }
+          if (mismatch) { go(L.les.clips.indexOf(c)); showHeard(c.id, heard); setState('Saved (' + t.dur.toFixed(1) + ' s). What you said doesn\'t quite match the caption.'); return; }
+          if (SET.auto && R.i < L.les.clips.length - 1) { go(R.i + 1); setState('Saved the last take (' + t.dur.toFixed(1) + ' s). Press Space to record this one.'); }
+          else go(R.i);
+        }).catch(function (err) { R.state = 'idle'; setState('That take didn\'t save: ' + (err && err.message || err)); });
+      }, SET.listen && SR ? 700 : 0);
+    };
+    mr.stop();
+  }
+
+  /* speech to text: helps fix captions so they match what you said */
+  function listen() {
+    var sr = R.sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = false;
+    sr.onresult = function (e) { for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) R.heard += ' ' + e.results[i][0].transcript; };
+    sr.onerror = function () {};
+    try { sr.start(); } catch (e) {}
+  }
+  function words(s) { return String(s).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean); }
+  function similarity(a, b) {
+    var A = words(a), B = words(b); if (!A.length || !B.length) return 1;
+    var m = A.map(function () { return 0; }), prev = new Array(B.length + 1).fill(0);   // longest common subsequence of words
+    for (var i = 1; i <= A.length; i++) { var row = [0]; for (var j = 1; j <= B.length; j++) row[j] = A[i - 1] === B[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], row[j - 1]); prev = row; }
+    return prev[B.length] / Math.max(A.length, B.length);
+  }
+  function showHeard(id, heard) {
+    var h = $('#heard'); h.hidden = false;
+    h.innerHTML = '<b>Heard:</b> ' + esc(heard) + '<div class="row" style="margin-top:6px"><button class="btn small" id="useHeard" type="button">Use as caption</button><button class="btn small" id="keepCap" type="button">Keep the caption</button></div>';
+    $('#useHeard').onclick = function () {
+      var t = heard.charAt(0).toUpperCase() + heard.slice(1); if (!/[.!?]$/.test(t)) t += '.';
+      $('#cap').value = t; $('#cap').dispatchEvent(new Event('input')); h.hidden = true; $('#cap').focus();
+    };
+    $('#keepCap').onclick = function () { h.hidden = true; };
+  }
+
+  /* trim the silence at the start and end, even out the volume, and compress (Opus) */
+  function processTake(blob, mime) {
+    return blob.arrayBuffer().then(function (ab) { return actx().decodeAudioData(ab); }).then(function (buf) {
+      var sr = buf.sampleRate, n = buf.length, ch = buf.numberOfChannels, x = new Float32Array(n);
+      for (var c = 0; c < ch; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) x[i] += d[i] / ch; }
+      var win = Math.round(sr * 0.02), thr = 0.012, first = -1, last = -1, peak = 0;
+      for (var w = 0; w + win <= n; w += win) {
+        var s = 0; for (var k = w; k < w + win; k++) s += x[k] * x[k];
+        var rms = Math.sqrt(s / win);
+        if (rms > thr) { if (first < 0) first = w; last = w + win; }
+      }
+      if (first < 0) return { blob: blob, mime: mime, dur: buf.duration, silent: true };
+      var a = Math.max(0, first - Math.round(sr * 0.12)), b = Math.min(n, last + Math.round(sr * 0.3));
+      var cut = x.slice(a, b);
+      for (i = 0; i < cut.length; i++) peak = Math.max(peak, Math.abs(cut[i]));
+      var gain = peak > 0 ? Math.min(3, 0.89 / peak) : 1;
+      if (gain > 1.05 || gain < 0.95) for (i = 0; i < cut.length; i++) cut[i] *= gain;
+      var dur = cut.length / sr;
+      return encodeOpus(cut, sr).then(function (out) { return { blob: out, mime: 'audio/webm;codecs=opus', dur: dur }; },
+        function () { return { blob: blob, mime: mime, dur: buf.duration }; });   // older browser: keep the take as recorded
+    });
+  }
+  function encodeOpus(samples, sr) {
+    if (!window.AudioEncoder || !window.WebMMuxer || sr !== 48000) return Promise.reject(new Error('no encoder'));
+    var muxer = new WebMMuxer.Muxer({ target: new WebMMuxer.ArrayBufferTarget(), audio: { codec: 'A_OPUS', sampleRate: 48000, numberOfChannels: 1 } });
+    var failed = null;
+    var enc = new AudioEncoder({ output: function (chunk, meta) { muxer.addAudioChunk(chunk, meta); }, error: function (e) { failed = e; } });
+    enc.configure({ codec: 'opus', sampleRate: 48000, numberOfChannels: 1, bitrate: 40000 });
+    var step = 48000 / 2;
+    for (var i = 0; i < samples.length; i += step) {
+      var part = samples.slice(i, Math.min(samples.length, i + step));
+      var ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: part.length, numberOfChannels: 1, timestamp: Math.round(i / 48 * 1000), data: part });
+      enc.encode(ad); ad.close();
+    }
+    return enc.flush().then(function () {
+      if (failed) throw failed;
+      enc.close(); muxer.finalize();
+      return new Blob([muxer.target.buffer], { type: 'audio/webm' });
+    });
+  }
+
+  function playCur() {
+    if (R.state !== 'idle') return;
+    var c = cur(), t = R.takes[c.id];
+    if (!R.player.paused) { R.player.pause(); return; }
+    if (R.player.dataset.url) { URL.revokeObjectURL(R.player.dataset.url); delete R.player.dataset.url; }
+    if (t) { var u = URL.createObjectURL(t.blob); R.player.dataset.url = u; R.player.src = u; }
+    else if (L.les.audio[c.id]) R.player.src = L.les.audio[c.id];
+    else return;
+    R.player.play().catch(function () {});
+  }
+  function removeTake() {
+    var c = cur(); if (!R.takes[c.id] || !confirm('Remove your take for this clip?')) return;
+    delTake(L.meta.slug + '|' + c.id).catch(function () {});
+    delete R.takes[c.id]; markClip(R.i); summary(); go(R.i);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!L || !$('#go')) return;
+    var inField = e.target && /input|textarea|select/i.test(e.target.tagName);
+    if (e.key === 'Escape') {
+      if (R.state === 'countdown') { cancelCountdown(); e.preventDefault(); }
+      else if (R.state === 'recording') { stopRec(false); e.preventDefault(); }
+      else if (inField) e.target.blur();
+      return;
+    }
+    if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ') { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(R.i + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(R.i - 1); }
+    else if (e.key === 'p' || e.key === 'P') playCur();
+  });
+  window.addEventListener('beforeunload', function (e) { if (R.state === 'recording' || R.state === 'busy') { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------------- building the finished lesson ---------------- */
+  function toDataUrl(blob, mime) {
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).replace(/^data:[^;,]*/, 'data:' + mime)); }; r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  function buildLesson() {
+    var les = L.les, ids = Object.keys(R.takes);
+    return Promise.all(ids.map(function (id) { return toDataUrl(R.takes[id].blob, R.takes[id].mime); })).then(function (urls) {
+      var scripts = {}, audio = {}, durs = {}, ratio = {};
+      Object.keys(les.scripts).forEach(function (id) { scripts[id] = capOf(id); });
+      Object.keys(les.audio).forEach(function (id) { audio[id] = les.audio[id]; });
+      Object.keys(les.durs).forEach(function (id) { durs[id] = les.durs[id]; });
+      ids.forEach(function (id, j) {
+        var nd = Math.round(R.takes[id].dur * 100) / 100;
+        var od = les.durs[id] || Math.max(2.5, (les.scripts[id] || '').split(/\s+/).length / 2.6 + 0.6);
+        ratio[id] = nd / od;
+        audio[id] = urls[j]; durs[id] = nd;
+      });
+      var text = L.text;
+      [['scripts', scripts], ['audio', audio], ['durs', durs]].forEach(function (p) {
+        var b = jsonBlock(text, p[0]);
+        if (b) text = text.slice(0, b.a) + safeJson(p[1]) + text.slice(b.b);
+        else if (p[0] === 'durs') { var a = jsonBlock(text, 'audio'); text = text.slice(0, a.b + 9) + '\n<script type="application/json" id="durs">' + safeJson(p[1]) + '<\/script>' + text.slice(a.b + 9); }
+      });
+      // words that appear partway through a clip: move them to the same spot in the new recording
+      text = text.replace(/data-cue="([^"@]+)@([\d.]+)"/g, function (m, id, t) {
+        if (!ratio[id]) return m;
+        return 'data-cue="' + id + '@' + (Math.round(+t * ratio[id] * 100) / 100) + '"';
+      });
+      return text;
+    });
+  }
+  function fileName() { return L.meta.fromFile || (L.meta.slug + '.html'); }
+  function download() {
+    var b = $('#dl'); b.disabled = true;
+    buildLesson().then(function (text) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/html' })); a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      b.disabled = false;
+    }, function (err) { b.disabled = false; alert('The file couldn\'t be made: ' + (err && err.message || err)); });
+  }
+  function saveToSite() {
+    if (R.state !== 'idle') return;
+    var m = L.meta, missing = L.les.clips.filter(function (c) { return !R.takes[c.id] && !L.les.audio[c.id]; }).length;
+    var wrap = document.createElement('div'); wrap.className = 'modal';
+    wrap.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="svT"><h2 id="svT">Save to site</h2>' +
+      (m.fromFile ? '<p class="muted">' + (m.exists ? 'This <b>replaces</b> the lesson with this link name.' : 'This adds a <b>new lesson</b>.') + '</p>' +
+        '<label for="svSlug">Link name</label><input id="svSlug" value="' + esc(m.slug) + '">' +
+        '<label for="svTitle">Title students see</label><input id="svTitle" value="' + esc(m.title) + '">' +
+        '<label for="svGroup">SLO group</label><input id="svGroup" value="' + esc(m.group || '') + '">' +
+        '<label for="svPages">Notebook pages</label><input id="svPages" value="' + esc(m.pages || '') + '">'
+        : '<p>Students will hear your recordings in <b>' + esc(m.title) + '</b> as soon as it saves.</p>') +
+      (missing ? '<div class="msg info">' + missing + ' clip' + (missing === 1 ? ' has' : 's have') + ' no audio yet. They\'ll play silently with captions until you record them.</div>' : '') +
+      '<div id="svMsg"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="svNo" type="button">Cancel</button><button class="btn primary" id="svGo" type="button">Save</button></div></div>';
+    document.body.appendChild(wrap);
+    $('#svNo').onclick = function () { wrap.remove(); };
+    $('#svGo').focus();
+    $('#svGo').onclick = function () {
+      var slug = m.slug, title = m.title, group = m.group, pages = m.pages;
+      if (m.fromFile) {
+        slug = $('#svSlug').value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+        title = $('#svTitle').value.trim(); group = $('#svGroup').value.trim() || 'More lessons'; pages = $('#svPages').value.trim();
+        if (!slug || !title) { $('#svMsg').innerHTML = '<div class="msg err">Give it a link name and a title.</div>'; return; }
+      }
+      var go = $('#svGo'); go.disabled = true; go.textContent = 'Building…';
+      buildLesson().then(function (text) {
+        if (text.length > MAX) throw new Error('The lesson is ' + mb(text.length) + ' with your audio. The limit is 9.5 MB. Download the file and send it to Claude to shrink.');
+        go.textContent = 'Uploading ' + mb(text.length) + '…';
+        var info = lessonInfo(text);
+        return db.ref('content/lessonFiles/' + slug).set(text).then(function () {
+          var e = { title: title, group: group || info.group, pages: pages || '', parts: info.parts, size: text.length, file: fileName(), updated: firebase.database.ServerValue.TIMESTAMP, override: null };
+          if (m.spread) e.spread = m.spread;
+          return db.ref('content/lessons/' + slug).update(e);
+        }).then(function () { return text; });
+      }).then(function (text) {
+        // the takes are in the lesson now
+        store('rec.caps.' + m.slug, null);
+        return Promise.all(Object.keys(R.takes).map(function (id) { return delTake(m.slug + '|' + id).catch(function () {}); })).then(function () { return text; });
+      }).then(function (text) {
+        var link = location.origin + '/lessons/?lesson=' + slug;
+        wrap.querySelector('.box').innerHTML = '<h2>Saved</h2><p>Students hear your voice in <b>' + esc(title) + '</b> now.</p><p><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></p>' +
+          '<div class="row" style="justify-content:flex-end"><a class="btn" href="./">Teacher hub</a><button class="btn primary" id="svDone" type="button">Keep recording</button></div>';
+        $('#svDone').onclick = function () {
+          wrap.remove();
+          var meta = { slug: slug, title: title, group: group, pages: pages, spread: m.spread, db: true };
+          history.replaceState(null, '', '?lesson=' + encodeURIComponent(slug));
+          start(meta, text, function () {});
+        };
+      }).catch(function (err) {
+        go.disabled = false; go.textContent = 'Save';
+        $('#svMsg').innerHTML = '<div class="msg err">' + esc(/permission/i.test(String(err && err.message)) ? 'Only the teacher account can save. Sign in on the Teacher hub, then try again.' : (err && err.message || err)) + '</div>';
+      });
+    };
+  }
+})();
+</script>
+</body>
+</html>

@@ -447,7 +447,6 @@
     var overlay = h('div', { class: 'stage overlay' }); vp.appendChild(overlay);
     S.els.viewport = vp; S.els.stage = stage; S.els.capture = cap; S.els.overlay = overlay; S.prot = null;
     bindPointer(cap);
-    if (teacher && NB.recorder) NB.recorder.mount(top, vp, status);
     loadSpread(spreadId);
   }
 

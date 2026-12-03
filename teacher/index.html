@@ -322,6 +322,7 @@
     var html = '<section class="card" id="lessonForm"><h2>Add or replace a lesson</h2>' +
       '<p class="muted">Pick the lesson\'s <b>.html</b> file. You can change its title, SLO and which notebook card it shows on before uploading. If a lesson already uses that link name, the new file replaces it and the link stays the same.</p>' +
       dropZone('les', '.html,.htm,text/html', '<b>Choose a lesson file</b> or drop it here') +
+      '<p class="muted" style="margin-top:10px">To record your voice for a lesson, select <b>Record</b> next to it below, or <a href="record.html">record a new lesson file</a>.</p>' +
       '<div id="lesPrev"></div></section>';
     html += '<section class="card"><h2>All lessons</h2><p class="note">“Uploaded” lessons came from this hub. “Built in” lessons came with the site.</p>';
     var grp = null;
@@ -335,6 +336,7 @@
           (l.uploaded ? '<span class="badge mine">Uploaded ' + esc(when(l.uploaded)) + '</span>' : l.edited ? '<span class="badge mine">Edited</span>' : '<span class="badge">Built in</span>') + '</td>' +
         '<td class="acts"><a class="btn small" href="' + esc(link) + '" target="_blank" rel="noopener">Open ↗</a>' +
           '<button class="btn small" data-copy="' + esc(link) + '">Copy link</button>' +
+          '<a class="btn small" href="record.html?lesson=' + encodeURIComponent(l.slug) + '">Record</a>' +
           '<button class="btn small" data-ledit="' + esc(l.slug) + '">Edit</button>' +
           '<button class="btn small" data-replace="' + esc(l.slug) + '">Replace</button>' +
           '<button class="btn small" data-hide="' + esc(l.slug) + '">' + (l.hidden ? 'Show' : 'Hide') + '</button>' +
