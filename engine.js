@@ -119,6 +119,10 @@
   function pagesLabel(m) { var l = String(m.label == null ? '' : m.label); return /^\d/.test(l) ? (/[–-]/.test(l) ? 'pp. ' : 'p. ') + l : l; }
   function isSlo(o) { return !!(o && o.unit && /^\d+(\.\d+)*$/.test(String(o.id))); }
   function periodById(id) { return periods().filter(function (p) { return p.id === id; })[0]; }
+  /* each period gets its own color so it's obvious which class's notes are open (override with "color" in notebook-config.json) */
+  var PERIOD_COLORS = ['#f59ac0', '#bba5f6', '#6fd0ea', '#8fe0b0', '#ffc857', '#ffb38a'];
+  function periodColor(id) { var p = periodById(id); if (p && p.color) return p.color; var i = periods().indexOf(p); return PERIOD_COLORS[(i < 0 ? 0 : i) % PERIOD_COLORS.length]; }
+  function periodName(id) { return (periodById(id) || {}).name || ''; }
   function spreadMeta(id) { return (CFG.spreads || []).filter(function (s) { return s.id === id; })[0] || { id: id, label: id }; }
 
   function setUrl() {
@@ -359,17 +363,29 @@
     back.addEventListener('click', function () { flushNow(); if (S.objective) { S.hubOpen = true; S.hubObj = S.objective; var ob = objectives().filter(function (o) { return o.id === S.objective; })[0]; if (ob) S.hubUnit = ob.unit || ''; } S.spreadId = null; S.objective = null; setUrl(); renderLanding(); window.scrollTo(0, 0); });
     top.appendChild(back);
 
-    var ctx = h('div', { class: 'ctx' });
-    var pLine = h('div', { class: 'p' });
+    /* class period: big color-coded switch for the teacher, a colored pill for students */
+    var pbox = h('div', { class: 'periodbox' });
     if (teacher) {
-      var sel = h('select', { 'aria-label': 'Class period' });
-      periods().forEach(function (p) { var o = h('option', { value: p.id }, esc(p.name)); if (p.id === S.period) o.selected = true; sel.appendChild(o); });
-      sel.addEventListener('change', function () { flushNow(); S.period = sel.value; store('nb.period', S.period); loadSpread(S.spreadId); });
-      pLine.appendChild(sel);
+      pbox.innerHTML = '<span class="lbl" id="pboxLbl">Writing in</span>';
+      var pseg = h('div', { class: 'pseg', role: 'group', 'aria-labelledby': 'pboxLbl' });
+      periods().forEach(function (p) {
+        var b = h('button', { type: 'button', 'data-pid': p.id, 'aria-pressed': String(p.id === S.period), title: p.name, 'aria-label': p.name }, esc(p.short || p.name));
+        b.style.setProperty('--pc', periodColor(p.id));
+        b.addEventListener('click', function () {
+          if (p.id === S.period) { flashPeriod(); return; }
+          flushNow(); S.period = p.id; store('nb.period', S.period);
+          paintPeriod(); loadSpread(S.spreadId); flashPeriod();
+        });
+        pseg.appendChild(b);
+      });
+      pbox.appendChild(pseg);
     } else {
-      pLine.textContent = (periodById(S.period) || {}).name || '';
+      pbox.appendChild(h('span', { class: 'ppill' }));
     }
-    ctx.appendChild(pLine);
+    top.appendChild(pbox);
+    S.els.pbox = pbox;
+
+    var ctx = h('div', { class: 'ctx' });
     var ob = objById(objId) || {}, olabel = (isSlo(ob) ? 'SLO ' + ob.id + ' · ' : '') + (ob.name || '');
     var unit = (CFG.units || []).filter(function (u) { return u.id === ob.unit; })[0];
     if (unit && unit.color) root.style.setProperty('--unit', unit.color);
@@ -440,14 +456,41 @@
     navPrev.addEventListener('click', function () { goPage(-1); });
     navNext.addEventListener('click', function () { goPage(1); });
     vp.appendChild(backBtn); vp.appendChild(navPrev); vp.appendChild(navNext);
+    var pbadge = h('div', { class: 'period-badge', 'aria-hidden': 'true' });
+    vp.appendChild(pbadge); S.els.pbadge = pbadge;
     S.els.backBtn = backBtn; S.els.navPrev = navPrev; S.els.navNext = navNext;
     body.appendChild(vp);
     root.appendChild(body);
     app.appendChild(root);
     var overlay = h('div', { class: 'stage overlay' }); vp.appendChild(overlay);
     S.els.viewport = vp; S.els.stage = stage; S.els.capture = cap; S.els.overlay = overlay; S.prot = null;
+    S.els.root = root;
     bindPointer(cap);
+    paintPeriod();
     loadSpread(spreadId);
+    if (teacher) flashPeriod();
+  }
+
+  /* color the notebook frame, badge, and buttons for the open period */
+  function paintPeriod() {
+    var name = periodName(S.period) || 'No period';
+    if (S.els.root) S.els.root.style.setProperty('--period', periodColor(S.period));
+    if (S.els.pbadge) S.els.pbadge.textContent = name;
+    var pb = S.els.pbox;
+    if (pb) {
+      pb.querySelectorAll('[data-pid]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pid') === S.period)); });
+      var pill = pb.querySelector('.ppill'); if (pill) pill.textContent = name;
+    }
+  }
+  /* big "Writing in Period 3" card for a moment when the notebook opens or the period changes */
+  var flashTimer;
+  function flashPeriod() {
+    var vp = S.els.viewport; if (!vp) return;
+    var old = vp.querySelector('.period-flash'); if (old) old.remove();
+    clearTimeout(flashTimer);
+    var f = h('div', { class: 'period-flash', role: 'status' }, '<span class="small">Writing in</span><span class="big">' + esc(periodName(S.period)) + '</span>');
+    vp.appendChild(f);
+    flashTimer = setTimeout(function () { f.classList.add('out'); setTimeout(function () { f.remove(); }, 400); }, 1400);
   }
 
   function renderTabs() {

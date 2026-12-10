@@ -384,6 +384,23 @@ button.chip:hover{border-color:var(--muted)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.sel{pointer-events:auto;user-select:all}
 
+/* ---------- Class period: color-coded so it's obvious which class's notes are open ---------- */
+.periodbox{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.periodbox .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--chrome-muted);line-height:1.1;max-width:5em}
+.pseg{display:inline-flex;background:var(--chrome-2);border-radius:10px;padding:3px;gap:3px}
+.pseg button{border:2px solid transparent;background:transparent;color:var(--chrome-muted);font-family:var(--font-display);font-weight:800;font-size:16px;min-width:50px;height:36px;padding:2px 10px 0;border-radius:8px}
+.pseg button:hover{color:var(--chrome-fg);border-color:var(--pc)}
+.pseg button[aria-pressed="true"]{background:var(--pc);color:#1a2030;box-shadow:0 0 0 2px #fff6}
+.ppill{background:var(--period,var(--accent));color:#1a2030;font-family:var(--font-display);font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px 3px;white-space:nowrap}
+.nb{--period:var(--accent)}
+.viewport::after{content:"";position:absolute;inset:0;border:6px solid var(--period);pointer-events:none;z-index:7}
+.period-badge{position:absolute;z-index:7;top:14px;right:16px;background:var(--period);color:#1a2030;font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1;border-radius:12px;padding:10px 16px 7px;box-shadow:0 4px 14px #0002;pointer-events:none}
+.period-flash{position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--period);color:#1a2030;border-radius:22px;padding:22px 44px 18px;box-shadow:0 14px 40px #0004;pointer-events:none;animation:pflash-in .25s ease-out;transition:opacity .35s}
+.period-flash .small{font-size:15px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.period-flash .big{font-family:var(--font-display);font-weight:800;font-size:56px;line-height:1}
+.period-flash.out{opacity:0}
+@keyframes pflash-in{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
 /* top bar stays on one line: the title and page dropdown shrink, everything else keeps its size */
 @media (min-width:1000px){
   .topbar{flex-wrap:nowrap}
@@ -396,7 +413,7 @@ button.chip:hover{border-color:var(--muted)}
 @media (min-width:721px) and (max-width:1500px){ .status .t{display:none} }
 /* tablets: the page dropdown gets its own row, so toggling modes never reshuffles the bar */
 @media (min-width:721px) and (max-width:999px){ .topbar > .tabs{order:10;flex:1 1 100%} .spreadpick{width:100%;max-width:none} .ctx{margin-right:auto} }
-@media (min-width:721px) and (max-width:1250px){ .togglebtn .lbl{display:none} .zoomgrp .pct{min-width:40px} }
+@media (min-width:721px) and (max-width:1250px){ .togglebtn .lbl,.periodbox .lbl{display:none} .zoomgrp .pct{min-width:40px} }
 @media (max-width:720px){
   .nb-body{flex-direction:column-reverse}
   .rail{width:100%;flex-direction:row;padding:8px 10px;gap:10px;overflow-x:auto;overflow-y:hidden;align-items:center}
@@ -407,10 +424,12 @@ button.chip:hover{border-color:var(--muted)}
   .size{width:36px}
   .tool{width:44px;height:42px}
   .ctx .o{max-width:22ch}
-  .tab small,.peekbar span,.togglebtn{display:none}
+  .tab small,.peekbar span,.togglebtn,.periodbox .lbl{display:none}
+  .period-badge{font-size:15px;padding:7px 11px 5px}
   .pagenav{width:40px;height:40px;margin-top:-20px}
 }
 @media (prefers-reduced-motion:reduce){
+  .period-flash{animation:none}
   .stage,.flap,.flap .shade{transition:none}
   .status.ok .dot{animation:none}
 }
