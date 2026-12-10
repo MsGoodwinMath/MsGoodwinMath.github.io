@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Short Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4fb;
+    --card: #ffffff;
+    --ink: #2a2540;
+    --muted: #5d5873;
+    --line: #e3dff0;
+    --accent: #6c5ce7;
+    --accent-soft: #ece9fd;
+    --good: #1f7a4d;
+    --good-soft: #e3f5ea;
+    --bad: #b3261e;
+    --bad-soft: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Quicksand, system-ui, sans-serif; font-weight: 500; line-height: 1.45;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 18px 60px; }
+  h1, h2 { font-family: "League Spartan", system-ui, sans-serif; margin: 0; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .sub { color: var(--muted); margin: 4px 0 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px; margin-bottom: 18px;
+  }
+  label { display: block; font-weight: 700; margin: 12px 0 6px; }
+  .hint { font-weight: 500; color: var(--muted); font-size: .9rem; }
+  input {
+    width: 100%; font: inherit; color: var(--ink); background: #fff;
+    border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .slugrow { display: flex; align-items: stretch; }
+  .prefix {
+    background: var(--accent-soft); border: 2px solid var(--line); border-right: 0;
+    border-radius: 12px 0 0 12px; padding: 10px 10px; white-space: nowrap; color: var(--muted);
+    max-width: 55%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .slugrow input { border-radius: 0 12px 12px 0; }
+  button {
+    font: inherit; font-weight: 700; cursor: pointer; border-radius: 12px;
+    border: 2px solid transparent; padding: 10px 16px;
+  }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .primary { background: var(--accent); color: #fff; }
+  .primary:disabled { opacity: .6; cursor: wait; }
+  .ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+  .ghost:hover { border-color: var(--accent); }
+  .danger { background: #fff; border-color: #f1c9c6; color: var(--bad); }
+  .danger.armed { background: var(--bad); color: #fff; }
+  .small { padding: 6px 10px; font-size: .9rem; border-radius: 10px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: none; }
+  .msg.show { display: block; }
+  .msg.ok { background: var(--good-soft); color: var(--good); }
+  .msg.err { background: var(--bad-soft); color: var(--bad); }
+  .result {
+    display: none; margin-top: 14px; padding: 14px; border-radius: 14px;
+    background: var(--good-soft); border: 1px solid #bfe5cd;
+  }
+  .result.show { display: block; }
+  .result a { color: var(--good); font-weight: 700; font-size: 1.15rem; word-break: break-all; }
+  .result .note { color: var(--good); font-size: .9rem; margin-top: 6px; }
+  details summary { cursor: pointer; font-family: "League Spartan", system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  td.slug { font-weight: 700; white-space: nowrap; }
+  td.dest { color: var(--muted); max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.dest a { color: inherit; }
+  td.btns { white-space: nowrap; text-align: right; }
+  td.btns button { margin-left: 4px; }
+  .listhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .listhead input { max-width: 240px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  @media (max-width: 620px) {
+    td.dest { display: none; }
+    th.dest { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Short Links</h1>
+  <p class="sub">Make a redirect link on your site.</p>
+
+  <section class="card">
+    <details id="settings">
+      <summary>GitHub settings</summary>
+      <label for="owner">GitHub username</label>
+      <input id="owner" autocomplete="off" spellcheck="false">
+      <label for="repo">Repository</label>
+      <input id="repo" autocomplete="off" spellcheck="false">
+      <label for="site">Site address <span class="hint">(change this if you add a custom domain later)</span></label>
+      <input id="site" autocomplete="off" spellcheck="false" placeholder="https://msgoodwinmath.github.io">
+      <label for="token">Access token <span class="hint">(saved only in this browser)</span></label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+      <div class="actions">
+        <button class="primary" id="saveSettings">Save settings</button>
+        <button class="ghost" id="forgetToken">Forget token</button>
+      </div>
+      <div class="msg" id="settingsMsg" role="status"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">New link</h2>
+    <label for="dest">Full link</label>
+    <input id="dest" type="url" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false">
+    <label for="slug">Short name <span class="hint">(letters, numbers, dashes)</span></label>
+    <div class="slugrow">
+      <span class="prefix" id="prefix">/go/</span>
+      <input id="slug" placeholder="bellwork" autocomplete="off" spellcheck="false" aria-describedby="prefix">
+    </div>
+    <div class="actions">
+      <button class="primary" id="create">Create link</button>
+      <button class="ghost" id="clearForm">Clear</button>
+    </div>
+    <div class="msg" id="formMsg" role="status"></div>
+    <div class="result" id="result" role="status">
+      <a id="resultLink" href="#" target="_blank" rel="noopener"></a>
+      <div class="actions" style="margin-top:10px">
+        <button class="ghost small" id="copyResult">Copy</button>
+      </div>
+      <div class="note">It will work in about a minute, once GitHub finishes updating the site.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="listhead">
+      <h2 style="margin:0">Your links</h2>
+      <input id="filter" type="search" placeholder="Search" aria-label="Search links">
+    </div>
+    <div id="list"><p class="empty">Loading…</p></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE = "shortlinks-settings";
+  var RESERVED = { admin: true };
+  var SLUG_RE = /^[a-z0-9][a-z0-9-]{0,49}$/;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { links: {}, linksSha: null, branch: null };
+
+  // ---------- settings ----------
+  function loadSettings() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
+    var host = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "msgoodwinmath";
+    return {
+      owner: s.owner || host,
+      repo: s.repo || (host + ".github.io"),
+      site: s.site || "",
+      token: s.token || ""
+    };
+  }
+  var settings = loadSettings();
+
+  function siteBase() {
+    if (settings.site) return settings.site.replace(/\/+$/, "");
+    if (settings.repo.toLowerCase() === (settings.owner + ".github.io").toLowerCase()) {
+      return "https://" + settings.owner.toLowerCase() + ".github.io";
+    }
+    return "https://" + settings.owner.toLowerCase() + ".github.io/" + settings.repo;
+  }
+  function shortUrl(slug) { return siteBase() + "/go/" + slug; }
+
+  function fillSettings() {
+    $("owner").value = settings.owner;
+    $("repo").value = settings.repo;
+    $("site").value = settings.site;
+    $("token").value = settings.token;
+    $("prefix").textContent = siteBase().replace(/^https?:\/\//, "") + "/go/";
+    $("prefix").title = $("prefix").textContent;
+    $("settings").open = !settings.token;
+  }
+
+  $("saveSettings").addEventListener("click", function () {
+    settings.owner = $("owner").value.trim();
+    settings.repo = $("repo").value.trim();
+    settings.site = $("site").value.trim();
+    settings.token = $("token").value.trim();
+    try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) {}
+    state.branch = null;
+    fillSettings();
+    $("settings").open = true;
+    show("settingsMsg", "ok", "Saved.");
+    refresh();
+  });
+
+  $("forgetToken").addEventListener("click", function () {
+    settings.token = "";
+    try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) {}
+    fillSettings();
+    show("settingsMsg", "ok", "Token removed from this browser.");
+    renderList();
+  });
+
+  // ---------- GitHub API ----------
+  function b64encode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decode(b64) {
+    var bin = atob(b64.replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function gh(path, opts) {
+    opts = opts || {};
+    var res = await fetch("https://api.github.com/repos/" + settings.owner + "/" + settings.repo + path, {
+      method: opts.method || "GET",
+      cache: "no-store",
+      headers: {
+        "Authorization": "Bearer " + settings.token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    if (res.status === 404 && opts.allow404) return null;
+    if (!res.ok) {
+      var detail = "";
+      try { detail = (await res.json()).message || ""; } catch (e) {}
+      var err = new Error(explain(res.status, detail));
+      err.status = res.status;
+      throw err;
+    }
+    return res.status === 204 ? {} : res.json();
+  }
+
+  function explain(status, detail) {
+    if (status === 401) return "GitHub didn't accept the token. It may be mistyped or expired.";
+    if (status === 403) return "The token doesn't have permission. It needs Contents: Read and write on this repository.";
+    if (status === 404) return "Couldn't find that repository. Check the username and repository name.";
+    if (status === 409) return "GitHub was busy saving another change. Try again.";
+    if (status === 422) return "GitHub rejected the change: " + detail;
+    return "GitHub error " + status + (detail ? ": " + detail : "");
+  }
+
+  async function branch() {
+    if (!state.branch) state.branch = (await gh("")).default_branch;
+    return state.branch;
+  }
+
+  async function getFile(path) {
+    var br = await branch();
+    var data = await gh("/contents/" + path + "?ref=" + encodeURIComponent(br), { allow404: true });
+    if (!data) return null;
+    return { sha: data.sha, text: b64decode(data.content || "") };
+  }
+
+  async function putFile(path, text, sha, message) {
+    var body = { message: message, content: b64encode(text), branch: await branch() };
+    if (sha) body.sha = sha;
+    return gh("/contents/" + path, { method: "PUT", body: body });
+  }
+
+  async function deleteFile(path, sha, message) {
+    return gh("/contents/" + path, { method: "DELETE", body: { message: message, sha: sha, branch: await branch() } });
+  }
+
+  // ---------- links data ----------
+  async function loadLinks() {
+    var f = await getFile("go/links.json");
+    state.links = {};
+    state.linksSha = f ? f.sha : null;
+    if (f && f.text.trim()) {
+      try { state.links = JSON.parse(f.text); } catch (e) { state.links = {}; }
+    }
+  }
+
+  async function saveLinks(message) {
+    var text = JSON.stringify(sortKeys(state.links), null, 2) + "\n";
+    try {
+      var r = await putFile("go/links.json", text, state.linksSha, message);
+      state.linksSha = r.content.sha;
+    } catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e;
+      // file changed underneath us: reload, reapply, retry once
+      var pending = state.links;
+      await loadLinks();
+      state.links = Object.assign(state.links, pending);
+      var r2 = await putFile("go/links.json", JSON.stringify(sortKeys(state.links), null, 2) + "\n", state.linksSha, message);
+      state.linksSha = r2.content.sha;
+    }
+  }
+
+  function sortKeys(obj) {
+    var out = {};
+    Object.keys(obj).sort().forEach(function (k) { out[k] = obj[k]; });
+    return out;
+  }
+
+  // ---------- redirect page ----------
+  function escAttr(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function redirectPage(url) {
+    var a = escAttr(url);
+    var js = JSON.stringify(url).replace(/</g, "\\u003c");
+    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="robots" content="noindex">\n' +
+      '<title>Redirecting…</title>\n' +
+      '<meta http-equiv="refresh" content="0; url=' + a + '">\n' +
+      '<link rel="canonical" href="' + a + '">\n' +
+      '<script>location.replace(' + js + ');<\/script>\n' +
+      '</head>\n<body>\n<p>Redirecting… <a href="' + a + '">Click here</a> if nothing happens.</p>\n</body>\n</html>\n';
+  }
+
+  // ---------- form ----------
+  var editing = null;
+
+  function cleanSlug(v) {
+    return v.trim().toLowerCase().replace(/^\/+|\/+$/g, "").replace(/^go\//, "").replace(/\s+/g, "-");
+  }
+
+  $("slug").addEventListener("input", updateButton);
+  function updateButton() {
+    var s = cleanSlug($("slug").value);
+    var exists = s && state.links[s];
+    $("create").textContent = exists ? "Update link" : "Create link";
+    $("formTitle").textContent = exists ? "Edit /go/" + s : "New link";
+  }
+
+  $("clearForm").addEventListener("click", clearForm);
+  function clearForm() {
+    $("dest").value = ""; $("slug").value = ""; editing = null;
+    hide("formMsg"); $("result").classList.remove("show");
+    updateButton();
+  }
+
+  $("create").addEventListener("click", async function () {
+    hide("formMsg"); $("result").classList.remove("show");
+    if (!settings.token) { $("settings").open = true; return show("formMsg", "err", "Add your access token in GitHub settings first."); }
+
+    var url = $("dest").value.trim();
+    var slug = cleanSlug($("slug").value);
+    $("slug").value = slug;
+
+    if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)) return show("formMsg", "err", "The full link needs to start with https:// (or http://).");
+    if (!SLUG_RE.test(slug)) return show("formMsg", "err", "Short names can only use lowercase letters, numbers, and dashes, and must start with a letter or number.");
+    if (RESERVED[slug]) return show("formMsg", "err", "\"" + slug + "\" is used by this page. Pick another name.");
+
+    var btn = $("create");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await loadLinks();
+      var existed = !!state.links[slug];
+      var page = await getFile("go/" + slug + "/index.html");
+      await putFile("go/" + slug + "/index.html", redirectPage(url), page ? page.sha : null,
+        (existed ? "Update" : "Add") + " short link /go/" + slug);
+      state.links[slug] = { url: url, updated: new Date().toISOString().slice(0, 10) };
+      await saveLinks((existed ? "Update" : "Add") + " /go/" + slug + " in links.json");
+
+      var link = shortUrl(slug);
+      $("resultLink").textContent = link.replace(/^https?:\/\//, "");
+      $("resultLink").href = link;
+      $("result").classList.add("show");
+      $("dest").value = ""; $("slug").value = ""; editing = null;
+      renderList();
+    } catch (e) {
+      show("formMsg", "err", e.message);
+    } finally {
+      btn.disabled = false; updateButton();
+    }
+  });
+
+  $("copyResult").addEventListener("click", function () {
+    copy($("resultLink").href, $("copyResult"));
+  });
+
+  // ---------- list ----------
+  $("filter").addEventListener("input", renderList);
+
+  async function refresh() {
+    if (!settings.token) return renderList();
+    $("list").innerHTML = '<p class="empty">Loading…</p>';
+    try { await loadLinks(); renderList(); }
+    catch (e) { $("list").innerHTML = ""; var p = document.createElement("p"); p.className = "empty"; p.textContent = e.message; $("list").appendChild(p); }
+  }
+
+  function renderList() {
+    var box = $("list");
+    box.innerHTML = "";
+    if (!settings.token) {
+      box.innerHTML = '<p class="empty">Add your access token in GitHub settings to see your links.</p>';
+      return;
+    }
+    var q = $("filter").value.trim().toLowerCase();
+    var keys = Object.keys(state.links).sort().filter(function (k) {
+      return !q || k.indexOf(q) > -1 || (state.links[k].url || "").toLowerCase().indexOf(q) > -1;
+    });
+    if (!keys.length) {
+      box.innerHTML = '<p class="empty">' + (q ? "No matches." : "No links yet.") + '</p>';
+      return;
+    }
+    var table = document.createElement("table");
+    table.innerHTML = '<thead><tr><th>Short link</th><th class="dest">Goes to</th><th></th></tr></thead>';
+    var tbody = document.createElement("tbody");
+    keys.forEach(function (k) {
+      var item = state.links[k];
+      var tr = document.createElement("tr");
+
+      var tdS = document.createElement("td"); tdS.className = "slug";
+      var a1 = document.createElement("a"); a1.href = shortUrl(k); a1.target = "_blank"; a1.rel = "noopener";
+      a1.textContent = "/go/" + k; a1.style.color = "inherit";
+      tdS.appendChild(a1);
+
+      var tdD = document.createElement("td"); tdD.className = "dest";
+      var a2 = document.createElement("a"); a2.href = item.url; a2.target = "_blank"; a2.rel = "noopener";
+      a2.textContent = item.url; a2.title = item.url;
+      tdD.appendChild(a2);
+
+      var tdB = document.createElement("td"); tdB.className = "btns";
+      var bCopy = mkBtn("Copy", "ghost small", function () { copy(shortUrl(k), bCopy); });
+      var bEdit = mkBtn("Edit", "ghost small", function () {
+        $("dest").value = item.url; $("slug").value = k; editing = k;
+        updateButton(); hide("formMsg"); $("result").classList.remove("show");
+        $("dest").focus(); window.scrollTo({ top: $("dest").getBoundingClientRect().top + scrollY - 120, behavior: "smooth" });
+      });
+      var bDel = mkBtn("Delete", "danger small", function () { removeLink(k, bDel); });
+      tdB.appendChild(bCopy); tdB.appendChild(bEdit); tdB.appendChild(bDel);
+
+      tr.appendChild(tdS); tr.appendChild(tdD); tr.appendChild(tdB);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
+  }
+
+  async function removeLink(slug, btn) {
+    if (!btn.classList.contains("armed")) {
+      btn.classList.add("armed"); btn.textContent = "Sure?";
+      setTimeout(function () { btn.classList.remove("armed"); btn.textContent = "Delete"; }, 3000);
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Deleting…";
+    try {
+      var page = await getFile("go/" + slug + "/index.html");
+      if (page) await deleteFile("go/" + slug + "/index.html", page.sha, "Remove short link /go/" + slug);
+      await loadLinks();
+      delete state.links[slug];
+      var text = JSON.stringify(sortKeys(state.links), null, 2) + "\n";
+      var r = await putFile("go/links.json", text, state.linksSha, "Remove /go/" + slug + " from links.json");
+      state.linksSha = r.content.sha;
+      renderList();
+    } catch (e) {
+      btn.disabled = false; btn.classList.remove("armed"); btn.textContent = "Delete";
+      show("formMsg", "err", e.message);
+    }
+  }
+
+  // ---------- helpers ----------
+  function mkBtn(label, cls, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.textContent = label;
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = t; }, 1200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy this link:", text); });
+    else prompt("Copy this link:", text);
+  }
+  function show(id, kind, text) { var el = $(id); el.className = "msg show " + kind; el.textContent = text; }
+  function hide(id) { $(id).className = "msg"; }
+
+  fillSettings();
+  updateButton();
+  refresh();
+})();
+</script>
+</body>
+</html>
