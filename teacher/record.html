@@ -222,14 +222,18 @@
     var s = jsonBlock(text, 'scripts'), a = jsonBlock(text, 'audio'), d = jsonBlock(text, 'durs');
     if (!s || !s.value || !a || !a.value) return null;
     var doc = new DOMParser().parseFromString(text, 'text/html');
-    var clips = [];
+    var clips = [], skip = {};
     Array.prototype.forEach.call(doc.querySelectorAll('section.slide'), function (sec, si) {
-      if (sec.classList.contains('practice')) return;
+      // Practice slides (including "How practice works") stay silent: no recording.
+      if (sec.classList.contains('practice') || /^practice/i.test(sec.getAttribute('data-view') || '') || /^practice/i.test(sec.getAttribute('data-group') || '')) {
+        (sec.getAttribute('data-audio') || '').split(',').forEach(function (id) { if (id.trim()) skip[id.trim()] = 1; });
+        return;
+      }
       (sec.getAttribute('data-audio') || '').split(',').filter(Boolean).forEach(function (id, j) {
         clips.push({ id: id.trim(), slide: si, step: j, title: sec.getAttribute('data-title') || ('Slide ' + (si + 1)), pg: sec.getAttribute('data-pg') || '' });
       });
     });
-    Object.keys(s.value).forEach(function (id) { if (!clips.some(function (c) { return c.id === id; })) clips.push({ id: id, slide: -1, step: 0, title: 'Other', pg: '' }); });
+    Object.keys(s.value).forEach(function (id) { if (!skip[id] && !clips.some(function (c) { return c.id === id; })) clips.push({ id: id, slide: -1, step: 0, title: 'Other', pg: '' }); });
     return { scripts: s.value, audio: a.value, durs: (d && d.value) || {}, clips: clips };
   }
 
