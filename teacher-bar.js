@@ -10,7 +10,7 @@
   var PAGES = [
     { group: 'Class', label: 'Notebook',        href: '/',                    note: 'Interactive notebook' },
     { group: 'Class', label: 'Lessons',         href: '/lessons/',            note: 'Lesson videos' },
-    { group: 'Class', label: 'Student checklist', href: '/checklist/',        note: 'Apps Script checklist' },
+    { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Apps Script checklist' },
     { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Add lessons and notebook pages' },
     { group: 'Teacher', label: 'Record a lesson', href: '/teacher/record.html', note: 'Screen and voice recorder' },
     { group: 'Teacher', label: 'Short links',   href: '/go/admin/',           note: 'Make /go/ redirect links' }
@@ -62,7 +62,7 @@
   function build() {
     if (root) return;
     root = document.createElement('div');
-    root.className = 'tb-root';
+    root.className = 'tb-root' + (/^\/lessons(\/|$)/.test(location.pathname) ? ' tb-side' : '');
     var groups = {};
     PAGES.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
 
@@ -70,6 +70,9 @@
       '.tb-root{font:15px/1.4 "Lexend",system-ui,sans-serif;color:#1d2433}' +
       '.tb-btn{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:1px solid #c9d2e3;background:#fff;color:#1d2433;border-radius:999px;padding:8px 14px 8px 11px;font:600 14px "Lexend",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px #1d243322;opacity:.6;transition:opacity .15s}' +
       '.tb-btn:hover,.tb-btn:focus-visible{opacity:1}' +
+      /* Lesson player: its controls fill the bottom bar, so the button becomes a small tab on the left edge. */
+      '.tb-side .tb-btn{left:0;bottom:auto;top:50%;transform:translateY(-50%);border-left:0;border-radius:0 12px 12px 0;padding:10px 7px 10px 5px}' +
+      '.tb-side .tb-lab{display:none}' +
       '.tb-btn svg{width:18px;height:18px}' +
       '.tb-shade{position:fixed;inset:0;z-index:2147483001;background:#1d243333;opacity:0;pointer-events:none;transition:opacity .2s}' +
       '.tb-panel{position:fixed;top:0;left:0;bottom:0;z-index:2147483002;width:300px;max-width:88vw;background:#f7f8fb;border-right:1px solid #d9dee8;box-shadow:8px 0 30px #1d243322;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;color-scheme:light}' +
@@ -88,8 +91,8 @@
       '.tb-root button:focus-visible,.tb-a:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}' +
       '@media print{.tb-root{display:none}}' +
       '</style>' +
-      '<button class="tb-btn" type="button" aria-expanded="false" aria-controls="tb-panel" title="Teacher menu (Alt+T)">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Teacher</button>' +
+      '<button class="tb-btn" type="button" aria-label="Teacher menu" aria-expanded="false" aria-controls="tb-panel" title="Teacher menu (Alt+T)">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tb-lab">Teacher</span></button>' +
       '<div class="tb-shade"></div>' +
       '<nav class="tb-panel" id="tb-panel" aria-label="Teacher pages" hidden>' +
       '<div class="tb-head"><b>My pages</b><button class="tb-x" type="button" aria-label="Close menu">&times;</button></div>' +
