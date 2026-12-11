@@ -233,6 +233,12 @@
     return { scripts: s.value, audio: a.value, durs: (d && d.value) || {}, clips: clips };
   }
 
+  /* How many caption clips have audio, so the notebook can show the teacher which lessons still need recording. */
+  function recOf(text) {
+    var L = readLesson(text); if (!L) return null;
+    return { done: L.clips.filter(function (c) { return !!L.audio[c.id]; }).length, total: L.clips.length };
+  }
+
   /* ---------------- saved takes (kept in this browser until you save) ---------------- */
   var idb = null;
   function openDb() {
@@ -659,7 +665,7 @@
         go.textContent = 'Uploading ' + mb(text.length) + '…';
         var info = lessonInfo(text);
         return db.ref('content/lessonFiles/' + slug).set(text).then(function () {
-          var e = { title: title, group: group || info.group, pages: pages || '', parts: info.parts, size: text.length, file: fileName(), updated: firebase.database.ServerValue.TIMESTAMP, override: null };
+          var e = { title: title, group: group || info.group, pages: pages || '', parts: info.parts, rec: recOf(text), size: text.length, file: fileName(), updated: firebase.database.ServerValue.TIMESTAMP, override: null };
           if (m.spread) e.spread = m.spread;
           return db.ref('content/lessons/' + slug).update(e);
         }).then(function () { return text; });

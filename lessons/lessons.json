@@ -71,7 +71,11 @@
     "t": "Practice 4",
     "p": "Practice 4"
    }
-  ]
+  ],
+  "rec": {
+   "done": 31,
+   "total": 31
+  }
  },
  {
   "slug": "solve-by-factoring",
@@ -140,7 +144,11 @@
     "t": "Practice 4",
     "p": "Practice 4"
    }
-  ]
+  ],
+  "rec": {
+   "done": 27,
+   "total": 27
+  }
  },
  {
   "slug": "factor-by-grouping",
@@ -239,7 +247,11 @@
     "t": "Practice 6",
     "p": "Practice 6"
    }
-  ]
+  ],
+  "rec": {
+   "done": 35,
+   "total": 42
+  }
  },
  {
   "slug": "factor-by-box-method",
@@ -328,7 +340,11 @@
     "t": "Practice 6",
     "p": "Practice 6"
    }
-  ]
+  ],
+  "rec": {
+   "done": 34,
+   "total": 34
+  }
  },
  {
   "slug": "factoring-trinomials",
@@ -412,7 +428,11 @@
     "t": "Practice 6",
     "p": "Practice 6"
    }
-  ]
+  ],
+  "rec": {
+   "done": 35,
+   "total": 35
+  }
  },
  {
   "slug": "factoring-trinomials-a-not-1",
@@ -506,7 +526,11 @@
     "t": "Practice 6",
     "p": "Practice 6"
    }
-  ]
+  ],
+  "rec": {
+   "done": 51,
+   "total": 51
+  }
  },
  {
   "slug": "factoring-trinomials-methods",
@@ -585,7 +609,11 @@
     "t": "Practice 6",
     "p": "Practice 6"
    }
-  ]
+  ],
+  "rec": {
+   "done": 31,
+   "total": 31
+  }
  },
  {
   "slug": "difference-of-squares",
@@ -654,7 +682,11 @@
     "t": "Practice 4",
     "p": "Practice 4"
    }
-  ]
+  ],
+  "rec": {
+   "done": 27,
+   "total": 27
+  }
  },
  {
   "slug": "rational-routine",
@@ -723,7 +755,11 @@
     "t": "Practice 4",
     "p": "Practice 4"
    }
-  ]
+  ],
+  "rec": {
+   "done": 27,
+   "total": 27
+  }
  },
  {
   "slug": "rational-variable-denominators",
@@ -802,7 +838,11 @@
     "t": "Practice 4",
     "p": "Practice 4"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 52
+  }
  },
  {
   "slug": "pemdas",
@@ -856,7 +896,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 21
+  }
  },
  {
   "slug": "distributive-property",
@@ -915,7 +959,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 22
+  }
  },
  {
   "slug": "combine-like-terms",
@@ -979,7 +1027,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 24
+  }
  },
  {
   "slug": "inverse-operations",
@@ -1058,7 +1110,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 29
+  }
  },
  {
   "slug": "multi-step-equations",
@@ -1127,7 +1183,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 28
+  }
  },
  {
   "slug": "multi-step-special-cases",
@@ -1181,7 +1241,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 21
+  }
  },
  {
   "slug": "multi-step-word-problems",
@@ -1245,7 +1309,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 30
+  }
  },
  {
   "slug": "multi-step-inequalities",
@@ -1304,7 +1372,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 22
+  }
  },
  {
   "slug": "inequalities-number-line-interval",
@@ -1368,7 +1440,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 26
+  }
  },
  {
   "slug": "compound-inequalities",
@@ -1427,7 +1503,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 30
+  }
  },
  {
   "slug": "compound-inequalities-special-cases",
@@ -1491,7 +1571,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 25
+  }
  },
  {
   "slug": "absolute-value-equations",
@@ -1550,7 +1634,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 20
+  }
  },
  {
   "slug": "absolute-value-isolate-cases",
@@ -1614,7 +1702,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 26
+  }
  },
  {
   "slug": "radical-equations",
@@ -1678,7 +1770,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 23
+  }
  },
  {
   "slug": "radical-equations-isolate",
@@ -1742,7 +1838,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 24
+  }
  },
  {
   "slug": "rational-common-denominator",
@@ -1831,7 +1931,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 40
+  }
  },
  {
   "slug": "review-exponents-polynomials",
@@ -1895,7 +1999,11 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 25
+  }
  },
  {
   "slug": "factoring-gcf",
@@ -1954,6 +2062,10 @@
     "t": "Practice 3",
     "p": "Practice 3"
    }
-  ]
+  ],
+  "rec": {
+   "done": 0,
+   "total": 24
+  }
  }
 ]

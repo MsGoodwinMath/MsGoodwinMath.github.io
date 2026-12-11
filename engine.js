@@ -261,6 +261,13 @@
               esc(vids.length > 1 ? 'Video ' + (v.label || '') : 'Video') + '</a>';
           });
           if (!btns && lessonBase) btns += '<span class="set-btn none">No video yet</span>';
+          // Teacher only: a Record button when a lesson still has captions without your voice.
+          var rec = row.lesson && row.lesson.rec;
+          if (teacher && rec && rec !== 'unknown' && rec.total && rec.done < rec.total) {
+            btns += '<a class="set-btn rec" href="/teacher/record.html?lesson=' + encodeURIComponent(row.lesson.slug) + '" title="' +
+              esc(rec.done + ' of ' + rec.total + ' clips recorded') + '"><span class="ic" aria-hidden="true">●</span>' +
+              (rec.done ? 'Finish recording <span class="rec-n">' + rec.done + '/' + rec.total + '</span>' : 'Record') + '</a>';
+          }
           if (row.sid) btns += '<button type="button" class="set-btn notes" data-sid="' + esc(row.sid) + '">' +
             '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 11l3-3 2 2 4-4"/></svg>Live notes</button>';
           return '<li class="set"><div class="set-what">' + (label ? '<span class="set-pg">' + esc(label) + '</span>' : '') +
