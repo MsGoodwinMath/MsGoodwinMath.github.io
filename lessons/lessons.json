@@ -803,5 +803,1157 @@
     "p": "Practice 4"
    }
   ]
+ },
+ {
+  "slug": "pemdas",
+  "file": "pemdas.html",
+  "title": "PEMDAS: Order of Operations",
+  "group": "1.1 Linear Equations",
+  "pages": "4–5",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "pemdas",
+    "t": "The order",
+    "p": "p. 4"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 5"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 5"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "distributive-property",
+  "file": "distributive-property.html",
+  "title": "Distributive Property",
+  "group": "1.1 Linear Equations",
+  "pages": "6–7",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "meals",
+    "t": "Meal deals",
+    "p": "p. 6"
+   },
+   {
+    "v": "numbers",
+    "t": "With numbers",
+    "p": "p. 6"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 7"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 7"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "combine-like-terms",
+  "file": "combine-like-terms.html",
+  "title": "Combine Like Terms",
+  "group": "1.1 Linear Equations",
+  "pages": "8–9",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "parts",
+    "t": "Parts of a term",
+    "p": "p. 8"
+   },
+   {
+    "v": "rules",
+    "t": "The rules",
+    "p": "p. 8"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 9"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 9"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 9"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "inverse-operations",
+  "file": "inverse-operations.html",
+  "title": "Inverse Operations",
+  "group": "1.1 Linear Equations",
+  "pages": "10–11",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "pairs",
+    "t": "Inverse pairs",
+    "p": "p. 10"
+   },
+   {
+    "v": "boxes",
+    "t": "Fill in the boxes",
+    "p": "p. 10"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 11"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 11"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 11"
+   },
+   {
+    "v": "ex4",
+    "t": "Example 4",
+    "p": "p. 11"
+   },
+   {
+    "v": "ex5",
+    "t": "Example 5",
+    "p": "p. 11"
+   },
+   {
+    "v": "ex6",
+    "t": "Example 6",
+    "p": "p. 11"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "multi-step-equations",
+  "file": "multi-step-equations.html",
+  "title": "Multi-Step Equations",
+  "group": "1.1 Linear Equations",
+  "pages": "12–13",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "steps",
+    "t": "Steps to isolate a variable",
+    "p": "p. 12"
+   },
+   {
+    "v": "balance",
+    "t": "Key concept",
+    "p": "p. 12"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 13"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 13"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 13"
+   },
+   {
+    "v": "ex4",
+    "t": "Example 4",
+    "p": "p. 13"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "multi-step-special-cases",
+  "file": "multi-step-special-cases.html",
+  "title": "Multi-Step Equations: Special Cases",
+  "group": "1.1 Linear Equations",
+  "pages": "14–15",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "cases",
+    "t": "Two special cases",
+    "p": "p. 14"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 15"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 15"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "multi-step-word-problems",
+  "file": "multi-step-word-problems.html",
+  "title": "Multi-Step Equations: Advanced Problems",
+  "group": "1.1 Linear Equations",
+  "pages": "16–17",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "cubes",
+    "t": "CUBES",
+    "p": "p. 16"
+   },
+   {
+    "v": "keywords",
+    "t": "Key words",
+    "p": "p. 16"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 17"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 17"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 17"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "multi-step-inequalities",
+  "file": "multi-step-inequalities.html",
+  "title": "Multi-Step Inequalities",
+  "group": "1.2 Multi-Step Inequalities",
+  "pages": "18–19",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "what",
+    "t": "What is an inequality?",
+    "p": "p. 18"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 18"
+   },
+   {
+    "v": "flip",
+    "t": "Important note",
+    "p": "p. 19"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 19"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "inequalities-number-line-interval",
+  "file": "inequalities-number-line-interval.html",
+  "title": "Inequalities: Number Line and Interval Notation",
+  "group": "1.2 Multi-Step Inequalities",
+  "pages": "20–21",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "circles",
+    "t": "Open or closed?",
+    "p": "p. 20"
+   },
+   {
+    "v": "examples",
+    "t": "Examples of number lines",
+    "p": "p. 20"
+   },
+   {
+    "v": "interval",
+    "t": "Interval notation",
+    "p": "p. 21"
+   },
+   {
+    "v": "read-write",
+    "t": "How to read/write it",
+    "p": "p. 21"
+   },
+   {
+    "v": "flaps",
+    "t": "Interval notation flaps",
+    "p": "p. 21"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "compound-inequalities",
+  "file": "compound-inequalities.html",
+  "title": "Compound Inequalities",
+  "group": "1.2 Multi-Step Inequalities",
+  "pages": "22–23",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "and",
+    "t": "\"And\" inequalities",
+    "p": "p. 22"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 22"
+   },
+   {
+    "v": "or",
+    "t": "\"Or\" inequalities",
+    "p": "p. 23"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 1",
+    "p": "p. 23"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "compound-inequalities-special-cases",
+  "file": "compound-inequalities-special-cases.html",
+  "title": "Compound Inequalities: Special Cases",
+  "group": "1.2 Multi-Step Inequalities",
+  "pages": "24–25",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "and-none",
+    "t": "\"And\" special case",
+    "p": "p. 24"
+   },
+   {
+    "v": "and-cheat",
+    "t": "\"And\" cheat sheet",
+    "p": "p. 24"
+   },
+   {
+    "v": "or-same",
+    "t": "\"Or\" special case 1",
+    "p": "p. 25"
+   },
+   {
+    "v": "or-all",
+    "t": "\"Or\" special case 2",
+    "p": "p. 25"
+   },
+   {
+    "v": "or-cheat",
+    "t": "\"Or\" cheat sheet",
+    "p": "p. 25"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "absolute-value-equations",
+  "file": "absolute-value-equations.html",
+  "title": "Absolute Value Equations",
+  "group": "1.3 Absolute Value Equations",
+  "pages": "26–27",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "meaning",
+    "t": "What is absolute value?",
+    "p": "p. 26"
+   },
+   {
+    "v": "steps",
+    "t": "How to solve",
+    "p": "p. 26"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 27"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 27"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "absolute-value-isolate-cases",
+  "file": "absolute-value-isolate-cases.html",
+  "title": "Absolute Value: Isolate, Then Split",
+  "group": "1.3 Absolute Value Equations",
+  "pages": "28–29",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "before",
+    "t": "Before you split",
+    "p": "p. 28"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 28"
+   },
+   {
+    "v": "remember",
+    "t": "Never negative",
+    "p": "p. 29"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 1",
+    "p": "p. 29"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 2",
+    "p": "p. 29"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "radical-equations",
+  "file": "radical-equations.html",
+  "title": "Radical Equations",
+  "group": "1.4 Radical Equations",
+  "pages": "30–31",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "vocab",
+    "t": "Radicals",
+    "p": "p. 30"
+   },
+   {
+    "v": "steps",
+    "t": "How to solve",
+    "p": "p. 30"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 31"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 31"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 31"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "radical-equations-isolate",
+  "file": "radical-equations-isolate.html",
+  "title": "Radical Equations: Isolating the Radical",
+  "group": "1.4 Radical Equations",
+  "pages": "32–33",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "isolate",
+    "t": "Before you square",
+    "p": "p. 32"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 32"
+   },
+   {
+    "v": "principal",
+    "t": "Only the positive root",
+    "p": "p. 33"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 1",
+    "p": "p. 33"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 2",
+    "p": "p. 33"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "rational-common-denominator",
+  "file": "rational-common-denominator.html",
+  "title": "Rational Equations: Build a Common Denominator",
+  "group": "1.5 Rational Equations",
+  "pages": "38–39",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "key-idea",
+    "t": "Key idea",
+    "p": "p. 38"
+   },
+   {
+    "v": "warm-up",
+    "t": "Warm-up",
+    "p": "p. 38"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 38"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 38"
+   },
+   {
+    "v": "ex3",
+    "t": "Example 3",
+    "p": "p. 38"
+   },
+   {
+    "v": "ex4",
+    "t": "Example 4",
+    "p": "p. 38"
+   },
+   {
+    "v": "any-cd",
+    "t": "Any CD works",
+    "p": "p. 38"
+   },
+   {
+    "v": "key-idea-2",
+    "t": "Different denominators",
+    "p": "p. 39"
+   },
+   {
+    "v": "l4-example-1",
+    "t": "Example 1",
+    "p": "p. 39"
+   },
+   {
+    "v": "l4-example-2",
+    "t": "Example 2",
+    "p": "p. 39"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "review-exponents-polynomials",
+  "file": "review-exponents-polynomials.html",
+  "title": "Review: Exponent Rules and Polynomial Multiplication",
+  "group": "3.1 Factoring",
+  "pages": "56–57",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "am",
+    "t": "Base and exponent",
+    "p": "p. 56"
+   },
+   {
+    "v": "rules",
+    "t": "The exponent rules",
+    "p": "p. 56"
+   },
+   {
+    "v": "big-idea",
+    "t": "Big idea",
+    "p": "p. 57"
+   },
+   {
+    "v": "mono",
+    "t": "Monomial × Binomial",
+    "p": "p. 57"
+   },
+   {
+    "v": "bino",
+    "t": "Binomial × Binomial",
+    "p": "p. 57"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
+ },
+ {
+  "slug": "factoring-gcf",
+  "file": "factoring-gcf.html",
+  "title": "Factoring the GCF",
+  "group": "3.1 Factoring",
+  "pages": "58–59",
+  "parts": [
+   {
+    "v": "welcome",
+    "t": "Welcome",
+    "p": "Start"
+   },
+   {
+    "v": "vocab",
+    "t": "Big idea",
+    "p": "p. 58"
+   },
+   {
+    "v": "numbers",
+    "t": "18 and 24",
+    "p": "p. 58"
+   },
+   {
+    "v": "ex1",
+    "t": "Example 1",
+    "p": "p. 59"
+   },
+   {
+    "v": "ex2",
+    "t": "Example 2",
+    "p": "p. 59"
+   },
+   {
+    "v": "wrap-up",
+    "t": "Wrap-up",
+    "p": "Done"
+   },
+   {
+    "v": "practice",
+    "t": "How practice works",
+    "p": "Practice"
+   },
+   {
+    "v": "practice-1",
+    "t": "Practice 1",
+    "p": "Practice 1"
+   },
+   {
+    "v": "practice-2",
+    "t": "Practice 2",
+    "p": "Practice 2"
+   },
+   {
+    "v": "practice-3",
+    "t": "Practice 3",
+    "p": "Practice 3"
+   }
+  ]
  }
 ]
