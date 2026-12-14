@@ -75,7 +75,7 @@
 <main id="main">
   <div class="top">
     <div><span class="eyebrow">Algebra 3/4</span><h1>Teacher hub</h1>
-      <p class="muted" style="margin:0">Add or replace lesson videos and notebook pages. Changes show up for students right away, no deploy needed.</p></div>
+      <p class="muted" style="margin:0">Add or replace lesson videos and notebook pages, and keep your pacing guide. Changes show up for students right away, no deploy needed.</p></div>
     <div class="who" id="who"></div>
   </div>
   <div id="view"><p class="muted">Loading…</p></div>
@@ -152,6 +152,9 @@
   /* ================= data ================= */
   var S = { tab: 'lessons', hostedLessons: [], dbLessons: {}, hostedCfg: null, dbSpreads: {} };
   try { S.tab = sessionStorage.getItem('hub-tab') || 'lessons'; } catch (e) {}
+  var qTab = new URLSearchParams(location.search).get('tab');
+  if (qTab === 'pacing' || qTab === 'lessons' || qTab === 'pages') S.tab = qTab;
+  var pacing = null;   // the mounted Pacing tab, if open
 
   function start() {
     view.innerHTML = '<p class="muted">Loading…</p>';
@@ -285,15 +288,19 @@
     var keep = document.activeElement && document.activeElement.id;
     var pending = $('#lessonForm') && $('#lessonForm').dataset.busy === '1' || $('#pageForm') && $('#pageForm').dataset.busy === '1';
     if (pending) return;   // don't wipe a form while it's uploading
+    if (S.tab === 'pacing' && pacing && document.body.contains(pacing.el)) return;   // pacing updates itself
     var draftL = S.draftLesson, draftP = S.draftPage;
     view.innerHTML = '<div class="tabs" role="tablist">' +
       '<button role="tab" data-tab="lessons" aria-selected="' + (S.tab === 'lessons') + '">Lesson videos</button>' +
-      '<button role="tab" data-tab="pages" aria-selected="' + (S.tab === 'pages') + '">Notebook pages</button></div>' +
+      '<button role="tab" data-tab="pages" aria-selected="' + (S.tab === 'pages') + '">Notebook pages</button>' +
+      '<button role="tab" data-tab="pacing" aria-selected="' + (S.tab === 'pacing') + '">Pacing</button></div>' +
       '<div id="panel"></div>';
     view.querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { S.tab = b.dataset.tab; try { sessionStorage.setItem('hub-tab', S.tab); } catch (e) {} render(); };
     });
-    if (S.tab === 'lessons') renderLessons(draftL); else renderPages(draftP);
+    if (pacing) { pacing.api.destroy(); pacing = null; }
+    if (S.tab === 'pacing') { var el = $('#panel'); pacing = { el: el, api: window.PacingTab(el, db) }; }
+    else if (S.tab === 'lessons') renderLessons(draftL); else renderPages(draftP);
     if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
   }
 
@@ -635,6 +642,7 @@
   }
 })();
 </script>
+<script src="/teacher/pacing.js"></script>
 <script src="/teacher-bar.js"></script>
 </body>
 </html>
