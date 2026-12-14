@@ -204,7 +204,7 @@
     else if (tab === 'cal') h += calView();
     else if (tab === 'quiz') h += quizView();
     else h += offView();
-    h += '<details class="card noprint" style="margin-top:24px"><summary class="muted" style="cursor:pointer">Start over</summary><p style="margin-top:10px">Replace everything here with the original spreadsheet plan. This can\'t be undone.</p><button class="btn small" id="reset">Start over from the spreadsheet</button></details>';
+    h += '<details class="card noprint" style="margin-top:24px"><summary class="muted" style="cursor:pointer">Start over</summary><p style="margin-top:10px">Replace everything here with the original spreadsheet plan. This can\'t be undone.</p><button class="btn small" id="reset">Start over from the spreadsheet</button><p style="margin-top:14px">Or put the latest plan on every day, keeping your links, grade dates and notes. Days you changed by hand get replaced too.</p><button class="btn small" id="forceSeed">Apply the latest plan to every day</button></details>';
     view.innerHTML = h + '<dialog class="lkd" id="lkd"></dialog>';
     var tl = view.querySelector('#tl'); if (tl) { var td = tl.querySelector('.dh.td'); if (td) tl.scrollLeft = Math.max(0, td.offsetLeft - 260); }
     if (focusRow) { var fr = view.querySelector('tr[data-i="' + focusRow + '"] input[data-f="plan"]'); focusRow = null; if (fr) { fr.scrollIntoView({ block: 'center' }); fr.focus(); } }
@@ -296,6 +296,20 @@
     if (b.dataset.a === 'objlinks') { openLinks('Assignment links for ' + b.dataset.o, objLinks(b.dataset.o).length ? objLinks(b.dataset.o) : [{ t: b.dataset.o + ' Skill Builder', u: '' }, { t: b.dataset.o + ' Core', u: '' }, { t: b.dataset.o + ' Extension', u: '' }], function (l) { saveObjLinks(b.dataset.o, l); render(); }); return; }
     if (b.id === 'print') { window.print(); return; }
     if (b.id === 'applySeed') { snapshot('plan update'); var res = applySeed(); render(); alert('Updated ' + res.changed + ' day' + (res.changed === 1 ? '' : 's') + '.' + (res.kept ? ' Left ' + res.kept + ' day' + (res.kept === 1 ? '' : 's') + ' you had edited.' : '')); return; }
+    if (b.id === 'forceSeed') {
+      if (!confirm('Put the latest plan on every day? Your links, grade dates and notes stay; edited plans get replaced. Undo can reverse it.')) return;
+      fetch('/teacher/pacing-seed.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (seed) {
+        SEED = seed; snapshot('plan update'); var n = 0;
+        ORDER.forEach(function (k) {
+          if (!seed.classes[k] || !D.classes[k]) return;
+          var by = {}; seed.classes[k].rows.forEach(function (r) { by[r.d] = r; });
+          D.classes[k].rows.forEach(function (r) { var s2 = by[r.d]; if (!s2 || r.off || s2.off) return; if (r.obj !== s2.obj || r.plan !== s2.plan) { r.obj = s2.obj; r.plan = s2.plan; n++; } });
+          saveClass(k);
+        });
+        D.version = seed.version; save('version', seed.version); render(); alert('Updated ' + n + ' day' + (n === 1 ? '' : 's') + '.');
+      });
+      return;
+    }
     if (b.id === 'skipSeed') { D.version = SEED.version; save('version', SEED.version); render(); return; }
     if (b.id === 'csv') { csv(tab); return; }
     if (b.id === 'undo' && undo) {
