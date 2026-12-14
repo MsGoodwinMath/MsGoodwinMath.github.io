@@ -41,14 +41,46 @@
   function saveObjLinks(o, list) { D.objLinks = D.objLinks || {}; var l = cleanLinks(list); if (l.length) D.objLinks[okey(o)] = l; else delete D.objLinks[okey(o)]; save('objLinks/' + okey(o), l.length ? l : null); }
   function saveNoSchool() { save('noSchool', D.noSchool.map(function (n) { return { d: n.d, reason: n.reason || '' }; })); }
 
+  function seedForDb(seed) {
+    var out = JSON.parse(JSON.stringify(seed));
+    Object.keys(out.classes).forEach(function (k) { out.classes[k].rows = out.classes[k].rows.map(clean); });
+    out.version = seed.version || 1; out.updated = firebase.database.ServerValue.TIMESTAMP;
+    return out;
+  }
+  var SEED = null;
+  function checkSeed() {
+    fetch('/teacher/pacing-seed.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (seed) {
+      SEED = seed; if (D && (seed.version || 1) > (D.version || 1)) render();
+    }).catch(function () {});
+  }
+  function updateBanner() {
+    if (!SEED || !D || (SEED.version || 1) <= (D.version || 1)) return '';
+    return '<div class="msg info noprint" style="margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:260px"><b>Updated plan available.</b> Each day now names the practice students work on: Skill Builder, Core, or Extension (optional), with Skill Builder 1 and 2 for 3.1. Days you\'ve edited stay the way you left them.</span><button class="btn small primary" id="applySeed">Update my plan</button><button class="btn small" id="skipSeed">Keep mine</button></div>';
+  }
+  function applySeed() {
+    var changed = 0, kept = 0;
+    ORDER.forEach(function (k) {
+      if (!SEED.classes[k] || !D.classes[k]) return;
+      var by = {}; SEED.classes[k].rows.forEach(function (r) { by[r.d] = r; });
+      D.classes[k].rows.forEach(function (r) {
+        var n = by[r.d]; if (!n || r.off || n.off) return;
+        if (n.obj === r.obj && n.plan === r.plan) return;
+        if (n.was && r.obj === n.was[0] && r.plan === n.was[1]) { r.obj = n.obj; r.plan = n.plan; changed++; } else kept++;
+      });
+      saveClass(k);
+    });
+    D.version = SEED.version; save('version', SEED.version);
+    return { changed: changed, kept: kept };
+  }
   function start() {
+    checkSeed();
     loadResources().then(function () { var a = document.activeElement; if (D && !(a && a.tagName === 'INPUT' && view.contains(a))) render(); });
     listener = REF.on('value', function (snap) {
       var v = snap.val();
       if (!v || !v.classes) {
         view.innerHTML = '<p class="muted">Setting up your pacing guide from the spreadsheet…</p>';
         fetch('/teacher/pacing-seed.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-          .then(function (seed) { seed.updated = firebase.database.ServerValue.TIMESTAMP; return REF.set(seed); })
+          .then(function (seed) { return REF.set(seedForDb(seed)); })
           .catch(function (e) { view.innerHTML = '<div class="msg err">Couldn\'t set up the pacing guide: ' + esc(e.message || e) + '</div>'; });
         return;
       }
@@ -158,6 +190,7 @@
       (undo ? '<button class="btn small" id="undo">Undo: ' + esc(undo.msg) + '</button>' : '') +
       (D.classes[tab] ? '<button class="btn small" id="csv">Download as spreadsheet</button>' : '') +
       '<button class="btn small" id="print">Print</button></div></div>';
+    h += updateBanner();
     if (D.classes[tab]) h += classView(tab);
     else if (tab === 'cal') h += calView();
     else if (tab === 'quiz') h += quizView();
@@ -251,14 +284,16 @@
     if (b.dataset.cal) { calSel = b.dataset.cal; try { sessionStorage.setItem('pace-cal', calSel); } catch (x) {} render(); return; }
     if (b.dataset.a === 'objlinks') { openLinks('Assignment links for ' + b.dataset.o, objLinks(b.dataset.o).length ? objLinks(b.dataset.o) : [{ t: b.dataset.o + ' Skill Builder', u: '' }, { t: b.dataset.o + ' Core', u: '' }, { t: b.dataset.o + ' Extension', u: '' }], function (l) { saveObjLinks(b.dataset.o, l); render(); }); return; }
     if (b.id === 'print') { window.print(); return; }
+    if (b.id === 'applySeed') { snapshot('plan update'); var res = applySeed(); render(); alert('Updated ' + res.changed + ' day' + (res.changed === 1 ? '' : 's') + '.' + (res.kept ? ' Left ' + res.kept + ' day' + (res.kept === 1 ? '' : 's') + ' you had edited.' : '')); return; }
+    if (b.id === 'skipSeed') { D.version = SEED.version; save('version', SEED.version); render(); return; }
     if (b.id === 'csv') { csv(tab); return; }
     if (b.id === 'undo' && undo) {
-      D.classes = undo.classes; D.noSchool = undo.noSchool; undo = null;
+      D.classes = undo.classes; D.noSchool = undo.noSchool; if (undo.msg === 'plan update') { D.version = 1; save('version', 1); } undo = null;
       ORDER.forEach(saveClass); saveNoSchool(); render(); return;
     }
     if (b.id === 'reset') {
       if (!confirm('Replace all pacing with the original spreadsheet plan?')) return;
-      fetch('/teacher/pacing-seed.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (seed) { undo = null; return REF.set(seed); });
+      fetch('/teacher/pacing-seed.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (seed) { undo = null; return REF.set(seedForDb(seed)); });
       return;
     }
     if (b.dataset.a === 'ns-on') { snapshot('school day ' + fmtS(b.dataset.d)); markOn(b.dataset.d); render(); return; }
