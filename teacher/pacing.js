@@ -3,7 +3,7 @@
    (the spring 2027 spreadsheet plan). */
 (function () {
   'use strict';
-  var CSS = ".bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }\n.save { font-size: 13px; font-weight: 600; color: var(--muted); min-width: 64px; }\n.save.bad { color: var(--warn); }\n.mini:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }\n:root { --quiz:#fff4dc; --quizink:#7a4e00; }\n/* objective summary */\n  .objs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }\n  .oc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; font-size: 13px; line-height: 1.35; }\n  .oc b { font-size: 15px; }\n  .oc .w { font-size: 12px; font-weight: 600; }\n  .oc .w.ok { color: var(--ok); } .oc .w.no { color: var(--warn); }\n\n  /* day table */\n  .tw { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }\n  table.days { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; table-layout: fixed; }\n  .days th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); background: var(--soft); position: sticky; top: 0; }\n  .days td { padding: 3px 6px; border-bottom: 1px solid var(--soft); vertical-align: middle; }\n  .days tr.wk td { background: var(--soft); font-size: 12px; font-weight: 600; color: var(--muted); padding: 6px 10px; letter-spacing: .04em; }\n  .days td.dt { white-space: nowrap; font-weight: 600; width: 112px; padding-left: 12px; }\n  .days td.dt small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }\n  .days input { font: inherit; font-size: 14px; width: 100%; border: 1.5px solid transparent; border-radius: 8px; padding: 6px 8px; background: transparent; color: var(--ink); }\n  .days input:hover { border-color: var(--line); }\n  .days input:focus { border-color: var(--accent); background: #fff; outline: none; }\n  .days input.ob { width: 64px; font-weight: 600; text-align: center; }\n  .days td.gd input { color: var(--accent); font-size: 13px; }\n  .days td.nt input { font-size: 13px; color: var(--muted); }\n  .days tr.quiz td { background: var(--quiz); }\n  .days tr.quiz td.pl input { color: var(--quizink); font-weight: 600; }\n  .days tr.off td { background: #f6f6f6; color: #8a8f99; }\n  .days tr.off td.pl input { color: #8a8f99; font-style: italic; }\n  .days tr.today td.dt { box-shadow: inset 4px 0 0 #f2c94c; }\n  .days td.acts { white-space: nowrap; text-align: right; width: 1%; padding-right: 10px; }\n  .mini { font: inherit; font-size: 12px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 7px; padding: 3px 7px; cursor: pointer; margin-left: 2px; }\n  .mini:hover { color: var(--ink); border-color: var(--ink); }\n@media (hover: hover) { .days td.acts .mini { opacity: 0; } .days tr:hover td.acts .mini, .days tr:focus-within td.acts .mini { opacity: 1; } }\n  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }\n\n  /* quiz + no-school tables */\n  table.list { width: 100%; border-collapse: collapse; font-size: 14px; }\n  .list th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }\n  .list td { padding: 8px; border-bottom: 1px solid var(--soft); }\n  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }\n  .tag.ok { background: var(--okbg); color: var(--ok); } .tag.no { background: var(--warnbg); color: var(--warn); } .tag.mid { background: var(--quiz); color: var(--quizink); }\n  .list input { font: inherit; font-size: 14px; width: 100%; border: 1.5px solid transparent; border-radius: 8px; padding: 5px 8px; }\n  .list input:hover { border-color: var(--line); } .list input:focus { border-color: var(--accent); outline: none; }\n\n  @media print {\n    body { background: #fff; } main { max-width: none; padding: 0; }\n    body .who, .tabs, .bar .actions, .acts, .noprint, #teacher-bar-root, .top p { display: none !important; }\n    .tw, .card { border: 0; } table.days { min-width: 0; font-size: 11px; }\n    .days input { padding: 1px 2px; border: 0; } .days th { position: static; }\n  }";
+  var CSS = ".bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }\n.save { font-size: 13px; font-weight: 600; color: var(--muted); min-width: 64px; }\n.save.bad { color: var(--warn); }\n.mini:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }\n:root { --quiz:#fff4dc; --quizink:#7a4e00; }\n/* links + calendar */\n.lk { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px 4px; }\n.lk:empty { display: none; }\na.lc { font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 1px 8px; background: var(--chip); color: var(--accent); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }\na.lc:hover { text-decoration: underline; }\na.lc.nb { background: #e6f4ec; color: #1f6b45; } a.lc.vid { background: #efe6fb; color: #4b2f7a; }\n.oc .lk { padding: 4px 0 0; }\n.oc .mini { margin: 4px 0 0; }\ndialog.lkd { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; width: min(620px, 94vw); }\ndialog.lkd::backdrop { background: rgba(20, 30, 50, .35); }\n.lkrow { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px; margin-bottom: 8px; }\n.lkrow input { font: inherit; font-size: 14px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 9px; }\n.calbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }\n.calbar .chip { font: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; }\n.calbar .chip[aria-pressed=\"true\"] { background: var(--accent); color: #fff; border-color: var(--accent); }\n.month { margin-bottom: 22px; break-inside: avoid; }\n.month h3 { font-family: \"League Spartan\", \"Lexend\", sans-serif; text-transform: none; letter-spacing: 0; font-size: 22px; color: var(--ink); margin: 0 0 8px; }\n.cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }\n.cal .hd { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 4px; }\n.cday { background: #fff; border: 1px solid var(--line); border-radius: 10px; min-height: 108px; padding: 6px 7px; font-size: 12.5px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }\n.cday.blank { background: transparent; border: 0; }\n.cday.off { background: #f1f1f1; color: #8a8f99; font-style: italic; }\n.cday.today { box-shadow: 0 0 0 3px #f2c94c; }\n.cday .dn { font-weight: 600; color: var(--muted); font-style: normal; }\n.ce { border-radius: 7px; padding: 3px 5px; background: var(--soft); cursor: pointer; }\n.ce:hover { outline: 2px solid var(--accent); }\n.ce.q { background: var(--quiz); color: var(--quizink); font-weight: 600; }\n.ce .ct { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-right: 3px; }\n.ce .co { font-weight: 600; margin-right: 3px; }\n.ce .lk { padding: 2px 0 0; }\n.ce a.lc { font-size: 11px; padding: 0 6px; }\n.cday .cg { margin-top: auto; font-size: 11px; color: var(--accent); font-weight: 600; }\n@media print { .calbar, dialog { display: none !important; } .cday { min-height: 80px; font-size: 10px; } .month { break-inside: avoid; } }\n/* objective summary */\n  .objs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }\n  .oc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; font-size: 13px; line-height: 1.35; }\n  .oc b { font-size: 15px; }\n  .oc .w { font-size: 12px; font-weight: 600; }\n  .oc .w.ok { color: var(--ok); } .oc .w.no { color: var(--warn); }\n\n  /* day table */\n  .tw { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }\n  table.days { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; table-layout: fixed; }\n  .days th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); background: var(--soft); position: sticky; top: 0; }\n  .days td { padding: 3px 6px; border-bottom: 1px solid var(--soft); vertical-align: middle; }\n  .days tr.wk td { background: var(--soft); font-size: 12px; font-weight: 600; color: var(--muted); padding: 6px 10px; letter-spacing: .04em; }\n  .days td.dt { white-space: nowrap; font-weight: 600; width: 112px; padding-left: 12px; }\n  .days td.dt small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }\n  .days input { font: inherit; font-size: 14px; width: 100%; border: 1.5px solid transparent; border-radius: 8px; padding: 6px 8px; background: transparent; color: var(--ink); }\n  .days input:hover { border-color: var(--line); }\n  .days input:focus { border-color: var(--accent); background: #fff; outline: none; }\n  .days input.ob { width: 64px; font-weight: 600; text-align: center; }\n  .days td.gd input { color: var(--accent); font-size: 13px; }\n  .days td.nt input { font-size: 13px; color: var(--muted); }\n  .days tr.quiz td { background: var(--quiz); }\n  .days tr.quiz td.pl input { color: var(--quizink); font-weight: 600; }\n  .days tr.off td { background: #f6f6f6; color: #8a8f99; }\n  .days tr.off td.pl input { color: #8a8f99; font-style: italic; }\n  .days tr.today td.dt { box-shadow: inset 4px 0 0 #f2c94c; }\n  .days td.acts { white-space: nowrap; text-align: right; width: 1%; padding-right: 10px; }\n  .mini { font: inherit; font-size: 12px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 7px; padding: 3px 7px; cursor: pointer; margin-left: 2px; }\n  .mini:hover { color: var(--ink); border-color: var(--ink); }\n@media (hover: hover) { .days td.acts .mini { opacity: 0; } .days tr:hover td.acts .mini, .days tr:focus-within td.acts .mini { opacity: 1; } }\n  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }\n\n  /* quiz + no-school tables */\n  table.list { width: 100%; border-collapse: collapse; font-size: 14px; }\n  .list th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }\n  .list td { padding: 8px; border-bottom: 1px solid var(--soft); }\n  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }\n  .tag.ok { background: var(--okbg); color: var(--ok); } .tag.no { background: var(--warnbg); color: var(--warn); } .tag.mid { background: var(--quiz); color: var(--quizink); }\n  .list input { font: inherit; font-size: 14px; width: 100%; border: 1.5px solid transparent; border-radius: 8px; padding: 5px 8px; }\n  .list input:hover { border-color: var(--line); } .list input:focus { border-color: var(--accent); outline: none; }\n\n  @media print {\n    body { background: #fff; } main { max-width: none; padding: 0; }\n    body .who, .tabs, .bar .actions, .acts, .noprint, #teacher-bar-root, .top p { display: none !important; }\n    .tw, .card { border: 0; } table.days { min-width: 0; font-size: 11px; }\n    .days input { padding: 1px 2px; border: 0; } .days th { position: static; }\n  }";
   window.PacingTab = function (view, db) {
   var $ = function (s, r) { return (r || view).querySelector(s); };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -24,7 +24,8 @@
   var ORDER = ['t3', 't4', 'sfs'];
   try { tab = sessionStorage.getItem('pace-tab') || 't3'; } catch (e) {}
   function setSave(t, bad) { var s = $('#save'); if (s) { s.textContent = t; s.classList.toggle('bad', !!bad); } }
-  function clean(r) { var o = { d: r.d, obj: r.obj || '', plan: r.plan || '', grade: r.grade || '', note: r.note || '' }; if (r.off) o.off = true; return o; }
+  function cleanLinks(a) { return (a || []).filter(function (l) { return l && l.u; }).map(function (l) { return { t: String(l.t || '').trim() || 'Link', u: String(l.u).trim() }; }); }
+  function clean(r) { var o = { d: r.d, obj: r.obj || '', plan: r.plan || '', grade: r.grade || '', note: r.note || '' }; if (r.off) o.off = true; var l = cleanLinks(r.links); if (l.length) o.links = l; return o; }
   function save(path, val) {
     pending[path] = val; setSave('Saving…');
     clearTimeout(timers[path]);
@@ -35,9 +36,13 @@
     }, 500);
   }
   function saveClass(k) { save('classes/' + k + '/rows', D.classes[k].rows.map(clean)); }
+  function okey(o) { return String(o).replace(/[.#$\[\]\/]/g, '_'); }
+  function objLinks(o) { return ((D.objLinks || {})[okey(o)]) || []; }
+  function saveObjLinks(o, list) { D.objLinks = D.objLinks || {}; var l = cleanLinks(list); if (l.length) D.objLinks[okey(o)] = l; else delete D.objLinks[okey(o)]; save('objLinks/' + okey(o), l.length ? l : null); }
   function saveNoSchool() { save('noSchool', D.noSchool.map(function (n) { return { d: n.d, reason: n.reason || '' }; })); }
 
   function start() {
+    loadResources().then(function () { var a = document.activeElement; if (D && !(a && a.tagName === 'INPUT' && view.contains(a))) render(); });
     listener = REF.on('value', function (snap) {
       var v = snap.val();
       if (!v || !v.classes) {
@@ -77,15 +82,44 @@
   }
 
   /* ---------- moving plans around ---------- */
-  var FIELDS = ['obj', 'plan', 'note'];
+  var FIELDS = ['obj', 'plan', 'note', 'links'];
   function snapshot(msg) { undo = { msg: msg, classes: JSON.parse(JSON.stringify(D.classes)), noSchool: JSON.parse(JSON.stringify(D.noSchool)) }; }
+  /* ---------- links to notebook pages and lessons ---------- */
+  var RES = { spreads: {}, lessons: {} };
+  function loadResources() {
+    var nd = function (t) { return String(t || '').replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ''); };
+    return Promise.all([
+      fetch('/notebook-config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch('/lessons/lessons.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      db.ref('content/spreads').once('value').then(function (x) { return x.val() || {}; }).catch(function () { return {}; }),
+      db.ref('content/lessons').once('value').then(function (x) { return x.val() || {}; }).catch(function () { return {}; })
+    ]).then(function (r) {
+      (r[0].spreads || []).forEach(function (sp) { RES.spreads[sp.id] = sp.title || sp.label || sp.id; });
+      Object.keys(r[2]).forEach(function (k) { var sp = r[2][k] || {}; var id = k.replace(/_/g, '-'); if (sp.hidden) delete RES.spreads[id]; else if (sp.title) RES.spreads[id] = sp.title; });
+      (r[1] || []).forEach(function (l) { if (l.pages) RES.lessons[nd(l.pages)] = { slug: l.slug, title: l.title }; });
+      Object.keys(r[3]).forEach(function (slug) { var l = r[3][slug] || {}; if (l.hidden) { Object.keys(RES.lessons).forEach(function (pg) { if (RES.lessons[pg].slug === slug) delete RES.lessons[pg]; }); } else if (l.pages) RES.lessons[nd(l.pages)] = { slug: slug, title: l.title || slug }; });
+    });
+  }
+  function autoLinks(plan) {
+    var out = [], re = /pp?\.\s*(\d+)\s*[\u2013\u2014-]\s*(\d+)/g, m;
+    while ((m = re.exec(plan || ''))) {
+      var id = m[1] + '-' + m[2];
+      if (RES.spreads[id]) out.push({ k: 'nb', t: 'pp. ' + m[1] + '\u2013' + m[2], u: '/?spread=' + id, title: 'Notebook: ' + RES.spreads[id] });
+      var ls = RES.lessons[id];
+      if (ls) out.push({ k: 'vid', t: 'Lesson', u: '/lessons/?lesson=' + encodeURIComponent(ls.slug), title: 'Lesson video: ' + ls.title });
+    }
+    if (/radicals? bookmark/i.test(plan || '') && RES.spreads['radicals-bookmark']) out.push({ k: 'nb', t: 'Bookmark', u: '/?spread=radicals-bookmark', title: 'Notebook: ' + RES.spreads['radicals-bookmark'] });
+    return out;
+  }
+  function chip(l) { return '<a class="lc ' + (l.k || '') + '" href="' + esc(l.u) + '" target="_blank" rel="noopener" title="' + esc(l.title || l.u) + '">' + esc(l.t) + '</a>'; }
+  function rowLinks(r) { return autoLinks(r.plan).concat(cleanLinks(r.links)).map(chip).join(''); }
   function schoolIdx(rows) { var a = []; rows.forEach(function (r, i) { if (!r.off) a.push(i); }); return a; }
   function pushDown(k, i) {           // every plan from row i on moves one school day later
     var rows = D.classes[k].rows, idx = schoolIdx(rows), p = idx.indexOf(i);
     if (p < 0) return '';
     var last = rows[idx[idx.length - 1]], spill = last.obj || last.plan ? (last.obj ? last.obj + ' ' : '') + last.plan : '';
     for (var j = idx.length - 1; j > p; j--) FIELDS.forEach(function (f) { rows[idx[j]][f] = rows[idx[j - 1]][f]; });
-    FIELDS.forEach(function (f) { rows[i][f] = ''; });
+    FIELDS.forEach(function (f) { rows[i][f] = f === 'links' ? null : ''; });
     if (spill) { last.note = (last.note ? last.note + ' · ' : '') + 'Pushed off the end: ' + spill; }
     return spill;
   }
@@ -93,7 +127,7 @@
     var rows = D.classes[k].rows, idx = schoolIdx(rows), p = idx.indexOf(i);
     if (p < 0) return;
     for (var j = p; j < idx.length - 1; j++) FIELDS.forEach(function (f) { rows[idx[j]][f] = rows[idx[j + 1]][f]; });
-    FIELDS.forEach(function (f) { rows[idx[idx.length - 1]][f] = ''; });
+    FIELDS.forEach(function (f) { rows[idx[idx.length - 1]][f] = f === 'links' ? null : ''; });
   }
   function markOff(date, reason) {    // a no-school day for every class
     var spills = [];
@@ -118,17 +152,19 @@
   /* ---------- render ---------- */
   function render() {
     try { sessionStorage.setItem('pace-tab', tab); } catch (e) {}
-    var tabs = ORDER.map(function (k) { return [k, D.classes[k].label]; }).concat([['quiz', 'Quiz dates'], ['off', 'No school']]);
+    var tabs = [['cal', 'Calendar']].concat(ORDER.map(function (k) { return [k, D.classes[k].label]; })).concat([['quiz', 'Quiz dates'], ['off', 'No school']]);
     var h = '<div class="tabs ptabs" role="tablist" style="border-bottom:0;margin-bottom:8px">' + tabs.map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>';
     h += '<div class="bar"><span class="save" id="save"></span><div class="actions">' +
       (undo ? '<button class="btn small" id="undo">Undo: ' + esc(undo.msg) + '</button>' : '') +
       (D.classes[tab] ? '<button class="btn small" id="csv">Download as spreadsheet</button>' : '') +
       '<button class="btn small" id="print">Print</button></div></div>';
     if (D.classes[tab]) h += classView(tab);
+    else if (tab === 'cal') h += calView();
     else if (tab === 'quiz') h += quizView();
     else h += offView();
     h += '<details class="card noprint" style="margin-top:24px"><summary class="muted" style="cursor:pointer">Start over</summary><p style="margin-top:10px">Replace everything here with the original spreadsheet plan. This can\'t be undone.</p><button class="btn small" id="reset">Start over from the spreadsheet</button></details>';
-    view.innerHTML = h;
+    view.innerHTML = h + '<dialog class="lkd" id="lkd"></dialog>';
+    if (focusRow) { var fr = view.querySelector('tr[data-i="' + focusRow + '"] input[data-f="plan"]'); focusRow = null; if (fr) { fr.scrollIntoView({ block: 'center' }); fr.focus(); } }
   }
   function classView(k) {
     var c = D.classes[k], rows = c.rows, weekStart = rows.length ? monday(rows[0].d) : '', lastWk = '';
@@ -138,12 +174,13 @@
     return '<div class="objs">' + summary(k).map(function (s) {
       return '<div class="oc"><b>' + esc(s.obj) + '</b> · ' + s.days + ' day' + (s.days === 1 ? '' : 's') + '<br>' +
         (s.quiz ? 'Quiz ' + fmtS(s.quiz) + ' · closes ' + fmtS(s.close) : 'No quiz day yet') + '<br><span class="w ' + (s.fits === 'ok' ? 'ok' : 'no') + '">' +
-        (!s.quiz ? '' : s.fits === 'ok' ? 'Full window' : s.fits === 'mid' ? 'Ext. time cut short' : 'Window cut short') + '</span></div>';
+        (!s.quiz ? '' : s.fits === 'ok' ? 'Full window' : s.fits === 'mid' ? 'Ext. time cut short' : 'Window cut short') + '</span>' +
+        '<div class="lk">' + objLinks(s.obj).map(chip).join('') + '</div><button class="mini noprint" data-a="objlinks" data-o="' + esc(s.obj) + '">' + (objLinks(s.obj).length ? 'Edit assignment links' : '+ Assignment links') + '</button></div>';
     }).join('') + '</div>';
   }
   function dayTable(k) {
     var c = D.classes[k], rows = c.rows, weekStart = rows.length ? monday(rows[0].d) : '', lastWk = '';
-    var h = '<div class="tw"><table class="days"><colgroup><col style="width:112px"><col style="width:72px"><col><col style="width:15%"><col style="width:17%"><col style="width:206px"></colgroup><thead><tr><th>Date</th><th>Obj</th><th>Plan</th><th>Grade dates</th><th>Notes</th><th class="noprint"></th></tr></thead><tbody>';
+    var h = '<div class="tw"><table class="days"><colgroup><col style="width:112px"><col style="width:72px"><col><col style="width:15%"><col style="width:17%"><col style="width:262px"></colgroup><thead><tr><th>Date</th><th>Obj</th><th>Plan</th><th>Grade dates</th><th>Notes</th><th class="noprint"></th></tr></thead><tbody>';
     rows.forEach(function (r, i) {
       var wk = monday(r.d);
       if (wk !== lastWk) {
@@ -154,14 +191,14 @@
       var cls = (r.off ? 'off ' : '') + (isQuiz(r) ? 'quiz ' : '') + (r.d === TODAY ? 'today' : '');
       h += '<tr class="' + cls + '" data-i="' + i + '"><td class="dt">' + fmt(r.d) + '</td>' +
         '<td><input class="ob" data-f="obj" value="' + esc(r.obj) + '" aria-label="Objective ' + fmt(r.d) + '"' + (r.off ? ' disabled' : '') + '></td>' +
-        '<td class="pl"><input data-f="plan" value="' + esc(r.plan) + '" aria-label="Plan ' + fmt(r.d) + '"></td>' +
+        '<td class="pl"><input data-f="plan" value="' + esc(r.plan) + '" aria-label="Plan ' + fmt(r.d) + '"><div class="lk">' + (r.off ? '' : rowLinks(r)) + '</div></td>' +
         '<td class="gd"><input data-f="grade" value="' + esc(r.grade) + '" aria-label="Grade dates ' + fmt(r.d) + '"></td>' +
         '<td class="nt"><input data-f="note" value="' + esc(r.note) + '" aria-label="Notes ' + fmt(r.d) + '"></td>' +
         '<td class="acts">' + (r.off
           ? '<button class="mini" data-a="on" title="Make this a school day again (every class)">School day</button>'
-          : '<button class="mini" data-a="down" title="Push this day\'s plan and everything after it one day later">Push ↓</button><button class="mini" data-a="up" title="Remove this day\'s plan and pull everything after it one day earlier">Pull ↑</button><button class="mini" data-a="off" title="No school this day for every class; plans get pushed back">No school</button>') + '</td></tr>';
+          : '<button class="mini" data-a="down" title="Push this day\'s plan and everything after it one day later">Push ↓</button><button class="mini" data-a="up" title="Remove this day\'s plan and pull everything after it one day earlier">Pull ↑</button><button class="mini" data-a="off" title="No school this day for every class; plans get pushed back">No school</button><button class="mini" data-a="links" title="Add links for this day (activity, Canvas page, worksheet)">Links</button>') + '</td></tr>';
     });
-    h += '</tbody></table></div><p class="legend">Quiz days (Plan starts with "Quiz") are highlighted, and they set the retake dates on the Quiz dates tab. <b>Push ↓</b> moves this day and everything after it one school day later. <b>Pull ↑</b> removes this day\'s plan and moves everything after it one day earlier. <b>No school</b> marks the day off for all three classes and pushes their plans back. Grade dates stay put.</p>';
+    h += '</tbody></table></div><p class="legend">Quiz days (Plan starts with "Quiz") are highlighted, and they set the retake dates on the Quiz dates tab. <b>Push ↓</b> moves this day and everything after it one school day later. <b>Pull ↑</b> removes this day\'s plan and moves everything after it one day earlier. <b>No school</b> marks the day off for all three classes and pushes their plans back. Grade dates stay put. Pages like "pp. 4–5" link to that notebook spread and its lesson video on their own. Use <b>Links</b> to add an activity or Canvas page for a day, and <b>+ Assignment links</b> above for an objective\'s Skill Builder, Core and Extension.</p>';
     return h;
   }
   function quizView() {
@@ -191,7 +228,13 @@
     if (x.dataset.f === 'plan' || x.dataset.f === 'obj') tr.classList.toggle('quiz', isQuiz(r));
     saveClass(tab);
   });
-  view.addEventListener('change', function (e) { if ((e.target.dataset.f === 'plan' || e.target.dataset.f === 'obj') && D.classes[tab]) { var o = $('.objs', view); if (o) o.outerHTML = objChips(tab); } });
+  view.addEventListener('change', function (e) {
+    if ((e.target.dataset.f === 'plan' || e.target.dataset.f === 'obj') && D.classes[tab]) {
+      var o = $('.objs', view); if (o) o.outerHTML = objChips(tab);
+      var tr = e.target.closest('tr[data-i]'); if (tr) { var lk = tr.querySelector('.lk'); if (lk) lk.innerHTML = rowLinks(D.classes[tab].rows[+tr.dataset.i]); }
+    }
+    if (e.target.dataset.cal) { calSel = e.target.dataset.cal; render(); }
+  });
   view.addEventListener('keydown', function (e) {
     var x = e.target; if (x.tagName !== 'INPUT' || !x.closest('table.days')) return;
     if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -202,8 +245,11 @@
     }
   });
   view.addEventListener('click', function (e) {
+    if (!e.target.closest('a')) { var ce = e.target.closest('.ce'); if (ce) { tab = ce.dataset.k; focusRow = ce.dataset.i; render(); return; } }
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
+    if (b.dataset.cal) { calSel = b.dataset.cal; try { sessionStorage.setItem('pace-cal', calSel); } catch (x) {} render(); return; }
+    if (b.dataset.a === 'objlinks') { openLinks('Assignment links for ' + b.dataset.o, objLinks(b.dataset.o).length ? objLinks(b.dataset.o) : [{ t: b.dataset.o + ' Skill Builder', u: '' }, { t: b.dataset.o + ' Core', u: '' }, { t: b.dataset.o + ' Extension', u: '' }], function (l) { saveObjLinks(b.dataset.o, l); render(); }); return; }
     if (b.id === 'print') { window.print(); return; }
     if (b.id === 'csv') { csv(tab); return; }
     if (b.id === 'undo' && undo) {
@@ -218,6 +264,7 @@
     if (b.dataset.a === 'ns-on') { snapshot('school day ' + fmtS(b.dataset.d)); markOn(b.dataset.d); render(); return; }
     var tr = b.closest('tr[data-i]'); if (!tr) return;
     var i = +tr.dataset.i, rows = D.classes[tab].rows, r = rows[i];
+    if (b.dataset.a === 'links') { openLinks('Links for ' + fmt(r.d), cleanLinks(r.links).length ? cleanLinks(r.links) : [{ t: '', u: '' }], function (l) { r.links = cleanLinks(l); if (!r.links.length) delete r.links; saveClass(tab); render(); }); return; }
     if (b.dataset.a === 'down') {
       snapshot('push ' + fmtS(r.d));
       var s = pushDown(tab, i); saveClass(tab); render();
@@ -236,9 +283,75 @@
       snapshot('school day ' + fmtS(r.d)); markOn(r.d); render();
     }
   });
+  var calSel = 'both', focusRow = null;
+  try { calSel = sessionStorage.getItem('pace-cal') || 'both'; } catch (e) {}
+  function entryFor(k, d) { var rows = D.classes[k].rows; for (var i = 0; i < rows.length; i++) if (rows[i].d === d) return { k: k, i: i, r: rows[i] }; return null; }
+  function calView() {
+    var off = {}; (D.noSchool || []).forEach(function (n) { off[n.d] = n.reason || 'No school'; });
+    var all = []; ORDER.forEach(function (k) { D.classes[k].rows.forEach(function (r) { all.push(r.d); }); });
+    all.sort();
+    var groups = calSel === 'p1' ? [['sfs']] : calSel === 'p34' ? [['t3', 't4']] : [['t3', 't4'], ['sfs']];
+    var tagOf = { t3: 'P3–4', t4: 'P3–4', sfs: 'P1' };
+    var h = '<div class="calbar"><span class="muted" style="font-size:13px">Show</span>' +
+      [['both', 'All classes'], ['p34', 'Periods 3 & 4'], ['p1', 'Period 1 (SFS)']].map(function (o) { return '<button class="chip" data-cal="' + o[0] + '" aria-pressed="' + (calSel === o[0]) + '">' + o[1] + '</button>'; }).join('') +
+      '<span class="muted" style="font-size:13px;margin-left:6px">Click a day to edit it.</span></div>';
+    if (!all.length) return h;
+    var m = P(all[0]); m.setDate(1); var last = P(all[all.length - 1]);
+    while (m <= last) {
+      var y = m.getFullYear(), mo = m.getMonth();
+      h += '<section class="month"><h3>' + m.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</h3><div class="cal">' +
+        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(function (d) { return '<div class="hd">' + d + '</div>'; }).join('');
+      var first = new Date(y, mo, 1); if (iso(first) < all[0]) first = P(monday(all[0]));
+      var lead = (first.getDay() + 6) % 7; if (lead > 4) lead = 0;
+      for (var b = 0; b < lead; b++) h += '<div class="cday blank"></div>';
+      for (var d = new Date(first); d.getMonth() === mo; d.setDate(d.getDate() + 1)) {
+        var w = d.getDay(); if (w === 0 || w === 6) continue;
+        var key = iso(d), num = d.getDate();
+        if (key > all[all.length - 1]) break;
+        if (off[key]) { h += '<div class="cday off"><span class="dn">' + num + '</span>' + esc(off[key]) + '</div>'; continue; }
+        var ents = [], grade = '';
+        groups.forEach(function (g) { for (var j = 0; j < g.length; j++) { var e = entryFor(g[j], key); if (e) { ents.push(e); if (e.r.grade) grade = e.r.grade; break; } } });
+        h += '<div class="cday' + (key === TODAY ? ' today' : '') + '"><span class="dn">' + num + '</span>' +
+          ents.map(function (e) {
+            if (e.r.off) return '';
+            if (!e.r.obj && !e.r.plan) return '';
+            return '<div class="ce' + (isQuiz(e.r) ? ' q' : '') + '" data-k="' + e.k + '" data-i="' + e.i + '" title="Edit in ' + esc(D.classes[e.k].label) + '">' +
+              (groups.length > 1 ? '<span class="ct">' + tagOf[e.k] + '</span>' : '') + (e.r.obj ? '<span class="co">' + esc(e.r.obj) + '</span>' : '') + esc(e.r.plan) +
+              '<div class="lk">' + rowLinks(e.r) + '</div></div>';
+          }).join('') + (grade ? '<div class="cg">' + esc(grade) + '</div>' : '') + '</div>';
+      }
+      h += '</div></section>';
+      m = new Date(y, mo + 1, 1);
+    }
+    return h;
+  }
+  function openLinks(title, list, done) {
+    var dlg = $('#lkd'); if (!dlg) return;
+    var rows = list.map(function (l) { return { t: l.t || '', u: l.u || '' }; });
+    function draw() {
+      dlg.innerHTML = '<h2>' + esc(title) + '</h2><p class="muted" style="font-size:13px">Name each link and paste its address (https://…). Leave the address blank to skip a row.</p>' +
+        rows.map(function (l, i) { return '<div class="lkrow"><input data-li="' + i + '" data-lf="t" value="' + esc(l.t) + '" placeholder="Name" aria-label="Link name"><input data-li="' + i + '" data-lf="u" value="' + esc(l.u) + '" placeholder="https://" aria-label="Link address"><button class="mini" data-ldel="' + i + '" aria-label="Remove">×</button></div>'; }).join('') +
+        '<div class="actions" style="margin-top:10px"><button class="btn small" data-ladd="1">+ Add link</button><span style="flex:1"></span><button class="btn small" data-lcancel="1">Cancel</button><button class="btn small primary" data-lsave="1">Save</button></div><div id="lkerr"></div>';
+    }
+    draw();
+    dlg.oninput = function (e) { var x = e.target; if (x.dataset.li !== undefined) rows[+x.dataset.li][x.dataset.lf] = x.value; };
+    dlg.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.ladd) { rows.push({ t: '', u: '' }); draw(); dlg.querySelectorAll('input[data-lf="t"]')[rows.length - 1].focus(); }
+      else if (b.dataset.ldel) { rows.splice(+b.dataset.ldel, 1); draw(); }
+      else if (b.dataset.lcancel) dlg.close();
+      else if (b.dataset.lsave) {
+        var bad = rows.filter(function (l) { return l.u.trim() && !/^https?:\/\//i.test(l.u.trim()); });
+        if (bad.length) { dlg.querySelector('#lkerr').innerHTML = '<div class="msg err">Addresses need to start with https:// (check "' + esc(bad[0].t || bad[0].u) + '").</div>'; return; }
+        dlg.close(); done(rows.filter(function (l) { return l.u.trim(); }));
+      }
+    };
+    dlg.showModal();
+    var f = dlg.querySelector('input[data-lf="u"]'); if (f) f.focus();
+  }
   function csv(k) {
     var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var lines = [['Date', 'Objective', 'Plan', 'Grade dates', 'Notes'].join(',')].concat(D.classes[k].rows.map(function (r) { return [r.d, r.obj, r.plan, r.grade, r.note].map(q).join(','); }));
+    var lines = [['Date', 'Objective', 'Plan', 'Grade dates', 'Notes', 'Links'].join(',')].concat(D.classes[k].rows.map(function (r) { return [r.d, r.obj, r.plan, r.grade, r.note, cleanLinks(r.links).map(function (l) { return l.t + ': ' + l.u; }).join(' | ')].map(q).join(','); }));
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }));
     a.download = 'Pacing ' + D.classes[k].short + '.csv'; document.body.appendChild(a); a.click(); a.remove();
