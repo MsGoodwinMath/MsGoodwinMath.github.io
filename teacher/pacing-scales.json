@@ -1,0 +1,266 @@
+{
+ "1.1": {
+  "name": "Linear equations",
+  "std": "A1.A-REI.B.3",
+  "ican": "I can solve linear equations with one variable.",
+  "levels": [
+   "Multi-step equations using at least two of: distributing, combining like terms, variables on both sides",
+   "Multi-step equations using all three skills separately",
+   "Distributing and combining like terms on both sides, including infinite and no solution",
+   "Create and solve equations for application problems"
+  ]
+ },
+ "1.2": {
+  "name": "Linear inequalities",
+  "std": "A1.A-REI.B.3",
+  "ican": "I can solve linear inequalities in one variable.",
+  "levels": [
+   "Basic multi-step inequalities, including reversing the sign",
+   "Multi-step inequalities shown on a number line and in interval notation",
+   "Compound (and/or) inequalities on a number line and in interval notation",
+   "Compound inequalities with infinite or no solution"
+  ]
+ },
+ "1.3": {
+  "name": "Absolute value equations",
+  "std": "ACT.A.606",
+  "ican": "I can solve absolute value equations.",
+  "levels": [
+   "One inverse operation",
+   "Multiple inverse operations, no isolating needed",
+   "Isolate the absolute value first",
+   "Detect equations with no solution"
+  ]
+ },
+ "1.4": {
+  "name": "Radical equations",
+  "std": "A2.A-REI.A.2",
+  "ican": "I can solve radical equations.",
+  "levels": [
+   "One inverse operation",
+   "Multiple inverse operations, no isolating needed",
+   "Isolate the radical first",
+   "Equations with an extraneous solution"
+  ]
+ },
+ "1.5": {
+  "name": "Rational equations",
+  "std": "A2.A-REI.A.2",
+  "ican": "I can solve fractional and rational equations.",
+  "levels": [
+   "Numerical denominators",
+   "Variable expression denominators",
+   "Multi-step with common denominators",
+   "Multi-step without common denominators"
+  ]
+ },
+ "2.1": {
+  "name": "Graphing linear equations",
+  "std": "A2.F-IF.C.7",
+  "ican": "I can graph linear equations.",
+  "levels": [
+   "Graph two lines in slope-intercept form",
+   "Graph more than two lines in slope-intercept form",
+   "Graph from standard form, including horizontal and vertical lines",
+   "Solve systems by graphing"
+  ]
+ },
+ "2.2": {
+  "name": "Writing linear equations",
+  "std": "A2.F-BF.A.1",
+  "ican": "I can write the equation of a line.",
+  "levels": [
+   "Point-slope form from a graph or slope and point",
+   "Slope-intercept form from a graph or slope and point",
+   "Slope-intercept form from two points",
+   "Lines parallel or perpendicular through a point"
+  ]
+ },
+ "2.3": {
+  "name": "Systems of equations",
+  "std": "A2.A-REI.C.7",
+  "ican": "I can solve systems of linear equations algebraically.",
+  "levels": [
+   "Check if a point is a solution",
+   "Solve systems already set up for substitution or elimination",
+   "Solve systems needing manipulation, including infinite and no solution",
+   "Application problems with systems"
+  ]
+ },
+ "2.4": {
+  "name": "Linear inequalities on the plane",
+  "std": "A1.A-REI.D.12",
+  "ican": "I can graph linear inequalities on the coordinate plane.",
+  "levels": [
+   "Graph two inequalities in slope-intercept form",
+   "Graph more than two inequalities in slope-intercept form",
+   "Graph inequalities from standard form",
+   "Graph systems of inequalities"
+  ]
+ },
+ "3.1": {
+  "name": "Factoring polynomials",
+  "std": "A2.A-SSE.A.2",
+  "ican": "I can factor polynomial expressions.",
+  "levels": [
+   "Basic polynomials with at least 2 methods",
+   "Basic polynomials with at least 3 methods",
+   "More complex polynomials with all 4 methods",
+   "Higher-order polynomials needing multiple techniques"
+  ]
+ },
+ "3.2": {
+  "name": "Solving quadratics (factoring, square roots)",
+  "std": "A2.A-REI.B.4",
+  "ican": "I can solve quadratic equations by factoring and the square root property.",
+  "levels": [
+   "Equations equal to zero with at least 1 method",
+   "Equations equal to zero with both methods",
+   "Equations that need rearranging, both methods",
+   "Equations needing multiple factoring techniques"
+  ]
+ },
+ "3.3": {
+  "name": "Completing the square and quadratic formula",
+  "std": "A2.A-REI.B.4",
+  "ican": "I can solve quadratic equations by completing the square and quadratic formula.",
+  "levels": [
+   "Basic equations, no rearranging",
+   "Level 3 equations with either method",
+   "Either method, including identifying no solution",
+   "Both methods, rearranging and leading coefficient not 1"
+  ]
+ },
+ "3.4": {
+  "name": "Graphing quadratics",
+  "std": "A2.F-IF.B.4",
+  "ican": "I can graph quadratic equations and find key characteristics.",
+  "levels": [
+   "Key characteristics from a graph",
+   "Graph and find at least 2 key characteristics",
+   "Graph and find all key characteristics",
+   "Application problems (min/max, zeros)"
+  ]
+ },
+ "4.1": {
+  "name": "Functions, domain and range",
+  "std": "A1.F-IF.A.1",
+  "ican": "I can determine if relations are functions and describe their domain and range.",
+  "levels": [
+   "Function or not, domain and range in 2 representations",
+   "Same in 3 representations",
+   "Discrete and continuous functions",
+   "Continuous functions with infinite intervals"
+  ]
+ },
+ "4.2": {
+  "name": "Evaluating functions",
+  "std": "A1.F-IF.A.2",
+  "ican": "I can evaluate a function algebraically, numerically, and graphically.",
+  "levels": [
+   "Evaluate from a graph, equation, or table",
+   "Evaluate and solve from a graph, equation, and table",
+   "Operations on functions",
+   "Composite functions"
+  ]
+ },
+ "4.3": {
+  "name": "Graphing functions with tables",
+  "std": "A1.F-IF.C.7",
+  "ican": "I can graph functions with a table of values.",
+  "levels": [
+   "Some basic functions with preselected x-values",
+   "Basic functions with preselected x-values",
+   "Functions using a table of values",
+   "Describe key characteristics of the graph"
+  ]
+ },
+ "4.4": {
+  "name": "Function transformations",
+  "std": "A2.F-BF.B.3",
+  "ican": "I can graph functions using transformations.",
+  "levels": [
+   "Graph parent functions and translations",
+   "Intervals of increase and decrease",
+   "Describe the transformation",
+   "Find a point's new location after a transformation"
+  ]
+ },
+ "5.1": {
+  "name": "Pythagorean theorem and special right triangles",
+  "std": "ACT.G.602/603",
+  "ican": "I can use the Pythagorean Theorem and properties of special right triangles to find missing side lengths.",
+  "levels": [
+   "Pythagorean Theorem",
+   "30-60-90 OR 45-45-90 triangles",
+   "30-60-90 AND 45-45-90 triangles",
+   "Real-world context"
+  ]
+ },
+ "5.2": {
+  "name": "Trig ratios",
+  "std": "ACT.G.604",
+  "ican": "I can find side lengths and angles using trigonometric ratios.",
+  "levels": [
+   "Missing sides OR missing angles",
+   "Missing sides AND missing angles",
+   "Solve a whole right triangle, multi-step",
+   "Real-world context"
+  ]
+ },
+ "5.3": {
+  "name": "Law of sines and law of cosines",
+  "std": "G.GSRT.D.11",
+  "ican": "I can find side lengths and angles using Law of Sines and Law of Cosines.",
+  "levels": [
+   "Missing side or angle with one law",
+   "Missing sides and angles with one law",
+   "Problems needing both laws",
+   "Real-world context"
+  ]
+ },
+ "6.1": {
+  "name": "Central tendency and spread",
+  "std": "A1.S-ID.A.2",
+  "ican": "I can calculate and interpret measures of central tendency and measures of spread.",
+  "levels": [
+   "Make observations about the measures",
+   "Apply the formulas",
+   "Calculate, interpret, and choose measures",
+   "Complex problems with spreadsheet software"
+  ]
+ },
+ "6.2": {
+  "name": "Two-way frequency tables",
+  "std": "A1.S-ID.B.5",
+  "ican": "I can create and interpret two-way frequency tables, including joint, marginal, and conditional relative frequencies.",
+  "levels": [
+   "Construct two-way tables",
+   "Create and interpret with basic understanding",
+   "Create and interpret joint, marginal, conditional frequencies",
+   "Complex tables with spreadsheet software"
+  ]
+ },
+ "6.3": {
+  "name": "Probability of simple events",
+  "std": "P.S-CP.B.9",
+  "ican": "I can use permutations and combinations to find probabilities of simple events.",
+  "levels": [
+   "Simple probability without permutations or combinations",
+   "Permutations or combinations",
+   "Permutations and combinations",
+   "Real-world problems"
+  ]
+ },
+ "6.4": {
+  "name": "Probability of compound events",
+  "std": "P.S-CP.B.9",
+  "ican": "I can use permutations and combinations to find probabilities of compound events.",
+  "levels": [
+   "Compound probability without permutations or combinations",
+   "Permutations or combinations",
+   "Permutations and combinations",
+   "Real-world problems"
+  ]
+ }
+}
