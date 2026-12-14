@@ -451,6 +451,37 @@
     if (/^pp?\./.test(head)) return [[10, 'Bell work', ''], [25, 'Notes', head + (head.indexOf('(') < 0 && autoLinks(head)[0] ? ' (' + (autoLinks(head)[0].title || '').replace(/^Notebook: /, '') + ')' : '')], [45, 'Practice', work], [10, 'Wrap-up', 'Check for understanding; students check off notes and practice.']];
     return [[90, head || 'Plan', '']];
   }
+  function dayType(p) {
+    var h = String(p || '').split(' · ')[0];
+    if (/^\s*quiz/i.test(h)) return 'quiz';
+    if (/^activity:/i.test(h)) return 'act';
+    if (/^work time/i.test(h)) return 'work';
+    if (/^review/i.test(h)) return 'review';
+    if (/catch-up|retake/i.test(h)) return 'catch';
+    if (/^pp?\./.test(h)) return 'notes';
+    return 'other';
+  }
+  var ELD = {
+    notes: { std: ['2', '9'], obj: 'Students will explain the steps for today\'s notes example to a partner using sequence words (first, next, then) and today\'s vocabulary.', frames: ['First, I ___. Next, I ___. Then, I ___.', '___ means ___.', 'I know my answer is right because ___.'], talk: 'Turn and talk: partners take turns explaining one example step by step.' },
+    work: { std: ['6'], obj: 'Students will ask a partner or the teacher a question to clarify a step, using a question stem.', frames: ['How did you get ___?', 'I don\'t understand the step where ___.', 'Can you show me how you ___?'], talk: 'Partner check: compare one answer and ask a clarifying question.' },
+    act: { std: ['6d'], obj: 'Students will discuss their reasoning with their group using academic vocabulary and agree/disagree stems.', frames: ['I agree with ___ because ___.', 'I solved it differently. I ___.', 'Our group thinks ___ because ___.'], talk: 'Cooperative groups: each member explains one answer.' },
+    review: { std: ['9', '5'], obj: 'Students will explain how to solve a quiz-level problem out loud using transition words and domain-specific vocabulary.', frames: ['To solve ___, first ___ because ___.', 'The most important step is ___ because ___.', 'A mistake to watch for is ___.'], talk: 'Turn and talk before sharing with the class.' },
+    quiz: { std: ['8'], obj: 'After the quiz, students will identify an error in a worked solution and explain the correct step in writing.', frames: ['The mistake was ___.', 'The correct step is ___ because ___.', 'Next time I will ___.'], talk: 'Fix it (error analysis) with a partner once quizzes are returned.' },
+    catch: { std: ['8', '6'], obj: 'Students will explain a correction or teach a problem to a partner using a sentence frame (Fix it / Teach it).', frames: ['My mistake was ___. The correct step is ___ because ___.', 'To solve this, first ___.', 'What question do you have about ___?'], talk: 'Teach it: partners take turns explaining a problem.' },
+    other: { std: ['6d'], obj: 'Students will share an idea with a partner using a sentence frame.', frames: ['I think ___ because ___.'], talk: 'Turn and talk.' }
+  };
+  function eldSection(r, sc) {
+    var E = (RES.scales && RES.scales._elp) || null; if (!E) return '';
+    var t = ELD[dayType(r.plan)] || ELD.other;
+    var stds = t.std.map(function (k) { var st = E.standards[k]; if (!st) return ''; var codes = Object.keys(st.pi);
+      return '<div class="elps"><b>' + esc(st.title) + '</b><table class="eld3"><tr>' + codes.map(function (c) { return '<td><b>' + esc(c) + '</b> ' + esc(st.pi[c]) + '</td>'; }).join('') + '</tr></table></div>'; }).join('');
+    var voc = sc && sc.vocab ? '<div class="voc"><b>Key vocabulary</b> ' + sc.vocab.map(function (v) { return esc(v.en) + ' <i>(' + esc(v.es) + ')</i>'; }).join(' · ') + '</div>' : '';
+    return '<h2>English language development</h2>' + stds +
+      '<p><b>Language objective:</b> ' + esc(t.obj) + '</p>' +
+      '<p><b>Sentence frames:</b> ' + t.frames.map(esc).join(' &nbsp;|&nbsp; ') + '</p>' +
+      '<p><b>Discourse:</b> ' + esc(t.talk) + '</p>' + voc +
+      '<table class="eld3 sup"><tr><td><b>Pre-Emergent/Emergent</b><br>' + esc(E.supports['PE/E']) + '</td><td><b>Basic</b><br>' + esc(E.supports.Basic) + '</td><td><b>Intermediate</b><br>' + esc(E.supports.Intermediate) + '</td></tr></table>';
+  }
   function planSection(k, i) {
     var c = D.classes[k], r = c.rows[i], sc = RES.scales[r.obj], u = unitOf(r.obj), acc = UNITA[u] || '#2f5d9e', lt = UNITL[u] || '#eef1f6';
     var sm = summary(k).find(function (x) { return x.obj === r.obj; }) || {};
@@ -464,6 +495,7 @@
       (sc ? '<div class="slo"><div><b>SLO ' + esc(r.obj) + '</b> · ' + esc(sc.std) + '</div><div class="ican">' + esc(sc.ican) + '</div><table class="lv"><tr>' + sc.levels.map(function (l, j) { return '<td><b>' + (j + 1) + '</b> ' + esc(l) + '</td>'; }).join('') + '</tr></table></div>' : '') +
       '<h2>Today</h2><p class="today">' + esc(r.plan || '') + '</p>' +
       '<table class="ag"><thead><tr><th>Time</th><th>What</th><th>Details</th></tr></thead><tbody>' + ag.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      eldSection(r, sc) +
       (links.length ? '<h2>Links</h2><ul class="links">' + links.map(function (l) { var u2 = /^https?:/.test(l.u) ? l.u : location.origin + l.u; return '<li><b>' + esc(l.title ? l.title.replace(/^Notebook: /, 'Notebook pp. ' + l.t.replace(/^pp\. /, '') + ': ').replace(/^Lesson video: /, 'Lesson video: ') : l.t) + '</b><br><span>' + esc(u2) + '</span></li>'; }).join('') + '</ul>' : '') +
       (r.obj && sm.quiz ? '<h2>Learning cycle</h2><p>Quiz <b>' + esc(fmt(sm.quiz)) + '</b> · retakes close <b>' + esc(fmt(sm.close)) + '</b> · extended time <b>' + esc(fmt(sm.ext)) + '</b>. Learn: notes + Skill Builder + Core. Revise: 2 of 3 (Summarize, Fix it, Teach it). One retake after Fix it on the quiz and a retake ticket.</p>' : '') +
       (r.grade ? '<p class="grade">' + esc(r.grade) + '</p>' : '') +
@@ -480,6 +512,7 @@
       '.slo{background:var(--lt);border-radius:10px;padding:9px 12px;margin:12px 0}.ican{font-style:italic;margin:2px 0 6px}.lv{width:100%;border-collapse:collapse;font-size:11px}.lv td{vertical-align:top;padding:4px 6px;border-left:2px solid #fff;width:25%}.lv td b{color:var(--acc)}' +
       'h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}.today{font-size:15px;font-weight:600;margin:0}' +
       '.ag{width:100%;border-collapse:collapse;margin-top:8px}.ag th{text-align:left;font-size:11px;color:#556073;border-bottom:1.5px solid #d9dee8;padding:4px 6px}.ag td{border-bottom:1px solid #eef1f6;padding:6px;vertical-align:top}.ag td:first-child{white-space:nowrap;width:60px;color:#556073}.ag td:nth-child(2){width:170px}' +
+      '.elps{margin:4px 0 6px}.eld3{width:100%;border-collapse:collapse;font-size:11px;margin-top:3px}.eld3 td{vertical-align:top;padding:4px 6px;background:var(--lt);border-left:2px solid #fff;width:33%}.eld3 td b{color:var(--acc)}.eld3.sup td{background:#f6f7fa}.voc{background:var(--lt);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px}.voc i{color:#556073}' +
       '.links{margin:0;padding-left:18px}.links li{margin-bottom:4px}.links span{color:#556073;font-size:11px;word-break:break-all}.grade{color:#2f5d9e;font-weight:600}' +
       '.notes{min-height:1.2in;border:1px dashed #d9dee8;border-radius:8px;padding:8px;white-space:pre-wrap}[contenteditable]:focus{outline:2px solid #f2c94c}' +
       '@page{size:letter;margin:.4in}@media print{body{background:#fff}.bar{display:none}.lp{box-shadow:none;margin:0;padding:0;max-width:none;border-top-width:8px}}';

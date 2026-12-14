@@ -8,6 +8,36 @@
    "Multi-step equations using all three skills separately",
    "Distributing and combining like terms on both sides, including infinite and no solution",
    "Create and solve equations for application problems"
+  ],
+  "vocab": [
+   {
+    "en": "equation",
+    "es": "ecuación"
+   },
+   {
+    "en": "variable",
+    "es": "variable"
+   },
+   {
+    "en": "solution",
+    "es": "solución"
+   },
+   {
+    "en": "distribute",
+    "es": "distribuir"
+   },
+   {
+    "en": "like terms",
+    "es": "términos semejantes"
+   },
+   {
+    "en": "inverse operation",
+    "es": "operación inversa"
+   },
+   {
+    "en": "isolate",
+    "es": "aislar"
+   }
   ]
  },
  "1.2": {
@@ -19,6 +49,36 @@
    "Multi-step inequalities shown on a number line and in interval notation",
    "Compound (and/or) inequalities on a number line and in interval notation",
    "Compound inequalities with infinite or no solution"
+  ],
+  "vocab": [
+   {
+    "en": "inequality",
+    "es": "desigualdad"
+   },
+   {
+    "en": "greater than",
+    "es": "mayor que"
+   },
+   {
+    "en": "less than",
+    "es": "menor que"
+   },
+   {
+    "en": "number line",
+    "es": "recta numérica"
+   },
+   {
+    "en": "interval notation",
+    "es": "notación de intervalo"
+   },
+   {
+    "en": "compound inequality",
+    "es": "desigualdad compuesta"
+   },
+   {
+    "en": "reverse the sign",
+    "es": "invertir el signo"
+   }
   ]
  },
  "1.3": {
@@ -30,6 +90,28 @@
    "Multiple inverse operations, no isolating needed",
    "Isolate the absolute value first",
    "Detect equations with no solution"
+  ],
+  "vocab": [
+   {
+    "en": "absolute value",
+    "es": "valor absoluto"
+   },
+   {
+    "en": "distance",
+    "es": "distancia"
+   },
+   {
+    "en": "isolate",
+    "es": "aislar"
+   },
+   {
+    "en": "two cases",
+    "es": "dos casos"
+   },
+   {
+    "en": "no solution",
+    "es": "sin solución"
+   }
   ]
  },
  "1.4": {
@@ -41,6 +123,28 @@
    "Multiple inverse operations, no isolating needed",
    "Isolate the radical first",
    "Equations with an extraneous solution"
+  ],
+  "vocab": [
+   {
+    "en": "radical",
+    "es": "radical"
+   },
+   {
+    "en": "square root",
+    "es": "raíz cuadrada"
+   },
+   {
+    "en": "square both sides",
+    "es": "elevar al cuadrado ambos lados"
+   },
+   {
+    "en": "isolate",
+    "es": "aislar"
+   },
+   {
+    "en": "extraneous solution",
+    "es": "solución extraña"
+   }
   ]
  },
  "1.5": {
@@ -52,6 +156,28 @@
    "Variable expression denominators",
    "Multi-step with common denominators",
    "Multi-step without common denominators"
+  ],
+  "vocab": [
+   {
+    "en": "rational equation",
+    "es": "ecuación racional"
+   },
+   {
+    "en": "denominator",
+    "es": "denominador"
+   },
+   {
+    "en": "numerator",
+    "es": "numerador"
+   },
+   {
+    "en": "least common denominator",
+    "es": "mínimo común denominador"
+   },
+   {
+    "en": "multiply both sides",
+    "es": "multiplicar ambos lados"
+   }
   ]
  },
  "2.1": {
@@ -63,6 +189,32 @@
    "Graph more than two lines in slope-intercept form",
    "Graph from standard form, including horizontal and vertical lines",
    "Solve systems by graphing"
+  ],
+  "vocab": [
+   {
+    "en": "slope",
+    "es": "pendiente"
+   },
+   {
+    "en": "y-intercept",
+    "es": "intersección con el eje y"
+   },
+   {
+    "en": "slope-intercept form",
+    "es": "forma pendiente-intersección"
+   },
+   {
+    "en": "standard form",
+    "es": "forma estándar"
+   },
+   {
+    "en": "graph",
+    "es": "gráfica"
+   },
+   {
+    "en": "system of equations",
+    "es": "sistema de ecuaciones"
+   }
   ]
  },
  "2.2": {
@@ -74,6 +226,32 @@
    "Slope-intercept form from a graph or slope and point",
    "Slope-intercept form from two points",
    "Lines parallel or perpendicular through a point"
+  ],
+  "vocab": [
+   {
+    "en": "slope",
+    "es": "pendiente"
+   },
+   {
+    "en": "point-slope form",
+    "es": "forma punto-pendiente"
+   },
+   {
+    "en": "slope-intercept form",
+    "es": "forma pendiente-intersección"
+   },
+   {
+    "en": "parallel",
+    "es": "paralela"
+   },
+   {
+    "en": "perpendicular",
+    "es": "perpendicular"
+   },
+   {
+    "en": "reciprocal",
+    "es": "recíproco"
+   }
   ]
  },
  "2.3": {
@@ -85,6 +263,32 @@
    "Solve systems already set up for substitution or elimination",
    "Solve systems needing manipulation, including infinite and no solution",
    "Application problems with systems"
+  ],
+  "vocab": [
+   {
+    "en": "system of equations",
+    "es": "sistema de ecuaciones"
+   },
+   {
+    "en": "substitution",
+    "es": "sustitución"
+   },
+   {
+    "en": "elimination",
+    "es": "eliminación"
+   },
+   {
+    "en": "solution",
+    "es": "solución"
+   },
+   {
+    "en": "infinitely many solutions",
+    "es": "infinitas soluciones"
+   },
+   {
+    "en": "no solution",
+    "es": "sin solución"
+   }
   ]
  },
  "2.4": {
@@ -96,6 +300,28 @@
    "Graph more than two inequalities in slope-intercept form",
    "Graph inequalities from standard form",
    "Graph systems of inequalities"
+  ],
+  "vocab": [
+   {
+    "en": "inequality",
+    "es": "desigualdad"
+   },
+   {
+    "en": "boundary line",
+    "es": "línea límite"
+   },
+   {
+    "en": "shade",
+    "es": "sombrear"
+   },
+   {
+    "en": "solid line",
+    "es": "línea continua"
+   },
+   {
+    "en": "dashed line",
+    "es": "línea discontinua"
+   }
   ]
  },
  "3.1": {
@@ -107,6 +333,36 @@
    "Basic polynomials with at least 3 methods",
    "More complex polynomials with all 4 methods",
    "Higher-order polynomials needing multiple techniques"
+  ],
+  "vocab": [
+   {
+    "en": "factor",
+    "es": "factor / factorizar"
+   },
+   {
+    "en": "greatest common factor (GCF)",
+    "es": "máximo común divisor"
+   },
+   {
+    "en": "polynomial",
+    "es": "polinomio"
+   },
+   {
+    "en": "trinomial",
+    "es": "trinomio"
+   },
+   {
+    "en": "grouping",
+    "es": "agrupación"
+   },
+   {
+    "en": "difference of squares",
+    "es": "diferencia de cuadrados"
+   },
+   {
+    "en": "coefficient",
+    "es": "coeficiente"
+   }
   ]
  },
  "3.2": {
@@ -118,6 +374,28 @@
    "Equations equal to zero with both methods",
    "Equations that need rearranging, both methods",
    "Equations needing multiple factoring techniques"
+  ],
+  "vocab": [
+   {
+    "en": "quadratic equation",
+    "es": "ecuación cuadrática"
+   },
+   {
+    "en": "square root property",
+    "es": "propiedad de la raíz cuadrada"
+   },
+   {
+    "en": "zero product property",
+    "es": "propiedad del producto cero"
+   },
+   {
+    "en": "root / zero",
+    "es": "raíz / cero"
+   },
+   {
+    "en": "factor",
+    "es": "factorizar"
+   }
   ]
  },
  "3.3": {
@@ -129,6 +407,28 @@
    "Level 3 equations with either method",
    "Either method, including identifying no solution",
    "Both methods, rearranging and leading coefficient not 1"
+  ],
+  "vocab": [
+   {
+    "en": "completing the square",
+    "es": "completar el cuadrado"
+   },
+   {
+    "en": "quadratic formula",
+    "es": "fórmula cuadrática"
+   },
+   {
+    "en": "discriminant",
+    "es": "discriminante"
+   },
+   {
+    "en": "perfect square trinomial",
+    "es": "trinomio cuadrado perfecto"
+   },
+   {
+    "en": "no real solution",
+    "es": "sin solución real"
+   }
   ]
  },
  "3.4": {
@@ -140,6 +440,32 @@
    "Graph and find at least 2 key characteristics",
    "Graph and find all key characteristics",
    "Application problems (min/max, zeros)"
+  ],
+  "vocab": [
+   {
+    "en": "parabola",
+    "es": "parábola"
+   },
+   {
+    "en": "vertex",
+    "es": "vértice"
+   },
+   {
+    "en": "axis of symmetry",
+    "es": "eje de simetría"
+   },
+   {
+    "en": "maximum",
+    "es": "máximo"
+   },
+   {
+    "en": "minimum",
+    "es": "mínimo"
+   },
+   {
+    "en": "zeros / x-intercepts",
+    "es": "ceros / intersecciones con el eje x"
+   }
   ]
  },
  "4.1": {
@@ -151,6 +477,40 @@
    "Same in 3 representations",
    "Discrete and continuous functions",
    "Continuous functions with infinite intervals"
+  ],
+  "vocab": [
+   {
+    "en": "function",
+    "es": "función"
+   },
+   {
+    "en": "relation",
+    "es": "relación"
+   },
+   {
+    "en": "domain",
+    "es": "dominio"
+   },
+   {
+    "en": "range",
+    "es": "rango"
+   },
+   {
+    "en": "input",
+    "es": "entrada"
+   },
+   {
+    "en": "output",
+    "es": "salida"
+   },
+   {
+    "en": "discrete",
+    "es": "discreta"
+   },
+   {
+    "en": "continuous",
+    "es": "continua"
+   }
   ]
  },
  "4.2": {
@@ -162,6 +522,28 @@
    "Evaluate and solve from a graph, equation, and table",
    "Operations on functions",
    "Composite functions"
+  ],
+  "vocab": [
+   {
+    "en": "function notation",
+    "es": "notación de función"
+   },
+   {
+    "en": "evaluate",
+    "es": "evaluar"
+   },
+   {
+    "en": "input",
+    "es": "entrada"
+   },
+   {
+    "en": "output",
+    "es": "salida"
+   },
+   {
+    "en": "composite function",
+    "es": "función compuesta"
+   }
   ]
  },
  "4.3": {
@@ -173,6 +555,32 @@
    "Basic functions with preselected x-values",
    "Functions using a table of values",
    "Describe key characteristics of the graph"
+  ],
+  "vocab": [
+   {
+    "en": "table of values",
+    "es": "tabla de valores"
+   },
+   {
+    "en": "function",
+    "es": "función"
+   },
+   {
+    "en": "graph",
+    "es": "gráfica"
+   },
+   {
+    "en": "increasing",
+    "es": "creciente"
+   },
+   {
+    "en": "decreasing",
+    "es": "decreciente"
+   },
+   {
+    "en": "intercept",
+    "es": "intersección"
+   }
   ]
  },
  "4.4": {
@@ -184,6 +592,28 @@
    "Intervals of increase and decrease",
    "Describe the transformation",
    "Find a point's new location after a transformation"
+  ],
+  "vocab": [
+   {
+    "en": "parent function",
+    "es": "función madre"
+   },
+   {
+    "en": "transformation",
+    "es": "transformación"
+   },
+   {
+    "en": "translation",
+    "es": "traslación"
+   },
+   {
+    "en": "reflection",
+    "es": "reflexión"
+   },
+   {
+    "en": "shift",
+    "es": "desplazamiento"
+   }
   ]
  },
  "5.1": {
@@ -262,5 +692,63 @@
    "Permutations and combinations",
    "Real-world problems"
   ]
+ },
+ "_elp": {
+  "source": "Arizona English Language Proficiency Standards 2019, Grades 9–12 (format revised 2024)",
+  "standards": {
+   "2": {
+    "title": "ELP 2: Determine the meaning of words and phrases in oral presentations and text.",
+    "pi": {
+     "PE/E-1": "recognize the meaning of frequently occurring words, phrases, and expressions",
+     "B-1": "determine the meaning of frequently occurring academic and content-specific words and phrases",
+     "I-1": "determine the meaning of less-frequently occurring words and phrases and content-specific words"
+    }
+   },
+   "9": {
+    "title": "ELP 9: Create clear and coherent grade-appropriate speech and text.",
+    "pi": {
+     "PE/E-2": "present a simple sequence of events in order using frequently occurring linking words (and, then)",
+     "B-2": "present facts using an increasing range of transition and linking words (before, because, also)",
+     "I-2": "develop a detailed sequence using a variety of transition and linking words to connect, compare, and contrast ideas"
+    }
+   },
+   "6": {
+    "title": "ELP 6: Participate in oral and written exchanges of information, ideas, and analyses, responding to peer comments and questions.",
+    "pi": {
+     "PE/E-4": "respond to simple yes-no and wh- questions",
+     "B-4": "ask questions to gain information or clarify understanding",
+     "I-4": "pose and respond to questions that probe reasoning and claims"
+    }
+   },
+   "6d": {
+    "title": "ELP 6: Participate in oral and written exchanges of information, ideas, and analyses, responding to peer comments and questions.",
+    "pi": {
+     "PE/E-1": "participate in conversations and discussions about familiar topics",
+     "B-1": "participate in discussions about familiar topics, texts, and issues",
+     "I-1": "participate in extended conversations and discussions about a variety of topics"
+    }
+   },
+   "5": {
+    "title": "ELP 5: Adapt language choices to purpose, task, and audience when speaking and writing.",
+    "pi": {
+     "PE/E-2": "use frequently occurring general academic and content-specific words and phrases to express ideas",
+     "B-2": "use general academic and domain-specific words and phrases to express ideas",
+     "I-2": "use a wide variety of general academic and domain-specific words to precisely express ideas"
+    }
+   },
+   "8": {
+    "title": "ELP 8: Analyze and critique the arguments of others orally and in writing.",
+    "pi": {
+     "PE/E-2": "identify reasons given to support the argument",
+     "B-1": "explain the reasons given to support a claim",
+     "I-2": "determine whether the evidence is sufficient to support the claim"
+    }
+   }
+  },
+  "supports": {
+   "PE/E": "Familiar topics, anchor chart with terms and pictures, picture word bank, sentence frames, cloze notes (notebook), read aloud or audio, step-by-step directions with visuals, Spanish terms",
+   "Basic": "Sentence and response stems, word wall, graphic organizers, question frames, step-by-step directions for partner talk, use of a dictionary",
+   "Intermediate": "Anchor charts, word bank, exemplar responses, push for compound and complex sentences, pre-write notes before sharing"
+  }
  }
 }
