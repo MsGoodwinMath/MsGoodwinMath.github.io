@@ -55,7 +55,7 @@
   }
   function updateBanner() {
     if (!SEED || !D || (SEED.version || 1) <= (D.version || 1)) return '';
-    return '<div class="msg info noprint" style="margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:260px"><b>Updated plan available.</b> Each day now names the practice students work on: Skill Builder, Core, or Extension (optional), with Skill Builder 1 and 2 for 3.1. Days you\'ve edited stay the way you left them.</span><button class="btn small primary" id="applySeed">Update my plan</button><button class="btn small" id="skipSeed">Keep mine</button></div>';
+    return '<div class="msg info noprint" style="margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:260px"><b>Updated plan available.</b> ' + esc(SEED.note || 'Each day now names the practice students work on.') + ' Days you\'ve edited stay the way you left them.</span><button class="btn small primary" id="applySeed">Update my plan</button><button class="btn small" id="skipSeed">Keep mine</button></div>';
   }
   function applySeed() {
     var changed = 0, kept = 0;
@@ -65,7 +65,8 @@
       D.classes[k].rows.forEach(function (r) {
         var n = by[r.d]; if (!n || r.off || n.off) return;
         if (n.obj === r.obj && n.plan === r.plan) return;
-        if (n.was && r.obj === n.was[0] && r.plan === n.was[1]) { r.obj = n.obj; r.plan = n.plan; changed++; } else kept++;
+        var wl = n.was ? (Array.isArray(n.was[0]) ? n.was : [n.was]) : [];
+        if (wl.some(function (w) { return w && r.obj === w[0] && r.plan === w[1]; })) { r.obj = n.obj; r.plan = n.plan; changed++; } else kept++;
       });
       saveClass(k);
     });
