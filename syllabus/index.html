@@ -3,298 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Algebra 3/4 Syllabus · Ms. Goodwin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
 <style>
   :root {
-    --ink: #263238; --heading: #30213f; --heading-soft: #40344c; --muted: #625a6c;
-    --border: #d9cce8; --table: #cfc5da;
-    --u1: #287d8e; --u1d: #185563; --u1l: #e8f4f5; --u1ll: #dfeff0;
-    --u2: #47845c; --u2d: #2e5b3d; --u2l: #edf6ef;
-    --u3: #65408f; --u3d: #422861; --u3l: #f4effa;
-    --u4: #b5653b; --u4d: #783d28; --u4l: #faf0eb;
-    --gold: #c28b19; --goldl: #fff8e6; --goldll: #fff4d6; --goldink: #5b4307;
-    --off: #f1f3f4; --offink: #5f6870;
+    color-scheme: light only;
+    --ink: #1f2433; --muted: #5b6275; --line: #e3e6ef; --bg: #fbf9f4; --card: #fff;
+    --u1: #3a67c9; --u1bg: #e6efff; --u2: #2b8a4b; --u2bg: #e3f5e7;
+    --u3: #8a4fc0; --u3bg: #f1e8fb; --u4: #c0621b; --u4bg: #ffeedd;
+    --s4: #cdeed6; --s3: #d9e7ff; --s2: #fff0bf; --s1: #ffdcc7; --s0: #f3e1e6; --sn: #eceef3;
+    --today: #fff6d6; --todayLine: #f1d77a; --focus: #2d5bd7;
   }
   * { box-sizing: border-box; }
-  html { color-scheme: light; }
-  body { margin: 0; background: #fff; color: var(--ink); font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; }
-  main { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
-  h2, h3, h4 { color: var(--heading); line-height: 1.25; }
-  a { color: var(--u1d); }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Quicksand', system-ui, sans-serif; font-weight: 600; line-height: 1.5; }
+  h1, h2, h3, h4, .ls { font-family: 'League Spartan', system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 18px clamp(12px, 2.5vw, 32px) 48px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--u1); }
+  button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  p { margin: 0 0 10px; }
 
-  .banner { border-left: 10px solid var(--u1); background: linear-gradient(135deg, var(--u1l) 0%, var(--u1ll) 100%); padding: 22px 24px; border-radius: 10px; margin-bottom: 18px; }
-  .banner .label { margin: 0 0 4px; color: var(--u1d); font-size: .9em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .banner h2 { margin: 0 0 8px; font-size: 1.8em; }
-  .banner p { margin: 0; color: var(--heading-soft); }
+  /* header */
+  .head { border-radius: 22px; padding: 20px 22px; border-left: 10px solid var(--u1); background: var(--u1bg); display: flex; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .head h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; }
+  .head .sub { margin-top: 6px; font-size: 16px; color: var(--muted); }
+  .head .sub a { color: var(--ink); }
+  .headR { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+  .lbl { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 9px 14px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 17px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border-radius: 14px; padding: 11px 16px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 17px; background: var(--ink); color: #fff; border: 2px solid var(--ink); white-space: nowrap; }
+  .btn:hover { filter: brightness(1.15); }
+  .open { flex: none; text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); color: var(--ink); background: #fff; white-space: nowrap; }
+  .open:hover { background: #f4f5f9; }
 
-  .classpick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
-  .classpick span { font-weight: 700; color: var(--heading); }
-  .seg { display: inline-flex; border: 1px solid var(--table); border-radius: 8px; overflow: hidden; }
-  .seg button { font: inherit; font-weight: 700; border: 0; background: #fff; color: var(--u1d); padding: 8px 14px; cursor: pointer; }
-  .seg button + button { border-left: 1px solid var(--table); }
-  .seg button[aria-pressed="true"] { background: var(--u1d); color: #fff; }
+  /* tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; align-items: center; }
+  .tabs [role="tab"] { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 10px 18px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 18px; }
+  .tabs [role="tab"][aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs .print { margin-left: auto; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; }
+  [role="tabpanel"][hidden] { display: none; }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 3px solid var(--u1); margin-bottom: 20px; }
-  .tabs button { font: inherit; font-weight: 700; border: 1px solid var(--table); border-bottom: 0; background: #fff; color: var(--u1d); padding: 9px 16px; border-radius: 8px 8px 0 0; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: var(--u1d); border-color: var(--u1d); color: #fff; }
-  .tabs .print { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: .9em; }
-  .tabs .print:hover { color: var(--u1d); text-decoration: underline; }
+  /* cards and grids */
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 10px; font-size: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card > :last-child { margin-bottom: 0; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .stack > * + * { margin-top: 14px; }
+  .h { margin: 24px 0 10px; font-size: 24px; }
+  ul { margin: 0 0 10px; padding-left: 22px; } li { margin-bottom: 4px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .chip { min-width: 46px; height: 46px; padding: 0 8px; border-radius: 14px; display: inline-grid; place-items: center; font-family: 'League Spartan', system-ui, sans-serif; font-size: 24px; font-weight: 800; }
+  .tag { display: inline-block; font-size: 13px; border-radius: 99px; padding: 2px 10px; border: 2px solid var(--line); background: #fff; white-space: nowrap; }
+  .tag.now { background: #fff; border-color: var(--todayLine); }
+  .tag.open { background: var(--s2); border-color: #ecd27c; }
+  .tag.done { background: var(--sn); color: var(--muted); }
+  .band { border-radius: 18px; padding: 14px 18px; background: var(--today); border: 2px solid var(--todayLine); }
+  .band.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 
-  section.panel[hidden] { display: none; }
-  .sec { border-top: 3px solid var(--u1); padding-top: 12px; margin-bottom: 26px; }
-  .sec > h3 { margin: 0 0 10px; font-size: 1.17em; }
-  .sec p { margin: 0 0 10px; }
-  .sec p:last-child { margin-bottom: 0; }
-  ul, ol { margin: 0 0 10px; padding-left: 24px; }
-  li { margin-bottom: 4px; }
+  /* course */
+  .unitCard { border-top: 8px solid var(--uc); }
+  .unitCard ul { list-style: none; padding: 0; margin: 0; }
+  .unitCard li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 2px solid var(--line); margin: 0; }
+  .unitCard li:first-child { border-top: 0; }
+  .unitCard li b { font-family: 'League Spartan', system-ui, sans-serif; font-size: 20px; min-width: 38px; color: var(--uc); }
+  .where .card { display: flex; flex-direction: column; gap: 4px; }
+  .where .card .open { align-self: flex-start; margin-top: auto; }
+  .respect { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .respect div { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+  .respect b { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--u1bg); color: var(--u1); font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; font-weight: 800; flex: none; }
 
-  .box { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; background: #fff; }
-  .cols { display: flex; flex-wrap: wrap; gap: 16px; }
-  .cols > .box { flex: 1 1 250px; }
-  .box h4 { margin: 0 0 8px; font-size: 1.05em; }
-  .gold { border-left: 10px solid var(--gold); background: linear-gradient(135deg, var(--goldl) 0%, var(--goldll) 100%); padding: 18px 22px; border-radius: 10px; margin: 0 0 26px; color: var(--goldink); }
-  .gold h3 { margin: 0 0 8px; color: var(--goldink); font-size: 1.17em; }
-  .gold p { margin: 0 0 8px; } .gold p:last-child { margin: 0; }
+  /* checklist rows */
+  .item { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+  .item .lab { flex: 1; }
+  .item .lvl { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; flex: none; }
+  .item input { width: 24px; height: 24px; accent-color: var(--ink); flex: none; cursor: pointer; }
+  .item.done .lab { color: var(--muted); text-decoration: line-through; }
+  .item .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 800; background: #eef0f5; flex: none; }
 
-  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; }
-  th, td { border: 1px solid var(--table); padding: 8px 12px; text-align: left; vertical-align: top; }
-  th { background: var(--u1l); color: var(--heading); }
-  .tw { overflow-x: auto; }
+  /* learning cycle */
+  .cycle { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 8px; }
+  .arrow { display: grid; place-items: center; font-size: 28px; color: var(--muted); }
+  @media (max-width: 860px) { .cycle { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); height: 28px; } }
+  .phase { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .phase:hover { border-color: var(--pc); }
+  .phase[aria-expanded="true"] { border-color: var(--pc); background: var(--pbg); }
+  .phase .top { display: flex; align-items: center; gap: 10px; }
+  .phase .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 800; background: var(--pbg); color: var(--pc); border: 2px solid var(--pc); flex: none; }
+  .phase .name { font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; font-weight: 800; }
+  .phase .what { font-size: 15px; color: var(--muted); }
+  .phase .more { font-size: 14px; margin-top: auto; }
+  .detail { margin-top: 12px; border-left: 10px solid var(--pc); background: var(--pbg); border-radius: 18px; padding: 16px 18px; }
+  .detail h3 { margin: 0 0 8px; font-size: 21px; }
+  .detail .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 10px; }
+  .loop { display: flex; gap: 10px; align-items: center; background: #fff; border: 2px dashed var(--pc); border-radius: 14px; padding: 10px 12px; }
+  .loop .ic { font-size: 24px; color: var(--pc); }
 
-  .cycle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-  @media (max-width: 640px) { .cycle { grid-template-columns: 1fr; } }
-  .step { border: 1px solid var(--border); border-top: 6px solid var(--u1); border-radius: 10px; padding: 14px 16px; }
-  .step .n { font-size: .85em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--u1d); }
-  .step h4 { margin: 2px 0 6px; font-size: 1.15em; }
-  .step ul { padding-left: 20px; margin: 0; font-size: .95em; }
+  /* score simulator */
+  .sim { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr); gap: 16px 24px; align-items: start; }
+  @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } }
+  .scoreBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .scoreBtns button { min-width: 52px; height: 52px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; font-weight: 700; }
+  .scoreBtns button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .result { border-radius: 18px; border: 2px solid var(--line); background: #fff; padding: 16px 18px; display: flex; gap: 16px; align-items: center; }
+  .result .chip { min-width: 76px; height: 76px; font-size: 42px; border-radius: 18px; flex: none; }
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .caps div { border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; background: #fff; font-size: 14px; }
+  .caps div.on { border-color: var(--ink); }
+  .caps b { font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; display: block; }
 
-  .respect { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
-  .respect li { display: flex; align-items: center; gap: 10px; border: 1px solid var(--table); border-radius: 8px; padding: 6px 10px; margin: 0; }
-  .respect b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: var(--u1d); color: #fff; font-size: 1.1em; }
-
-  .unit { margin: 0 0 14px; }
-  .unit h4 { margin: 0 0 6px; padding: 4px 10px; border-left: 6px solid var(--uc); background: var(--ul); border-radius: 4px; }
-  .unit ul { list-style: none; padding: 0; margin: 0; }
-  .unit li { display: flex; gap: 10px; padding: 3px 10px; }
-  .unit li b { min-width: 32px; color: var(--ucd); }
+  /* grade scale */
+  .scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .scale div { border-radius: 16px; padding: 12px 14px; }
+  .scale .L { font-family: 'League Spartan', system-ui, sans-serif; font-size: 34px; font-weight: 800; line-height: 1; }
+  .scale .r { font-size: 14px; }
 
   /* dates */
-  .next { margin-bottom: 18px; }
-  .chip { display: inline-block; font-weight: 700; font-size: .85em; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
-  .st-now { background: var(--u1d); color: #fff; }
-  .st-open { background: var(--goldl); color: var(--goldink); border: 1px solid var(--gold); }
-  .st-done { background: var(--off); color: var(--offink); }
-  .st-soon { background: #fff; color: var(--muted); border: 1px solid var(--table); }
-  td.obj { white-space: nowrap; font-weight: 700; border-left: 6px solid var(--uc); }
-  td.obj small { display: block; font-weight: 400; color: var(--muted); white-space: normal; }
-  tr.now td { background: #fbfdfd; }
-  .term h3 small { font-weight: 400; color: var(--muted); font-size: .85em; }
-  details.days { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 16px; }
-  details.days > summary { cursor: pointer; font-weight: 700; color: var(--u1d); padding: 10px 16px; }
-  details.days > div { padding: 0 12px 12px; }
-  .day td { font-size: .95em; padding: 6px 10px; }
-  .day tr.q td { background: var(--goldl); color: var(--goldink); font-weight: 700; }
-  .day tr.off td { background: var(--off); color: var(--offink); font-style: italic; }
-  .day tr.wk td { background: var(--u1l); font-weight: 700; font-size: .85em; letter-spacing: .04em; color: var(--heading); }
-  .day tr.today td:first-child { box-shadow: inset 5px 0 0 #f2c94c; }
-  .day td.d { white-space: nowrap; width: 120px; }
-  .note { font-size: .9em; color: var(--muted); }
+  .term { margin-bottom: 26px; }
+  .termHead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; }
+  .termHead h2 { margin: 0; font-size: 26px; }
+  .objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .oc { background: #fff; border: 2px solid var(--line); border-top: 8px solid var(--uc); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .oc .t > div { min-width: 0; }
+  .oc.st-now { background: var(--today); border-color: var(--todayLine); border-top-color: var(--uc); }
+  .oc.st-done { opacity: .75; }
+  .oc .t { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .oc .n { font-family: 'League Spartan', system-ui, sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: var(--uc); }
+  .oc .nm { font-size: 14px; color: var(--muted); }
+  .oc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+  .oc dt { color: var(--muted); } .oc dd { margin: 0; }
+  .oc dd.q { font-family: 'League Spartan', system-ui, sans-serif; font-size: 17px; font-weight: 700; }
+  .offs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+  .offs span.o { background: var(--sn); border-radius: 99px; padding: 2px 10px; }
+  details.days { margin-top: 10px; background: #fff; border: 2px solid var(--line); border-radius: 18px; }
+  details.days > summary { cursor: pointer; padding: 12px 16px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 17px; }
+  details.days > div { padding: 0 12px 12px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  .day td, .day th { text-align: left; padding: 7px 10px; border-bottom: 2px solid var(--line); font-size: 15px; vertical-align: top; }
+  .day th { font-size: 13px; color: var(--muted); }
+  .day tr.wk td { background: var(--bg); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .day tr.q td { background: var(--s2); font-weight: 700; }
+  .day tr.off td { background: var(--sn); color: var(--muted); font-style: italic; }
+  .day tr.today td { background: var(--today); }
+  .day td.d { white-space: nowrap; width: 130px; }
   .loading { color: var(--muted); font-style: italic; }
 
   @media print {
-    .classpick, .tabs, details.days > summary { display: none !important; }
-    section.panel[hidden] { display: block !important; }
-    section.panel { break-before: page; }
-    section.panel:first-of-type { break-before: auto; }
+    html, body { background: #fff; }
+    .seg, .tabs, .headR .btn, details.days > summary, .band .btn { display: none !important; }
+    [role="tabpanel"][hidden] { display: block !important; }
+    [role="tabpanel"] { break-before: page; } [role="tabpanel"]:first-of-type { break-before: auto; }
     details.days > div { display: block !important; }
-    main { padding: 0; }
+    .card, .oc, .phase { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-<main>
-  <div class="banner">
-    <p class="label">Algebra 3/4 · Spring 2027</p>
-    <h2>Course Syllabus</h2>
-    <p>Ms. Goodwin · Vista High School · Room 1108 · <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a></p>
-  </div>
+<div class="wrap">
 
-  <div class="classpick" role="group" aria-label="Your class">
-    <span>Your class:</span>
-    <div class="seg">
-      <button type="button" data-class="p34" aria-pressed="true">Periods 3 &amp; 4</button>
-      <button type="button" data-class="p1" aria-pressed="false">Period 1</button>
+  <header class="head">
+    <div>
+      <div class="lbl">Algebra 3/4 · Spring 2027</div>
+      <h1>Course Syllabus</h1>
+      <div class="sub">Ms. Goodwin · Vista High School · Room 1108 · <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a></div>
     </div>
-  </div>
+    <div class="headR">
+      <div>
+        <div class="lbl">Your class</div>
+        <div class="seg" role="group" aria-label="Your class">
+          <button type="button" data-class="p34" aria-pressed="true">Periods 3 &amp; 4</button>
+          <button type="button" data-class="p1" aria-pressed="false">Period 1</button>
+        </div>
+      </div>
+      <a class="btn tracker" href="#" target="_blank" rel="noopener">My tracker ↗</a>
+    </div>
+  </header>
 
-  <div class="tabs" role="tablist" aria-label="Syllabus sections">
+  <nav class="tabs" role="tablist" aria-label="Syllabus sections">
     <button type="button" role="tab" id="tab-course" aria-controls="course" aria-selected="true">Course</button>
-    <button type="button" role="tab" id="tab-grading" aria-controls="grading" aria-selected="false" tabindex="-1">Learning cycle &amp; grading</button>
+    <button type="button" role="tab" id="tab-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Learning cycle</button>
+    <button type="button" role="tab" id="tab-grading" aria-controls="grading" aria-selected="false" tabindex="-1">Grades &amp; retakes</button>
     <button type="button" role="tab" id="tab-dates" aria-controls="dates" aria-selected="false" tabindex="-1">Dates</button>
     <button type="button" role="tab" id="tab-policies" aria-controls="policies" aria-selected="false" tabindex="-1">Policies</button>
     <button type="button" class="print" id="printBtn">Print the whole syllabus</button>
-  </div>
+  </nav>
 
-  <!-- ============ COURSE ============ -->
-  <section class="panel" id="course" role="tabpanel" aria-labelledby="tab-course">
-    <div class="sec">
-      <h3>About this class</h3>
-      <p>Algebra 3/4 builds the algebra skills you need for higher math, the ACT, and real-life problem solving: solving equations and inequalities, graphing lines and systems, factoring, solving quadratics, and working with functions.</p>
-      <p>The class is organized by <strong>objectives</strong>. Each objective is one skill, like 1.1 (solve linear equations). You learn it, revise your work, then show what you know on a quiz. Your grade is based on how well you can do each objective.</p>
-    </div>
-
-    <div class="sec">
-      <h3>What we'll learn</h3>
-      <p class="note" id="objNote">Objectives your class covers this semester:</p>
-      <div id="objList"><p class="loading">Loading…</p></div>
-    </div>
-
-    <div class="sec">
-      <h3>Where to find things</h3>
-      <div class="cols">
-        <div class="box">
-          <h4>Canvas</h4>
-          <p>Every notes page, assignment, and activity. Upload your work here.</p>
-        </div>
-        <div class="box">
-          <h4>Class notebook site</h4>
-          <p>Live notes from class and lesson videos for every notebook page. <a href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">msgoodwinmath.github.io ↗</a></p>
-        </div>
-        <div class="box">
-          <h4>MyOpenMath</h4>
-          <p>Skill Builder and Core practice online. You can also do them on a printed worksheet.</p>
-        </div>
+  <!-- ================= COURSE ================= -->
+  <section id="course" role="tabpanel" aria-labelledby="tab-course">
+    <div class="grid g2">
+      <div class="card">
+        <h2>About this class</h2>
+        <p>Algebra 3/4 builds the algebra you need for higher math, the ACT, and real-life problem solving: equations and inequalities, graphing lines and systems, factoring, quadratics, and functions.</p>
+        <p>The class is organized by <strong>objectives</strong>. Each objective is one skill, like 1.1 (solve linear equations). For every objective you <strong>learn</strong> it, <strong>revise</strong> your work, then <strong>show what you know</strong> on a quiz. Your grade is based on how well you can do each objective.</p>
+      </div>
+      <div class="card">
+        <h2>Contact and help</h2>
+        <p><strong>Email:</strong> <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a> · <strong>Room</strong> 1108</p>
+        <p>Please reach out early if you need support. I will help you, but I need to know you're struggling before it's too late to fix it.</p>
+        <p class="muted small"><strong>Families:</strong> grades are in ParentVUE. Class messages come through ParentSquare.</p>
       </div>
     </div>
 
-    <div class="sec">
-      <h3>What you need</h3>
-      <ul>
-        <li>Your <strong>interactive notebook</strong> (INB). All of your notes go here.</li>
-        <li>A <strong>pencil</strong>.</li>
-        <li>Your <strong>school Chromebook</strong>, charged.</li>
-      </ul>
+    <h2 class="h" id="objHead">What we'll learn</h2>
+    <div class="grid g4" id="objList"><p class="loading">Loading…</p></div>
+
+    <h2 class="h">Where to find things</h2>
+    <div class="grid g4 where">
+      <div class="card"><h3>My tracker</h3><p class="small">Your scores, a checklist for each objective, and what to work on next.</p><a class="open tracker" href="#" target="_blank" rel="noopener">Open ↗</a></div>
+      <div class="card"><h3>Canvas</h3><p class="small">Every notes page, assignment, and activity. Upload your work here.</p></div>
+      <div class="card"><h3>Class notebook</h3><p class="small">Live notes from class and a lesson video for every notebook page.</p><a class="open" href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">Open ↗</a></div>
+      <div class="card"><h3>MyOpenMath</h3><p class="small">Skill Builder and Core online. You can also do them on a printed worksheet.</p></div>
     </div>
 
-    <div class="sec">
-      <h3>Contact and help</h3>
-      <p><strong>Email:</strong> <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a> · <strong>Room:</strong> 1108</p>
-      <p>Please reach out early if you need support. I will help you, but I need to know you're struggling before it's too late to fix it.</p>
-      <p><strong>Families:</strong> check grades in ParentVUE. I send class messages through ParentSquare.</p>
+    <h2 class="h">What you need</h2>
+    <div class="grid g3">
+      <div class="item"><span class="lab">Your <strong>interactive notebook</strong>. All of your notes go here.</span></div>
+      <div class="item"><span class="lab">A <strong>pencil</strong></span></div>
+      <div class="item"><span class="lab">Your <strong>school Chromebook</strong>, charged</span></div>
     </div>
   </section>
 
-  <!-- ============ GRADING ============ -->
-  <section class="panel" id="grading" role="tabpanel" aria-labelledby="tab-grading" hidden>
-    <div class="sec">
-      <h3>The learning cycle</h3>
-      <p>Every objective goes through the same three parts.</p>
-      <div class="cycle">
-        <div class="step">
-          <div class="n">Part 1</div>
-          <h4>Learn</h4>
-          <ul>
-            <li>Notes pages in your notebook</li>
-            <li>Vocabulary rows for the objective</li>
-            <li>Skill Builder</li>
-            <li>Core</li>
-            <li>Extension (optional)</li>
-          </ul>
+  <!-- ================= LEARNING CYCLE ================= -->
+  <section id="cycle" role="tabpanel" aria-labelledby="tab-cycle" hidden>
+    <p style="font-size:17px">Every objective goes through the same three parts. Select a part to see what's in it.</p>
+    <div class="cycle">
+      <button type="button" class="phase" data-phase="learn" aria-expanded="true" aria-controls="phaseDetail" style="--pc:var(--u1);--pbg:var(--u1bg)">
+        <span class="top"><span class="num">1</span><span class="name">Learn</span></span>
+        <span class="what">Notes, vocabulary, Skill Builder, Core</span>
+        <span class="more">Unlocks a score up to <strong>1</strong></span>
+      </button>
+      <div class="arrow" aria-hidden="true">→</div>
+      <button type="button" class="phase" data-phase="revise" aria-expanded="false" aria-controls="phaseDetail" style="--pc:var(--u3);--pbg:var(--u3bg)">
+        <span class="top"><span class="num">2</span><span class="name">Revise</span></span>
+        <span class="what">Go back through your own work: do 2 of 3</span>
+        <span class="more">Unlocks a score up to <strong>4</strong></span>
+      </button>
+      <div class="arrow" aria-hidden="true">→</div>
+      <button type="button" class="phase" data-phase="show" aria-expanded="false" aria-controls="phaseDetail" style="--pc:var(--u2);--pbg:var(--u2bg)">
+        <span class="top"><span class="num">3</span><span class="name">Show what you know</span></span>
+        <span class="what">Quiz, scored 0–4, plus one retake</span>
+        <span class="more">Sets your score</span>
+      </button>
+    </div>
+    <div id="phaseDetail" class="detail" aria-live="polite"></div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Your work unlocks your score</h2>
+      <p>Your score for an objective is your quiz score, up to the limit your work unlocks. Try it: pick a quiz score and check off the work.</p>
+      <div class="sim">
+        <div>
+          <div class="lbl">Quiz score</div>
+          <div class="scoreBtns" role="group" aria-label="Quiz score">
+            <button type="button" data-q="0" aria-pressed="false">0</button><button type="button" data-q="1" aria-pressed="false">1</button>
+            <button type="button" data-q="2" aria-pressed="false">2</button><button type="button" data-q="3" aria-pressed="true">3</button>
+            <button type="button" data-q="4" aria-pressed="false">4</button>
+          </div>
+          <div class="lbl">Work finished</div>
+          <div class="item"><input type="checkbox" id="simLearn" checked><label class="lab" for="simLearn">Part 1: Learn</label></div>
+          <div class="item"><input type="checkbox" id="simRevise"><label class="lab" for="simRevise">Part 2: Revise</label></div>
         </div>
-        <div class="step">
-          <div class="n">Part 2</div>
-          <h4>Revise</h4>
-          <p style="margin:0 0 6px;font-size:.95em">Go back through your own work and do <strong>2 of these 3</strong>:</p>
-          <ul>
-            <li><strong>Summarize</strong> the objective in your own words</li>
-            <li><strong>Fix it:</strong> find and correct your mistakes</li>
-            <li><strong>Teach it</strong> to a classmate</li>
-          </ul>
-        </div>
-        <div class="step">
-          <div class="n">Part 3</div>
-          <h4>Show what you know</h4>
-          <ul>
-            <li>Quiz on the objective</li>
-            <li>Scored 0–4 on the objective's proficiency scale</li>
-            <li>One retake if you want a higher score</li>
-          </ul>
+        <div>
+          <div class="lbl">Score that counts</div>
+          <div class="result"><div class="chip" id="simChip">1</div><div id="simWhy"></div></div>
+          <div class="caps" aria-hidden="true">
+            <div data-cap="0"><b>0</b>Learn not finished</div>
+            <div data-cap="1"><b>up to 1</b>Learn finished</div>
+            <div data-cap="4"><b>up to 4</b>Learn + Revise</div>
+          </div>
         </div>
       </div>
-      <p>Your <strong>Assignment Check</strong> (all of your Learn work for the objective) is due on quiz day.</p>
+      <p class="small muted" style="margin-top:12px">Finishing work late never lowers your score. Once it's turned in, your score updates.</p>
     </div>
 
-    <div class="sec">
-      <h3>Your work unlocks your score</h3>
-      <p>Your quiz shows what you know. Your work shows you did the learning. Your score for an objective is your quiz score, up to the limit your work unlocks:</p>
-      <div class="tw"><table>
-        <thead><tr><th>Work you've finished</th><th>Highest score that counts</th></tr></thead>
-        <tbody>
-          <tr><td>Learn isn't finished</td><td><strong>0</strong>, until the work is turned in</td></tr>
-          <tr><td>Learn is finished</td><td><strong>1</strong></td></tr>
-          <tr><td>Learn and Revise are finished</td><td><strong>4</strong> (your full quiz score counts)</td></tr>
-        </tbody>
-      </table></div>
-      <p><strong>Example:</strong> you score a 3 on the quiz but only finished Learn, so your score is a 1. Finish Revise and it becomes a 3.</p>
-      <p>Finishing work late never lowers your score. Once it's turned in, your score updates.</p>
-    </div>
-
-    <div class="gold">
-      <h3>Makeups and retakes</h3>
-      <p><strong>Missed a quiz?</strong> You have <strong>two weeks</strong> (10 school days) to make it up. Email Ms. Goodwin to schedule it.</p>
-      <p><strong>Want a higher score?</strong> You get <strong>one retake</strong> per objective, within two weeks of the quiz. Before you retake, finish any missing work or an assigned study guide, then email Ms. Goodwin to schedule it.</p>
-      <p>Students with extended time get one more week. The <strong>Dates</strong> tab shows when each window closes.</p>
-      <p>If you don't make up or retake a quiz before the window closes, your score for that objective is a <strong>0</strong>.</p>
-    </div>
-
-    <div class="sec">
-      <h3>How your grade is calculated</h3>
-      <p>Your grade is the <strong>average of your objective scores</strong> for the term. Once an objective's quiz date has passed, a missing score counts as 0.</p>
-      <div class="tw"><table>
-        <thead><tr><th>Average</th><th>Letter grade</th><th>Percent in the gradebook</th></tr></thead>
-        <tbody>
-          <tr><td>3.2 – 4.0</td><td>A</td><td>90–100%</td></tr>
-          <tr><td>2.5 – 3.19</td><td>B</td><td>80–89%</td></tr>
-          <tr><td>1.7 – 2.49</td><td>C</td><td>70–79%</td></tr>
-          <tr><td>1.0 – 1.69</td><td>D</td><td>60–69%</td></tr>
-          <tr><td>Below 1.0</td><td>F</td><td>Below 60%</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">A 4.0 average is 100%, 3.2 is 90%, 2.5 is 80%, 1.7 is 70%, 1.0 is 60%, and 0 is 50%.</p>
+    <div class="band row" style="margin-top:18px">
+      <span><strong>Keep track in your tracker.</strong> It has a checklist for every objective, so you can see what's done and what's next.</span>
+      <a class="btn tracker" href="#" target="_blank" rel="noopener">Open my tracker ↗</a>
     </div>
   </section>
 
-  <!-- ============ DATES ============ -->
-  <section class="panel" id="dates" role="tabpanel" aria-labelledby="tab-dates" hidden>
+  <!-- ================= GRADES ================= -->
+  <section id="grading" role="tabpanel" aria-labelledby="tab-grading" hidden>
+    <div class="grid g2">
+      <div class="card">
+        <h2>How your grade is calculated</h2>
+        <p>Your grade is the <strong>average of your objective scores</strong> for the term. Once an objective's quiz date has passed, a missing score counts as 0.</p>
+        <div class="scale">
+          <div style="background:var(--s4)"><div class="L">A</div><div class="r">3.2 – 4.0<br>90–100%</div></div>
+          <div style="background:var(--s3)"><div class="L">B</div><div class="r">2.5 – 3.19<br>80–89%</div></div>
+          <div style="background:var(--s2)"><div class="L">C</div><div class="r">1.7 – 2.49<br>70–79%</div></div>
+          <div style="background:var(--s1)"><div class="L">D</div><div class="r">1.0 – 1.69<br>60–69%</div></div>
+          <div style="background:var(--s0)"><div class="L">F</div><div class="r">Below 1.0<br>Below 60%</div></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">A 4.0 average is 100%, 3.2 is 90%, 2.5 is 80%, 1.7 is 70%, 1.0 is 60%, and 0 is 50%.</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h2>Missed a quiz?</h2>
+          <p>You have <strong>two weeks</strong> (10 school days) to make it up. Email Ms. Goodwin to schedule it.</p>
+        </div>
+        <div class="card">
+          <h2>Want a higher score?</h2>
+          <p>You get <strong>one retake</strong> per objective, within two weeks of the quiz.</p>
+          <div class="item"><span class="n">1</span><span class="lab">Finish any missing work or an assigned study guide.</span></div>
+          <div class="item" style="margin:0"><span class="n">2</span><span class="lab">Email Ms. Goodwin to schedule your retake.</span></div>
+        </div>
+        <div class="band">
+          <p>Students with extended time get one more week. The <strong>Dates</strong> tab shows when each window closes.</p>
+          <p style="margin:0">If you don't make up or retake a quiz before the window closes, your score for that objective is a <strong>0</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATES ================= -->
+  <section id="dates" role="tabpanel" aria-labelledby="tab-dates" hidden>
     <div id="datesBody"><p class="loading">Loading dates…</p></div>
-    <p class="note" id="datesNote"></p>
+    <p class="small muted" id="datesNote"></p>
   </section>
 
-  <!-- ============ POLICIES ============ -->
-  <section class="panel" id="policies" role="tabpanel" aria-labelledby="tab-policies" hidden>
-    <div class="sec">
-      <h3>Classroom expectations: RESPECT</h3>
-      <ul class="respect">
-        <li><b>R</b>Responsibility</li>
-        <li><b>E</b>Excellence</li>
-        <li><b>S</b>Self-Control</li>
-        <li><b>P</b>Politeness</li>
-        <li><b>E</b>Empathy</li>
-        <li><b>C</b>Cooperation</li>
-        <li><b>T</b>Trust</li>
-      </ul>
+  <!-- ================= POLICIES ================= -->
+  <section id="policies" role="tabpanel" aria-labelledby="tab-policies" hidden>
+    <div class="card" style="margin-bottom:14px">
+      <h2>Classroom expectations: RESPECT</h2>
+      <div class="respect">
+        <div><b>R</b>Responsibility</div><div><b>E</b>Excellence</div><div><b>S</b>Self-Control</div><div><b>P</b>Politeness</div>
+        <div><b>E</b>Empathy</div><div><b>C</b>Cooperation</div><div><b>T</b>Trust</div>
+      </div>
     </div>
 
-    <div class="sec">
-      <h3>AI policy</h3>
-      <p>AI tools can help you learn, but they can't learn for you. Use them as a tutor, not as a way to finish the work.</p>
-      <div class="cols">
-        <div class="box">
-          <h4>Allowed</h4>
+    <div class="card" style="margin-bottom:14px">
+      <h2>AI policy</h2>
+      <p>AI tools can help you learn, but they can't learn for you. Use them like a tutor, not as a way to finish the work.</p>
+      <div class="grid g2">
+        <div class="card" style="background:var(--u2bg);border-color:transparent">
+          <h3>✓ Allowed</h3>
           <ul>
             <li>Asking AI to explain a step or idea you don't understand</li>
             <li>Asking for extra practice problems</li>
@@ -302,8 +353,8 @@
             <li>Using AI on an assignment that says AI is allowed</li>
           </ul>
         </div>
-        <div class="box">
-          <h4>Not allowed</h4>
+        <div class="card" style="background:var(--s0);border-color:transparent">
+          <h3>✗ Not allowed</h3>
           <ul>
             <li>Using AI on quizzes or retakes</li>
             <li>Having AI do work you turn in, unless the assignment says AI is allowed</li>
@@ -314,26 +365,26 @@
       <p style="margin-top:12px">If you use AI on an approved assignment, say how you used it. If work you turn in wasn't done by you, you'll redo it in class.</p>
     </div>
 
-    <div class="sec">
-      <h3>Doing your own work</h3>
-      <p>Working with classmates is encouraged, but the work you turn in has to be yours. Copying answers from a classmate, an answer website, or AI doesn't show what you know. Copied work will be redone in class.</p>
-    </div>
-
-    <div class="sec">
-      <h3>If you're absent</h3>
-      <ul>
-        <li>Find the notes on Canvas or the <a href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">class notebook site</a>. Every notebook page has a lesson video.</li>
-        <li>Use Flex Wednesdays and catch-up days to finish missing work.</li>
-        <li>Missed a quiz? Email Ms. Goodwin within two weeks to schedule a makeup.</li>
-      </ul>
-    </div>
-
-    <div class="sec">
-      <h3>Missing work</h3>
-      <p>All Learn work is due on quiz day, with the Assignment Check. If you're behind, keep going: work you finish later still unlocks your score. Turn it in before the objective's retake window closes.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h2>Doing your own work</h2>
+        <p>Working with classmates is encouraged, but the work you turn in has to be yours. Copying from a classmate, an answer website, or AI doesn't show what you know. Copied work will be redone in class.</p>
+      </div>
+      <div class="card">
+        <h2>If you're absent</h2>
+        <ul>
+          <li>Find the notes on Canvas or the <a href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">class notebook</a>. Every notebook page has a lesson video.</li>
+          <li>Use Flex Wednesdays and catch-up days to finish missing work.</li>
+          <li>Missed a quiz? Email Ms. Goodwin within two weeks to schedule a makeup.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Missing work</h2>
+        <p>All Learn work is due on quiz day, with the Assignment Check. If you're behind, keep going: work you finish later still unlocks your score. Turn it in before the objective's retake window closes.</p>
+      </div>
     </div>
   </section>
-</main>
+</div>
 
 <script src="/vendor/firebase-app-compat.js"></script>
 <script src="/vendor/firebase-database-compat.js"></script>
@@ -341,11 +392,16 @@
 <script>
 (function () {
   'use strict';
+  /* The tracker link. Change it here if the tracker moves. */
+  var TRACKER = 'https://msgoodwinmath.github.io/go/checklist/';
+
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var q = new URLSearchParams(location.search);
+  function linkTracker() { $$('a.tracker').forEach(function (a) { a.href = TRACKER; }); }
+  linkTracker();
 
   /* ---------- tabs ---------- */
   var tabs = $$('[role="tab"]');
@@ -365,8 +421,56 @@
     });
   });
   var startTab = (q.get('tab') || location.hash.slice(1) || '').toLowerCase();
-  if (['course', 'grading', 'dates', 'policies'].indexOf(startTab) >= 0) show(startTab);
+  if (startTab === 'grades') startTab = 'grading';
+  if (['course', 'cycle', 'grading', 'dates', 'policies'].indexOf(startTab) >= 0) show(startTab);
   $('#printBtn').addEventListener('click', function () { $$('details.days').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* ---------- learning cycle ---------- */
+  var PHASES = {
+    learn: { title: 'Part 1: Learn', body:
+      '<p>Do the work for the objective. Check each item off in your tracker as you finish it.</p><div class="items">' +
+      '<div class="item"><span class="lab">Notes pages in your notebook</span><span class="lvl">Every level</span></div>' +
+      '<div class="item"><span class="lab">Vocabulary rows for the objective</span><span class="lvl">Every level</span></div>' +
+      '<div class="item"><span class="lab">Skill Builder</span><span class="lvl">Levels 1–2</span></div>' +
+      '<div class="item"><span class="lab">Core</span><span class="lvl">Level 3</span></div>' +
+      '<div class="item"><span class="lab">Extension <span class="muted">(optional)</span></span><span class="lvl">Level 4</span></div>' +
+      '</div><p class="small" style="margin:4px 0 0"><strong>Due:</strong> your Assignment Check (all of your Learn work) is due on quiz day.</p>' },
+    revise: { title: 'Part 2: Revise', body:
+      '<p>Go back through your own work and do <strong>2 of these 3</strong>:</p>' +
+      '<div class="grid g3">' +
+      '<div class="card"><h3>Summarize</h3><p class="small">Explain the objective in your own words: what it is, the steps, and what to watch out for.</p></div>' +
+      '<div class="card"><h3>Fix it</h3><p class="small">Find mistakes in your work, correct them, and explain what went wrong.</p></div>' +
+      '<div class="card"><h3>Teach it</h3><p class="small">Walk a classmate through a problem from start to finish.</p></div>' +
+      '</div><p class="small" style="margin:10px 0 0">Revise is what unlocks a score above 1.</p>' },
+    show: { title: 'Part 3: Show what you know', body:
+      '<p>Take the quiz. It\'s scored <strong>0–4</strong> using the objective\'s proficiency scale.</p>' +
+      '<div class="loop"><span class="ic" aria-hidden="true">↻</span><span>Want a higher score? Go back to your work, then take your <strong>one retake</strong> within two weeks.</span></div>' +
+      '<p class="small" style="margin:10px 0 0">The <strong>Dates</strong> tab shows every quiz date and when makeups and retakes close.</p>' }
+  };
+  function openPhase(k) {
+    $$('.phase').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-phase') === k); });
+    var b = document.querySelector('.phase[data-phase="' + k + '"]'), d = $('#phaseDetail');
+    d.style.setProperty('--pc', b.style.getPropertyValue('--pc')); d.style.setProperty('--pbg', b.style.getPropertyValue('--pbg'));
+    d.innerHTML = '<h3>' + PHASES[k].title + '</h3>' + PHASES[k].body;
+  }
+  $$('.phase').forEach(function (b) { b.addEventListener('click', function () { openPhase(b.getAttribute('data-phase')); }); });
+  openPhase('learn');
+
+  /* score simulator */
+  var simQ = 3, SC = ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+  function sim() {
+    var learn = $('#simLearn').checked, revise = $('#simRevise').checked;
+    var cap = !learn ? 0 : !revise ? 1 : 4, s = Math.min(simQ, cap), why;
+    if (!learn) why = 'Learn isn\'t finished, so your score is held at <strong>0</strong> until the work is turned in.';
+    else if (!revise) why = simQ > 1 ? 'Learn is finished, so up to <strong>1</strong> counts. Finish Revise and your ' + simQ + ' counts.' : 'Learn is finished, so up to <strong>1</strong> counts.';
+    else why = 'Learn and Revise are finished, so your full quiz score counts.' + (simQ < 4 ? ' Want it higher? Use your retake.' : '');
+    $('#simChip').textContent = s; $('#simChip').style.background = SC[s]; $('#simWhy').innerHTML = why;
+    $$('.caps div').forEach(function (c) { c.classList.toggle('on', +c.getAttribute('data-cap') === cap); });
+    $$('.sim .item').forEach(function (it) { it.classList.toggle('done', it.querySelector('input').checked); });
+  }
+  $$('.scoreBtns button').forEach(function (b) { b.addEventListener('click', function () { simQ = +b.getAttribute('data-q'); $$('.scoreBtns button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); sim(); }); });
+  $('#simLearn').addEventListener('change', sim); $('#simRevise').addEventListener('change', sim);
+  sim();
 
   /* ---------- class picker ---------- */
   var CLASSES = { p34: { name: 'Periods 3 & 4', keys: ['t3', 't4'] }, p1: { name: 'Period 1', keys: ['sfs'] } };
@@ -392,9 +496,8 @@
   }
   function monday(d) { var x = P(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return iso(x); }
 
-  /* ---------- data: live pacing guide, else the seed file ---------- */
-  var D = null, CFG = null;
-  var db = null;
+  /* data: the live Teacher hub pacing guide, else the seed file */
+  var D = null, CFG = null, db = null, source = '';
   try { if (window.firebase && window.NB_FIREBASE_CONFIG && !/PASTE/.test(NB_FIREBASE_CONFIG.apiKey)) { firebase.initializeApp(NB_FIREBASE_CONFIG); db = firebase.database(); } } catch (e) { db = null; }
   function fetchJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function live() {
@@ -402,37 +505,26 @@
     var get = db.ref('content/pacing').once('value').then(function (s) { return s.val(); }, function () { return null; });
     return Promise.race([get, new Promise(function (r) { setTimeout(function () { r(null); }, 6000); })]);
   }
-  var source = '';
   Promise.all([
     live().then(function (v) {
       if (v && v.classes) { source = 'live'; return v; }
       return fetchJSON('/teacher/pacing-seed.json').then(function (s) { source = 'seed'; return s; });
     }).catch(function () { return null; }),
     fetchJSON('/notebook-config.json').catch(function () { return null; })
-  ]).then(function (r) {
-    D = r[0]; CFG = r[1];
-    setClass(cls);
-  });
+  ]).then(function (r) { D = r[0]; CFG = r[1]; setClass(cls); });
 
-  var UNIT = { '1': ['--u1', '--u1d', '--u1l'], '2': ['--u2', '--u2d', '--u2l'], '3': ['--u3', '--u3d', '--u3l'], '4': ['--u4', '--u4d', '--u4l'] };
+  var UNIT = { '1': ['--u1', '--u1bg'], '2': ['--u2', '--u2bg'], '3': ['--u3', '--u3bg'], '4': ['--u4', '--u4bg'] };
   function unitOf(o) { return String(o).split('.')[0]; }
-  function uvars(o) { var u = UNIT[unitOf(o)] || UNIT['1']; return '--uc:var(' + u[0] + ');--ucd:var(' + u[1] + ');--ul:var(' + u[2] + ')'; }
-  function objName(o) {
-    var x = CFG && (CFG.objectives || []).filter(function (y) { return y.id === o; })[0];
-    return x ? x.name : '';
-  }
-  function unitName(u) {
-    var x = CFG && (CFG.units || []).filter(function (y) { return y.id === u; })[0];
-    return x ? x.name.replace(/\s*-\s*/, ': ') : 'Unit ' + u;
-  }
+  function uvars(o) { var u = UNIT[unitOf(o)] || UNIT['1']; return '--uc:var(' + u[0] + ');--ubg:var(' + u[1] + ')'; }
+  function objName(o) { var x = CFG && (CFG.objectives || []).filter(function (y) { return y.id === o; })[0]; return x ? x.name : ''; }
+  function unitName(u) { var x = CFG && (CFG.units || []).filter(function (y) { return y.id === u; })[0]; return x ? x.name.replace(/\s*-\s*/, ': ') : 'Unit ' + u; }
   function isQuiz(plan) { return /^\s*quiz\b/i.test(plan || ''); }
   function offMap() { var s = {}; ((D && D.noSchool) || []).forEach(function (n) { s[n.d] = n.reason || 'No school'; }); return s; }
 
-  /* objectives in a term, with start, quiz and retake-close dates */
   function summarize(c) {
     var off = offMap(), list = [], by = {}, rows = c.rows || [];
     var end = c.end || (rows.length ? rows[rows.length - 1].d : '');
-    (c.rows || []).forEach(function (r) {
+    rows.forEach(function (r) {
       if (!r.obj || r.off) return;
       var o = by[r.obj];
       if (!o) { o = by[r.obj] = { obj: r.obj, start: r.d, quiz: '' }; list.push(o); }
@@ -441,9 +533,8 @@
     list.forEach(function (o) {
       if (o.quiz) {
         o.close = schoolDaysAfter(o.quiz, D.retakeDays || 10, off); o.ext = schoolDaysAfter(o.quiz, (D.retakeDays || 10) + (D.extDays || 5), off);
-        /* nothing can close after the term ends */
-        if (end && o.close > end) { o.close = end; o.closeEnd = true; }
-        if (end && o.ext > end) { o.ext = end; o.extEnd = true; }
+        if (end && o.close > end) { o.close = end; o.closeEnd = true; }   /* nothing closes after the term ends */
+        if (end && o.ext > end) o.ext = end;
       }
       o.status = !o.quiz ? (TODAY >= o.start ? 'now' : 'soon')
         : TODAY < o.start ? 'soon' : TODAY <= o.quiz ? 'now' : TODAY <= o.ext ? 'open' : 'done';
@@ -451,9 +542,7 @@
     return list;
   }
 
-  function render() {
-    renderObjectives(); renderDates();
-  }
+  function render() { renderObjectives(); renderDates(); linkTracker(); }
 
   function renderObjectives() {
     var box = $('#objList');
@@ -462,42 +551,44 @@
     CLASSES[cls].keys.forEach(function (k) { var c = D.classes[k]; if (c) summarize(c).forEach(function (o) { if (objs.indexOf(o.obj) < 0) objs.push(o.obj); }); });
     var units = {};
     objs.forEach(function (o) { (units[unitOf(o)] = units[unitOf(o)] || []).push(o); });
-    $('#objNote').textContent = 'Objectives ' + CLASSES[cls].name + ' cover this semester:';
+    $('#objHead').textContent = 'What ' + CLASSES[cls].name + ' will learn';
     box.innerHTML = Object.keys(units).sort().map(function (u) {
-      return '<div class="unit" style="' + uvars(u + '.0') + '"><h4>' + esc(unitName(u)) + '</h4><ul>' +
+      return '<div class="card unitCard" style="' + uvars(u + '.0') + '"><h3>' + esc(unitName(u)) + '</h3><ul>' +
         units[u].map(function (o) { return '<li><b>' + esc(o) + '</b><span>' + esc(objName(o)) + '</span></li>'; }).join('') + '</ul></div>';
     }).join('');
   }
 
-  var STAT = { now: ['st-now', 'Now'], open: ['st-open', 'Retakes open'], done: ['st-done', 'Done'], soon: ['st-soon', 'Coming up'] };
+  var STAT = { now: ['now', 'Now'], open: ['open', 'Retakes open'], done: ['done', 'Done'], soon: ['', 'Coming up'] };
 
   function renderDates() {
     var box = $('#datesBody');
-    if (!D || !D.classes) { box.innerHTML = '<p>The dates couldn\'t load. Refresh the page, or check the calendar on Canvas.</p>'; return; }
+    if (!D || !D.classes) { box.innerHTML = '<p>The dates couldn\'t load. Refresh the page, or ask Ms. Goodwin.</p>'; return; }
     var off = offMap(), html = '', next = null;
     var keys = CLASSES[cls].keys.filter(function (k) { return D.classes[k]; });
     keys.forEach(function (k) { summarize(D.classes[k]).forEach(function (o) { if (o.quiz && o.quiz >= TODAY && (!next || o.quiz < next.quiz)) next = o; }); });
     if (next) {
-      html += '<div class="gold next"><h3>Next quiz: ' + esc(next.obj) + (objName(next.obj) ? ' · ' + esc(objName(next.obj)) : '') + '</h3>' +
-        '<p><strong>' + (next.quiz === TODAY ? 'Today' : esc(fmt(next.quiz))) + '.</strong> Your Assignment Check for ' + esc(next.obj) + ' is due the same day.</p></div>';
+      html += '<div class="band row" style="margin-bottom:18px">' +
+        '<div><div class="lbl">Next quiz</div><div class="ls" style="font-size:26px;font-weight:800;line-height:1.1">' + esc(next.obj) + (objName(next.obj) ? ' · ' + esc(objName(next.obj)) : '') + '</div>' +
+        '<div><strong>' + (next.quiz === TODAY ? 'Today' : esc(fmt(next.quiz))) + '.</strong> Your Assignment Check for ' + esc(next.obj) + ' is due the same day.</div></div>' +
+        '<a class="btn tracker" href="#" target="_blank" rel="noopener">Check my progress ↗</a></div>';
     }
     keys.forEach(function (k) {
       var c = D.classes[k], rows = c.rows || [], list = summarize(c);
       if (!rows.length) return;
       var first = rows[0].d, last = c.end || rows[rows.length - 1].d;
-      var title = k === 'sfs' ? 'Period 1 · Semester 2' : (c.short || c.label || k);
-      html += '<div class="sec term"><h3>' + esc(title) + ' <small>' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</small></h3>';
-      html += '<div class="tw"><table><thead><tr><th>Objective</th><th>Starts</th><th>Quiz</th><th>Makeups &amp; retakes close</th><th>Status</th></tr></thead><tbody>';
+      var title = k === 'sfs' ? 'Semester 2' : (c.short || c.label || k);
+      html += '<div class="term"><div class="termHead"><h2>' + esc(title) + '</h2><span class="muted">' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</span></div><div class="objs">';
       list.forEach(function (o) {
         var s = STAT[o.status];
-        html += '<tr class="' + o.status + '"><td class="obj" style="' + uvars(o.obj) + '">' + esc(o.obj) + (objName(o.obj) ? '<small>' + esc(objName(o.obj)) + '</small>' : '') + '</td>' +
-          '<td>' + esc(fmtS(o.start)) + '</td>' +
-          '<td>' + (o.quiz ? '<strong>' + esc(fmt(o.quiz)) + '</strong>' : '–') + '</td>' +
-          '<td>' + (o.close ? esc(fmt(o.close)) + (o.closeEnd ? ' <span class="note">(last day of the term)</span>' : '') +
-            (o.ext !== o.close ? '<br><span class="note">Extended time: ' + esc(fmtS(o.ext)) + '</span>' : '') : '–') + '</td>' +
-          '<td><span class="chip ' + s[0] + '">' + s[1] + '</span></td></tr>';
+        html += '<div class="oc st-' + o.status + '" style="' + uvars(o.obj) + '">' +
+          '<div class="t"><div><div class="n">' + esc(o.obj) + '</div><div class="nm">' + esc(objName(o.obj)) + '</div></div><span class="tag ' + s[0] + '">' + s[1] + '</span></div>' +
+          '<dl><dt>Starts</dt><dd>' + esc(fmtS(o.start)) + '</dd>' +
+          '<dt>Quiz</dt><dd class="q">' + (o.quiz ? esc(fmt(o.quiz)) : '–') + '</dd>' +
+          (o.close ? '<dt>Retakes</dt><dd>by ' + esc(fmt(o.close)) + (o.closeEnd ? ' <span class="muted">(end of term)</span>' : '') + '</dd>' +
+            (o.ext !== o.close ? '<dt>Ext. time</dt><dd>by ' + esc(fmtS(o.ext)) + '</dd>' : '') : '') +
+          '</dl></div>';
       });
-      html += '</tbody></table></div>';
+      html += '</div>';
       var offs = Object.keys(off).filter(function (d) { return d >= first && d <= last; }).sort();
       var why = function (d) { return off[d].replace(/^No school\s*[–-]\s*/i, '').replace(/\s*[–-]\s*no class$/i, ''); };
       var groups = [];
@@ -505,11 +596,7 @@
         var g = groups[groups.length - 1];
         if (g && why(g.to) === why(d) && schoolDaysAfter(g.to, 1, {}) === d) g.to = d; else groups.push({ from: d, to: d });
       });
-      if (groups.length) {
-        html += '<p class="note"><strong>No class:</strong> ' + groups.map(function (g) { return esc(fmtS(g.from)) + (g.to !== g.from ? '–' + esc(fmtS(g.to)) : '') + ' (' + esc(why(g.from)) + ')'; }).join(' · ') + '</p>';
-      }
-      html += '</div>';
-      /* day by day */
+      if (groups.length) html += '<div class="offs"><strong>No class:</strong>' + groups.map(function (g) { return '<span class="o">' + esc(fmtS(g.from)) + (g.to !== g.from ? '–' + esc(fmtS(g.to)) : '') + ' · ' + esc(why(g.from)) + '</span>'; }).join('') + '</div>';
       var wk = '', body = '';
       rows.forEach(function (r) {
         var m = monday(r.d);
@@ -518,7 +605,7 @@
         if (r.d === TODAY) cl += ' today';
         body += '<tr class="' + cl + '"><td class="d">' + esc(fmt(r.d)) + '</td><td>' + esc(r.obj || '') + '</td><td>' + esc(r.plan || (off[r.d] || '')) + '</td></tr>';
       });
-      html += '<details class="days"><summary>Day-by-day plan: ' + esc(title) + '</summary><div><div class="tw"><table class="day"><thead><tr><th>Date</th><th>Obj.</th><th>Plan</th></tr></thead><tbody>' + body + '</tbody></table></div></div></details>';
+      html += '<details class="days"><summary>Day-by-day plan · ' + esc(title) + '</summary><div><table class="day"><thead><tr><th>Date</th><th>Objective</th><th>Plan</th></tr></thead><tbody>' + body + '</tbody></table></div></details></div>';
     });
     box.innerHTML = html;
     $('#datesNote').textContent = 'Dates can change. ' + (source === 'live' ? 'This page always shows the current class plan.' : 'If something looks off, check with Ms. Goodwin.') +
