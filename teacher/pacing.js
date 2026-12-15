@@ -155,19 +155,29 @@
   function rowLinks(r) { return autoLinks(r.plan).concat(cleanLinks(r.links)).map(chip).join(''); }
   /* ---------- INB vocabulary pages (pp. 160-175) ---------- */
   function runs(ns) { var out = [], a = null, b = null; ns.forEach(function (n) { if (a !== null && n === b + 1) b = n; else { if (a !== null) out.push(a === b ? '' + a : a + '\u2013' + b); a = b = n; } }); if (a !== null) out.push(a === b ? '' + a : a + '\u2013' + b); return out.join(', '); }
-  function inbVocab(obj) {
+  function inbVocab(obj, terms) {
     var sc = RES.scales[obj], V = RES.scales._inbVocab; if (!sc || !sc.inb || !sc.inb.length || !V) return null;
     var st = V.start[unitOf(obj)]; if (!st) return null;
-    var per = V.rowsPerSpread || 9, groups = {};
-    sc.inb.forEach(function (t) { var p = st + (t.n > per ? 2 : 0); (groups[p] = groups[p] || []).push(t.n); });
+    var per = V.rowsPerSpread || 10, groups = {}; terms = terms || sc.inb; if (!terms.length) return null;
+    terms.forEach(function (t) { var p = st + Math.floor((t.n - 1) / per) * 2; (groups[p] = groups[p] || []).push(t.n); });
     var label = Object.keys(groups).sort().map(function (p) { p = +p; return '#' + runs(groups[p].sort(function (x, y) { return x - y; })) + ' (pp. ' + p + '\u2013' + (p + 1) + ')'; }).join(' + ');
-    return { label: label, terms: sc.inb, link: { k: 'voc', t: 'Vocab ' + label, u: V.pdf, title: 'Vocabulary: ' + sc.inb.map(function (t) { return t.en; }).join(', ') } };
+    return { label: label, terms: terms, link: { k: 'voc', t: 'Vocab ' + label, u: V.pdf, title: 'Vocabulary: ' + terms.map(function (t) { return t.en; }).join(', ') } };
   }
-  function vocabDays(k) {             // the first notes day of each objective (or its first day if it has no notes)
-    var first = {}, notes = {};
-    D.classes[k].rows.forEach(function (r, i) { if (r.off || !r.obj) return; if (!(r.obj in first)) first[r.obj] = i; if (!(r.obj in notes) && dayType(r.plan) === 'notes') notes[r.obj] = i; });
-    Object.keys(first).forEach(function (o) { if (o in notes) first[o] = notes[o]; });
-    return first;
+  function vocabDays(k) {             // row index -> vocab for that day: a term goes on the day its notes spread (term.pp) is taught,
+    var first = {}, notes = {}, out = {}, byDay = {};   // otherwise on the objective's first notes day
+    D.classes[k].rows.forEach(function (r, i) { if (r.off || !r.obj) return; if (!(r.obj in first)) first[r.obj] = i; if (dayType(r.plan) === 'notes') (notes[r.obj] = notes[r.obj] || []).push(i); });
+    var starts = function (plan) { var a = [], re = /pp?\.\s*(\d+)\s*[\u2013\u2014-]\s*\d+/g, m; while ((m = re.exec(plan || ''))) a.push(+m[1]); return a; };
+    Object.keys(first).forEach(function (o) {
+      var sc = RES.scales[o]; if (!sc || !sc.inb || !sc.inb.length) return;
+      var days = notes[o] || [first[o]];
+      sc.inb.forEach(function (t) {
+        var day = days[0];
+        if (t.pp) { var hit = days.filter(function (i) { return starts(D.classes[k].rows[i].plan).indexOf(t.pp) >= 0; })[0]; if (hit !== undefined) day = hit; }
+        (byDay[day] = byDay[day] || { o: o, t: [] }).t.push(t);
+      });
+    });
+    Object.keys(byDay).forEach(function (i) { var v = inbVocab(byDay[i].o, byDay[i].t); if (v) out[i] = v; });
+    return out;
   }
   function schoolIdx(rows) { var a = []; rows.forEach(function (r, i) { if (!r.off) a.push(i); }); return a; }
   function pushDown(k, i) {           // every plan from row i on moves one school day later
@@ -250,14 +260,14 @@
       var cls = (r.off ? 'off ' : '') + (isQuiz(r) ? 'quiz ' : '') + (r.d === TODAY ? 'today' : '');
       h += '<tr class="' + cls + '" data-i="' + i + '" style="' + (r.off ? '' : uvars(r.obj)) + '"><td class="dt">' + fmt(r.d) + '</td>' +
         '<td class="ocell"><input class="ob" data-f="obj" value="' + esc(r.obj) + '" aria-label="Objective ' + fmt(r.d) + '"' + (r.off ? ' disabled' : '') + '></td>' +
-        '<td class="pl"><input data-f="plan" value="' + esc(r.plan) + '" aria-label="Plan ' + fmt(r.d) + '"><div class="lk">' + (r.off ? '' : rowLinks(r) + (vd[r.obj] === i && inbVocab(r.obj) ? chip(inbVocab(r.obj).link) : '')) + '</div></td>' +
+        '<td class="pl"><input data-f="plan" value="' + esc(r.plan) + '" aria-label="Plan ' + fmt(r.d) + '"><div class="lk">' + (r.off ? '' : rowLinks(r) + (vd[i] ? chip(vd[i].link) : '')) + '</div></td>' +
         '<td class="gd"><input data-f="grade" value="' + esc(r.grade) + '" aria-label="Grade dates ' + fmt(r.d) + '"></td>' +
         '<td class="nt"><input data-f="note" value="' + esc(r.note) + '" aria-label="Notes ' + fmt(r.d) + '"></td>' +
         '<td class="acts">' + (r.off
           ? '<button class="mini" data-a="on" title="Make this a school day again (every class)">School day</button>'
           : '<button class="mini" data-a="down" title="Push this day\'s plan and everything after it one day later">Push ↓</button><button class="mini" data-a="up" title="Remove this day\'s plan and pull everything after it one day earlier">Pull ↑</button><button class="mini" data-a="off" title="No school this day for every class; plans get pushed back">No school</button><button class="mini" data-a="links" title="Add links for this day (activity, Canvas page, worksheet)">Links</button><button class="mini" data-a="lp" title="Printable lesson plan for this day">Plan</button>') + '</td></tr>';
     });
-    h += '</tbody></table></div><p class="legend">Quiz days (Plan starts with "Quiz") are highlighted, and they set the retake dates on the Quiz dates tab. <b>Push ↓</b> moves this day and everything after it one school day later. <b>Pull ↑</b> removes this day\'s plan and moves everything after it one day earlier. <b>No school</b> marks the day off for all three classes and pushes their plans back. Grade dates stay put. Pages like "pp. 4–5" link to that notebook spread and its lesson video on their own. The <b>Vocab</b> chip marks the day students add an objective\'s terms to their vocabulary pages (pp. 160–175); it opens the printable pages. Use <b>Links</b> to add an activity or Canvas page for a day, and <b>+ Assignment links</b> above for an objective\'s Skill Builder, Core and Extension.</p>';
+    h += '</tbody></table></div><p class="legend">Quiz days (Plan starts with "Quiz") are highlighted, and they set the retake dates on the Quiz dates tab. <b>Push ↓</b> moves this day and everything after it one school day later. <b>Pull ↑</b> removes this day\'s plan and moves everything after it one day earlier. <b>No school</b> marks the day off for all three classes and pushes their plans back. Grade dates stay put. Pages like "pp. 4–5" link to that notebook spread and its lesson video on their own. <b>Vocab</b> chips mark the days students add terms to their vocabulary pages (pp. 160–177); it opens the printable pages. Use <b>Links</b> to add an activity or Canvas page for a day, and <b>+ Assignment links</b> above for an objective\'s Skill Builder, Core and Extension.</p>';
     return h;
   }
   function quizView() {
@@ -516,7 +526,7 @@
     var dayN = 0; c.rows.slice(0, i + 1).forEach(function (x) { if (!x.off && x.obj === r.obj) dayN++; });
     var links = autoLinks(r.plan).concat(cleanLinks(r.links)).concat(r.obj ? objLinks(r.obj) : []);
     var wed = P(r.d).getDay() === 3;
-    var ag = withVocab(agendaFor(r, sc), vocabDays(k)[r.obj] === i ? inbVocab(r.obj) : null);
+    var ag = withVocab(agendaFor(r, sc), vocabDays(k)[i] || null);
     return '<section class="lp" style="--acc:' + acc + ';--lt:' + lt + '">' +
       '<header><div><div class="unit">' + esc(r.obj ? (RES.units[u] || 'Unit ' + u) : 'Algebra 3/4') + '</div><h1>' + esc(r.obj ? r.obj + ' ' + (sc ? sc.name : '') : (r.plan || 'Lesson plan')) + '</h1></div>' +
       '<div class="meta"><b>' + esc(fmt(r.d)) + '</b><br>' + esc(c.label) + (r.obj && sm.days ? '<br>Day ' + dayN + ' of ' + sm.days : '') + (wed ? '<br>Flex day schedule' : '') + '</div></header>' +
