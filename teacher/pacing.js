@@ -471,13 +471,14 @@
   }
   /* ---------- printable lesson plans ---------- */
   function practicePart(plan) { var m = String(plan).split(' · '); return m.length > 1 ? m.slice(1).join(' · ') : ''; }
-  function withVocab(ag, v) {          // take 5 minutes from the longest segment for the vocabulary pages
+  function withVocab(ag, v) {          // vocab days: students do the vocabulary pages together with bell work (5 more minutes, taken from the longest segment)
     if (!v) return ag;
     var j = 0; ag.forEach(function (a, x) { if (a[0] > ag[j][0]) j = x; });
     if (ag[j][0] < 30) return ag;
     ag[j] = [ag[j][0] - 5, ag[j][1], ag[j][2]];
-    var at = Math.min(ag.length, ag[0][1] === 'Bell work' ? (ag[1] && ag[1][1] === 'Notes' ? 2 : 1) : 0);
-    ag.splice(at, 0, [5, 'Vocabulary', 'Add ' + v.label + ' to the vocabulary pages: ' + v.terms.map(function (t) { return t.en; }).join(', ') + '. Students look up each definition, then add a picture and their own words.']);
+    var vt = 'Vocabulary pages: add ' + v.label + ' (' + v.terms.map(function (t) { return t.en; }).join(', ') + '). Students look up each definition, then add a picture and their own words.';
+    if (ag[0] && ag[0][1] === 'Bell work') { ag[0] = [ag[0][0] + 5, 'Bell work + vocabulary', (ag[0][2] ? ag[0][2] + ' ' : '') + vt]; return ag; }
+    ag.unshift([5, 'Vocabulary', vt]);
     return ag;
   }
   function agendaFor(r, sc) {
