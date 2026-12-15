@@ -131,9 +131,6 @@
   .term { margin-bottom: 26px; }
   .termHead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; }
   .termHead h2 { margin: 0; font-size: 26px; }
-  .termHead .sem { font-size: 14px; border-radius: 99px; padding: 2px 10px; background: #fff; border: 2px solid var(--line); }
-  .tbreak { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 26px; padding: 12px 16px; border-radius: 18px; border: 2px dashed var(--line); background: #fff; }
-  .tbreak .ic { font-size: 22px; }
   .termSub { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
   .termSub h3 { margin: 0; font-size: 20px; }
   .objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
@@ -176,6 +173,10 @@
           <button type="button" data-class="p34" aria-pressed="true">Periods 3 &amp; 4</button>
           <button type="button" data-class="p1" aria-pressed="false">Period 1</button>
         </div>
+      </div>
+      <div id="termPick" hidden>
+        <div class="lbl">Term</div>
+        <div class="seg" role="group" aria-label="Term" id="termSeg"></div>
       </div>
       <a class="btn tracker" href="#" target="_blank" rel="noopener">My tracker ↗</a>
     </div>
@@ -469,12 +470,14 @@
   var CLASSES = { p34: { name: 'Periods 3 & 4', keys: ['t3', 't4'] }, p1: { name: 'Period 1', keys: ['sfs'] } };
   var cls = q.get('class') || store.get('syl-class') || 'p34';
   if (!CLASSES[cls]) cls = 'p34';
-  function setClass(c) {
+  function setClass(c, keepTerm) {
     cls = c; store.set('syl-class', c);
-    $$('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-class') === c); });
+    $$('.seg button[data-class]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-class') === c); });
+    if (!keepTerm) term = null;
     render();
   }
-  $$('.seg button').forEach(function (b) { b.addEventListener('click', function () { setClass(b.getAttribute('data-class')); }); });
+  $$('.seg button[data-class]').forEach(function (b) { b.addEventListener('click', function () { setClass(b.getAttribute('data-class')); }); });
+  var term = q.get('term');   /* which term's objectives and dates are showing */
 
   /* ---------- dates ---------- */
   function P(d) { var a = d.split('-'); return new Date(+a[0], a[1] - 1, +a[2]); }
@@ -503,7 +506,7 @@
       return fetchJSON('/teacher/pacing-seed.json').then(function (s) { source = 'seed'; return s; });
     }).catch(function () { return null; }),
     fetchJSON('/notebook-config.json').catch(function () { return null; })
-  ]).then(function (r) { D = r[0]; CFG = r[1]; setClass(cls); });
+  ]).then(function (r) { D = r[0]; CFG = r[1]; setClass(cls, true); });
 
   var UNIT = { '1': ['--u1', '--u1bg'], '2': ['--u2', '--u2bg'], '3': ['--u3', '--u3bg'], '4': ['--u4', '--u4bg'] };
   function unitOf(o) { return String(o).split('.')[0]; }
@@ -533,24 +536,40 @@
     return list;
   }
 
-  /* Periods 3 & 4 run in quarters: Term 3 is their Semester 1, Term 4 is their Semester 2. */
-  var TERMS = { t3: { name: 'Term 3', sem: 'Semester 1' }, t4: { name: 'Term 4', sem: 'Semester 2' }, sfs: { name: 'Semester 2', sem: '' } };
+  /* Periods 3 & 4 run in quarters (Term 3, Term 4); Period 1 runs the whole semester. */
+  var TERMS = { t3: 'Term 3', t4: 'Term 4', sfs: 'Semester 2' };
   function termInfo(k) {
-    var c = D.classes[k], rows = c.rows || [], t = TERMS[k] || { name: c.short || c.label || k, sem: '' };
-    return { name: t.name, sem: t.sem, first: rows.length ? rows[0].d : '', last: c.end || (rows.length ? rows[rows.length - 1].d : '') };
+    var c = D.classes[k], rows = c.rows || [];
+    return { name: TERMS[k] || c.short || c.label || k, first: rows.length ? rows[0].d : '', last: c.end || (rows.length ? rows[rows.length - 1].d : '') };
+  }
+  function classKeys() { return CLASSES[cls].keys.filter(function (k) { return D.classes[k]; }); }
+  /* the term whose dates include today (before the first term: the first; after the last: the last) */
+  function currentTerm() {
+    var keys = classKeys(), pick = keys[0];
+    keys.forEach(function (k) { if (TODAY >= termInfo(k).first) pick = k; });
+    return pick;
+  }
+  function renderTermPicker() {
+    var keys = classKeys(), box = $('#termPick');
+    if (!term || keys.indexOf(term) < 0) term = currentTerm();
+    box.hidden = keys.length < 2;
+    $('#termSeg').innerHTML = keys.map(function (k) {
+      return '<button type="button" data-term="' + esc(k) + '" aria-pressed="' + (k === term) + '">' + esc(termInfo(k).name) + '</button>';
+    }).join('');
+    $$('#termSeg button').forEach(function (b) { b.addEventListener('click', function () { term = b.getAttribute('data-term'); render(); }); });
   }
 
-  function render() { renderObjectives(); renderDates(); linkTracker(); }
+  function render() { if (!D || !D.classes) { renderObjectives(); renderDates(); return; } renderTermPicker(); renderObjectives(); renderDates(); linkTracker(); }
 
   function renderObjectives() {
     var box = $('#objList');
     if (!D) { box.innerHTML = '<p>Ask Ms. Goodwin for the list of objectives.</p>'; return; }
     $('#objHead').textContent = 'What ' + CLASSES[cls].name + ' will learn';
-    var keys = CLASSES[cls].keys.filter(function (k) { return D.classes[k]; });
+    var keys = [term];
     box.innerHTML = keys.map(function (k) {
       var t = termInfo(k), units = {};
       summarize(D.classes[k]).forEach(function (o) { (units[unitOf(o.obj)] = units[unitOf(o.obj)] || []).push(o.obj); });
-      return '<div class="termSub"><h3>' + esc(t.name) + '</h3>' + (t.sem ? '<span class="tag">' + esc(t.sem) + '</span>' : '') +
+      return '<div class="termSub"><h3>' + esc(t.name) + '</h3>' +
         '<span class="muted small">' + esc(fmtS(t.first)) + ' – ' + esc(fmtS(t.last)) + '</span></div>' +
         '<div class="grid g4" style="margin-bottom:16px">' + Object.keys(units).sort().map(function (u) {
           return '<div class="card unitCard" style="' + uvars(u + '.0') + '"><h3>' + esc(unitName(u)) + '</h3><ul>' +
@@ -565,24 +584,18 @@
     var box = $('#datesBody');
     if (!D || !D.classes) { box.innerHTML = '<p>The dates couldn\'t load. Refresh the page, or ask Ms. Goodwin.</p>'; return; }
     var off = offMap(), html = '', next = null;
-    var keys = CLASSES[cls].keys.filter(function (k) { return D.classes[k]; });
-    keys.forEach(function (k) { summarize(D.classes[k]).forEach(function (o) { if (o.quiz && o.quiz >= TODAY && (!next || o.quiz < next.quiz)) next = o; }); });
+    classKeys().forEach(function (k) { summarize(D.classes[k]).forEach(function (o) { if (o.quiz && o.quiz >= TODAY && (!next || o.quiz < next.quiz)) next = o; }); });
     if (next) {
       html += '<div class="band row" style="margin-bottom:18px">' +
         '<div><div class="lbl">Next quiz</div><div class="ls" style="font-size:26px;font-weight:800;line-height:1.1">' + esc(next.obj) + (objName(next.obj) ? ' · ' + esc(objName(next.obj)) : '') + '</div>' +
         '<div><strong>' + (next.quiz === TODAY ? 'Today' : esc(fmt(next.quiz))) + '.</strong> Your Assignment Check for ' + esc(next.obj) + ' is due the same day.</div></div>' +
         '<a class="btn tracker" href="#" target="_blank" rel="noopener">Check my progress ↗</a></div>';
     }
-    keys.forEach(function (k) {
+    [term].forEach(function (k) {
       var c = D.classes[k], rows = c.rows || [], list = summarize(c);
       if (!rows.length) return;
-      var t = termInfo(k), first = t.first, last = t.last, title = t.name, ki = keys.indexOf(k);
-      if (ki > 0) {
-        var pt = termInfo(keys[ki - 1]);
-        html += '<div class="tbreak"><span class="ic" aria-hidden="true">⇣</span><span><strong>' + esc(pt.name) + ' ends ' + esc(fmt(pt.last)) + '.</strong> ' +
-          esc(t.name) + ' starts ' + esc(fmt(first)) + '. Each term is its own grade: ' + esc(pt.name) + ' is your ' + esc(pt.sem) + ' grade, and ' + esc(t.name) + ' is your ' + esc(t.sem) + ' grade.</span></div>';
-      }
-      html += '<div class="term"><div class="termHead"><h2>' + esc(title) + '</h2>' + (t.sem ? '<span class="sem">' + esc(t.sem) + '</span>' : '') + '<span class="muted">' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</span></div><div class="objs">';
+      var t = termInfo(k), first = t.first, last = t.last, title = t.name;
+      html += '<div class="term"><div class="termHead"><h2>' + esc(title) + '</h2><span class="muted">' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</span></div><div class="objs">';
       list.forEach(function (o) {
         var s = STAT[o.status];
         html += '<div class="oc st-' + o.status + '" style="' + uvars(o.obj) + '">' +
