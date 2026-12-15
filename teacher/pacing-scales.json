@@ -1074,13 +1074,13 @@
   ],
   "inb": [
    {
-    "n": 17,
+    "n": 13,
     "en": "Increasing",
     "es": "creciente",
     "pp": 110
    },
    {
-    "n": 18,
+    "n": 14,
     "en": "Decreasing",
     "es": "decreciente",
     "pp": 110
@@ -1121,22 +1121,22 @@
   ],
   "inb": [
    {
-    "n": 13,
+    "n": 15,
     "en": "Parent function",
     "es": "función madre"
    },
    {
-    "n": 14,
+    "n": 16,
     "en": "Transformation",
     "es": "transformación"
    },
    {
-    "n": 15,
+    "n": 17,
     "en": "Translation",
     "es": "traslación"
    },
    {
-    "n": 16,
+    "n": 18,
     "en": "Reflection",
     "es": "reflexión"
    }

@@ -163,20 +163,25 @@
     var label = Object.keys(groups).sort().map(function (p) { p = +p; return '#' + runs(groups[p].sort(function (x, y) { return x - y; })) + ' (pp. ' + p + '\u2013' + (p + 1) + ')'; }).join(' + ');
     return { label: label, terms: terms, link: { k: 'voc', t: 'Vocab ' + label, u: V.pdf, title: 'Vocabulary: ' + terms.map(function (t) { return t.en; }).join(', ') } };
   }
-  function vocabDays(k) {             // row index -> vocab for that day: a term goes on the day its notes spread (term.pp) is taught,
-    var first = {}, notes = {}, out = {}, byDay = {};   // otherwise on the objective's first notes day
-    D.classes[k].rows.forEach(function (r, i) { if (r.off || !r.obj) return; if (!(r.obj in first)) first[r.obj] = i; if (dayType(r.plan) === 'notes') (notes[r.obj] = notes[r.obj] || []).push(i); });
+  function vocabDays(k) {             // row index -> vocab for that day. A term is ready on the day its notes spread (term.pp) is taught
+    var MAX = 3, rows = D.classes[k].rows, out = {}, byObj = {};   // (or the objective's first notes day); at most 3 a day, extras roll to the next days
     var starts = function (plan) { var a = [], re = /pp?\.\s*(\d+)\s*[\u2013\u2014-]\s*\d+/g, m; while ((m = re.exec(plan || ''))) a.push(+m[1]); return a; };
-    Object.keys(first).forEach(function (o) {
+    rows.forEach(function (r, i) { if (!r.off && r.obj && !isQuiz(r)) (byObj[r.obj] = byObj[r.obj] || []).push(i); });
+    Object.keys(byObj).forEach(function (o) {
       var sc = RES.scales[o]; if (!sc || !sc.inb || !sc.inb.length) return;
-      var days = notes[o] || [first[o]];
-      sc.inb.forEach(function (t) {
-        var day = days[0];
-        if (t.pp) { var hit = days.filter(function (i) { return starts(D.classes[k].rows[i].plan).indexOf(t.pp) >= 0; })[0]; if (hit !== undefined) day = hit; }
-        (byDay[day] = byDay[day] || { o: o, t: [] }).t.push(t);
+      var days = byObj[o], notes = days.filter(function (i) { return dayType(rows[i].plan) === 'notes'; });
+      var ready = sc.inb.map(function (t) {
+        var d0 = notes.length ? notes[0] : days[0];
+        if (t.pp) { var hit = notes.filter(function (i) { return starts(rows[i].plan).indexOf(t.pp) >= 0; })[0]; if (hit !== undefined) d0 = hit; }
+        return { t: t, at: d0 };
+      });
+      var left = ready.slice();
+      days.forEach(function (i, j) {
+        var take = [], last = j === days.length - 1;
+        left = left.filter(function (x) { if (x.at <= i && (take.length < MAX || last)) { take.push(x.t); return false; } return true; });
+        var v = take.length ? inbVocab(o, take) : null; if (v) out[i] = v;
       });
     });
-    Object.keys(byDay).forEach(function (i) { var v = inbVocab(byDay[i].o, byDay[i].t); if (v) out[i] = v; });
     return out;
   }
   function schoolIdx(rows) { var a = []; rows.forEach(function (r, i) { if (!r.off) a.push(i); }); return a; }
