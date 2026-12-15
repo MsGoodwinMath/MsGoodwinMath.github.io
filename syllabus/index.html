@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 3/4 Syllabus · Ms. Goodwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+  :root {
+    --ink: #263238; --heading: #30213f; --heading-soft: #40344c; --muted: #625a6c;
+    --border: #d9cce8; --table: #cfc5da;
+    --u1: #287d8e; --u1d: #185563; --u1l: #e8f4f5; --u1ll: #dfeff0;
+    --u2: #47845c; --u2d: #2e5b3d; --u2l: #edf6ef;
+    --u3: #65408f; --u3d: #422861; --u3l: #f4effa;
+    --u4: #b5653b; --u4d: #783d28; --u4l: #faf0eb;
+    --gold: #c28b19; --goldl: #fff8e6; --goldll: #fff4d6; --goldink: #5b4307;
+    --off: #f1f3f4; --offink: #5f6870;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
+  h2, h3, h4 { color: var(--heading); line-height: 1.25; }
+  a { color: var(--u1d); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+
+  .banner { border-left: 10px solid var(--u1); background: linear-gradient(135deg, var(--u1l) 0%, var(--u1ll) 100%); padding: 22px 24px; border-radius: 10px; margin-bottom: 18px; }
+  .banner .label { margin: 0 0 4px; color: var(--u1d); font-size: .9em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .banner h2 { margin: 0 0 8px; font-size: 1.8em; }
+  .banner p { margin: 0; color: var(--heading-soft); }
+
+  .classpick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
+  .classpick span { font-weight: 700; color: var(--heading); }
+  .seg { display: inline-flex; border: 1px solid var(--table); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-weight: 700; border: 0; background: #fff; color: var(--u1d); padding: 8px 14px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--table); }
+  .seg button[aria-pressed="true"] { background: var(--u1d); color: #fff; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 3px solid var(--u1); margin-bottom: 20px; }
+  .tabs button { font: inherit; font-weight: 700; border: 1px solid var(--table); border-bottom: 0; background: #fff; color: var(--u1d); padding: 9px 16px; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--u1d); border-color: var(--u1d); color: #fff; }
+  .tabs .print { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: .9em; }
+  .tabs .print:hover { color: var(--u1d); text-decoration: underline; }
+
+  section.panel[hidden] { display: none; }
+  .sec { border-top: 3px solid var(--u1); padding-top: 12px; margin-bottom: 26px; }
+  .sec > h3 { margin: 0 0 10px; font-size: 1.17em; }
+  .sec p { margin: 0 0 10px; }
+  .sec p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 10px; padding-left: 24px; }
+  li { margin-bottom: 4px; }
+
+  .box { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; background: #fff; }
+  .cols { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cols > .box { flex: 1 1 250px; }
+  .box h4 { margin: 0 0 8px; font-size: 1.05em; }
+  .gold { border-left: 10px solid var(--gold); background: linear-gradient(135deg, var(--goldl) 0%, var(--goldll) 100%); padding: 18px 22px; border-radius: 10px; margin: 0 0 26px; color: var(--goldink); }
+  .gold h3 { margin: 0 0 8px; color: var(--goldink); font-size: 1.17em; }
+  .gold p { margin: 0 0 8px; } .gold p:last-child { margin: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; }
+  th, td { border: 1px solid var(--table); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--u1l); color: var(--heading); }
+  .tw { overflow-x: auto; }
+
+  .cycle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 640px) { .cycle { grid-template-columns: 1fr; } }
+  .step { border: 1px solid var(--border); border-top: 6px solid var(--u1); border-radius: 10px; padding: 14px 16px; }
+  .step .n { font-size: .85em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--u1d); }
+  .step h4 { margin: 2px 0 6px; font-size: 1.15em; }
+  .step ul { padding-left: 20px; margin: 0; font-size: .95em; }
+
+  .respect { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+  .respect li { display: flex; align-items: center; gap: 10px; border: 1px solid var(--table); border-radius: 8px; padding: 6px 10px; margin: 0; }
+  .respect b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: var(--u1d); color: #fff; font-size: 1.1em; }
+
+  .unit { margin: 0 0 14px; }
+  .unit h4 { margin: 0 0 6px; padding: 4px 10px; border-left: 6px solid var(--uc); background: var(--ul); border-radius: 4px; }
+  .unit ul { list-style: none; padding: 0; margin: 0; }
+  .unit li { display: flex; gap: 10px; padding: 3px 10px; }
+  .unit li b { min-width: 32px; color: var(--ucd); }
+
+  /* dates */
+  .next { margin-bottom: 18px; }
+  .chip { display: inline-block; font-weight: 700; font-size: .85em; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .st-now { background: var(--u1d); color: #fff; }
+  .st-open { background: var(--goldl); color: var(--goldink); border: 1px solid var(--gold); }
+  .st-done { background: var(--off); color: var(--offink); }
+  .st-soon { background: #fff; color: var(--muted); border: 1px solid var(--table); }
+  td.obj { white-space: nowrap; font-weight: 700; border-left: 6px solid var(--uc); }
+  td.obj small { display: block; font-weight: 400; color: var(--muted); white-space: normal; }
+  tr.now td { background: #fbfdfd; }
+  .term h3 small { font-weight: 400; color: var(--muted); font-size: .85em; }
+  details.days { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 16px; }
+  details.days > summary { cursor: pointer; font-weight: 700; color: var(--u1d); padding: 10px 16px; }
+  details.days > div { padding: 0 12px 12px; }
+  .day td { font-size: .95em; padding: 6px 10px; }
+  .day tr.q td { background: var(--goldl); color: var(--goldink); font-weight: 700; }
+  .day tr.off td { background: var(--off); color: var(--offink); font-style: italic; }
+  .day tr.wk td { background: var(--u1l); font-weight: 700; font-size: .85em; letter-spacing: .04em; color: var(--heading); }
+  .day tr.today td:first-child { box-shadow: inset 5px 0 0 #f2c94c; }
+  .day td.d { white-space: nowrap; width: 120px; }
+  .note { font-size: .9em; color: var(--muted); }
+  .loading { color: var(--muted); font-style: italic; }
+
+  @media print {
+    .classpick, .tabs, details.days > summary { display: none !important; }
+    section.panel[hidden] { display: block !important; }
+    section.panel { break-before: page; }
+    section.panel:first-of-type { break-before: auto; }
+    details.days > div { display: block !important; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="banner">
+    <p class="label">Algebra 3/4 · Spring 2027</p>
+    <h2>Course Syllabus</h2>
+    <p>Ms. Goodwin · Vista High School · Room 1108 · <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a></p>
+  </div>
+
+  <div class="classpick" role="group" aria-label="Your class">
+    <span>Your class:</span>
+    <div class="seg">
+      <button type="button" data-class="p34" aria-pressed="true">Periods 3 &amp; 4</button>
+      <button type="button" data-class="p1" aria-pressed="false">Period 1</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Syllabus sections">
+    <button type="button" role="tab" id="tab-course" aria-controls="course" aria-selected="true">Course</button>
+    <button type="button" role="tab" id="tab-grading" aria-controls="grading" aria-selected="false" tabindex="-1">Learning cycle &amp; grading</button>
+    <button type="button" role="tab" id="tab-dates" aria-controls="dates" aria-selected="false" tabindex="-1">Dates</button>
+    <button type="button" role="tab" id="tab-policies" aria-controls="policies" aria-selected="false" tabindex="-1">Policies</button>
+    <button type="button" class="print" id="printBtn">Print the whole syllabus</button>
+  </div>
+
+  <!-- ============ COURSE ============ -->
+  <section class="panel" id="course" role="tabpanel" aria-labelledby="tab-course">
+    <div class="sec">
+      <h3>About this class</h3>
+      <p>Algebra 3/4 builds the algebra skills you need for higher math, the ACT, and real-life problem solving: solving equations and inequalities, graphing lines and systems, factoring, solving quadratics, and working with functions.</p>
+      <p>The class is organized by <strong>objectives</strong>. Each objective is one skill, like 1.1 (solve linear equations). You learn it, revise your work, then show what you know on a quiz. Your grade is based on how well you can do each objective.</p>
+    </div>
+
+    <div class="sec">
+      <h3>What we'll learn</h3>
+      <p class="note" id="objNote">Objectives your class covers this semester:</p>
+      <div id="objList"><p class="loading">Loading…</p></div>
+    </div>
+
+    <div class="sec">
+      <h3>Where to find things</h3>
+      <div class="cols">
+        <div class="box">
+          <h4>Canvas</h4>
+          <p>Every notes page, assignment, and activity. Upload your work here.</p>
+        </div>
+        <div class="box">
+          <h4>Class notebook site</h4>
+          <p>Live notes from class and lesson videos for every notebook page. <a href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">msgoodwinmath.github.io ↗</a></p>
+        </div>
+        <div class="box">
+          <h4>MyOpenMath</h4>
+          <p>Skill Builder and Core practice online. You can also do them on a printed worksheet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>What you need</h3>
+      <ul>
+        <li>Your <strong>interactive notebook</strong> (INB). All of your notes go here.</li>
+        <li>A <strong>pencil</strong>.</li>
+        <li>Your <strong>school Chromebook</strong>, charged.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h3>Contact and help</h3>
+      <p><strong>Email:</strong> <a href="mailto:tgoodwin@yumaunion.org">tgoodwin@yumaunion.org</a> · <strong>Room:</strong> 1108</p>
+      <p>Please reach out early if you need support. I will help you, but I need to know you're struggling before it's too late to fix it.</p>
+      <p><strong>Families:</strong> check grades in ParentVUE. I send class messages through ParentSquare.</p>
+    </div>
+  </section>
+
+  <!-- ============ GRADING ============ -->
+  <section class="panel" id="grading" role="tabpanel" aria-labelledby="tab-grading" hidden>
+    <div class="sec">
+      <h3>The learning cycle</h3>
+      <p>Every objective goes through the same three parts.</p>
+      <div class="cycle">
+        <div class="step">
+          <div class="n">Part 1</div>
+          <h4>Learn</h4>
+          <ul>
+            <li>Notes pages in your notebook</li>
+            <li>Vocabulary rows for the objective</li>
+            <li>Skill Builder</li>
+            <li>Core</li>
+            <li>Extension (optional)</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="n">Part 2</div>
+          <h4>Revise</h4>
+          <p style="margin:0 0 6px;font-size:.95em">Go back through your own work and do <strong>2 of these 3</strong>:</p>
+          <ul>
+            <li><strong>Summarize</strong> the objective in your own words</li>
+            <li><strong>Fix it:</strong> find and correct your mistakes</li>
+            <li><strong>Teach it</strong> to a classmate</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="n">Part 3</div>
+          <h4>Show what you know</h4>
+          <ul>
+            <li>Quiz on the objective</li>
+            <li>Scored 0–4 on the objective's proficiency scale</li>
+            <li>One retake if you want a higher score</li>
+          </ul>
+        </div>
+      </div>
+      <p>Your <strong>Assignment Check</strong> (all of your Learn work for the objective) is due on quiz day.</p>
+    </div>
+
+    <div class="sec">
+      <h3>Your work unlocks your score</h3>
+      <p>Your quiz shows what you know. Your work shows you did the learning. Your score for an objective is your quiz score, up to the limit your work unlocks:</p>
+      <div class="tw"><table>
+        <thead><tr><th>Work you've finished</th><th>Highest score that counts</th></tr></thead>
+        <tbody>
+          <tr><td>Learn isn't finished</td><td><strong>0</strong>, until the work is turned in</td></tr>
+          <tr><td>Learn is finished</td><td><strong>1</strong></td></tr>
+          <tr><td>Learn and Revise are finished</td><td><strong>4</strong> (your full quiz score counts)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Example:</strong> you score a 3 on the quiz but only finished Learn, so your score is a 1. Finish Revise and it becomes a 3.</p>
+      <p>Finishing work late never lowers your score. Once it's turned in, your score updates.</p>
+    </div>
+
+    <div class="gold">
+      <h3>Makeups and retakes</h3>
+      <p><strong>Missed a quiz?</strong> You have <strong>two weeks</strong> (10 school days) to make it up. Email Ms. Goodwin to schedule it.</p>
+      <p><strong>Want a higher score?</strong> You get <strong>one retake</strong> per objective, within two weeks of the quiz. Before you retake, finish any missing work or an assigned study guide, then email Ms. Goodwin to schedule it.</p>
+      <p>Students with extended time get one more week. The <strong>Dates</strong> tab shows when each window closes.</p>
+      <p>If you don't make up or retake a quiz before the window closes, your score for that objective is a <strong>0</strong>.</p>
+    </div>
+
+    <div class="sec">
+      <h3>How your grade is calculated</h3>
+      <p>Your grade is the <strong>average of your objective scores</strong> for the term. Once an objective's quiz date has passed, a missing score counts as 0.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Average</th><th>Letter grade</th><th>Percent in the gradebook</th></tr></thead>
+        <tbody>
+          <tr><td>3.2 – 4.0</td><td>A</td><td>90–100%</td></tr>
+          <tr><td>2.5 – 3.19</td><td>B</td><td>80–89%</td></tr>
+          <tr><td>1.7 – 2.49</td><td>C</td><td>70–79%</td></tr>
+          <tr><td>1.0 – 1.69</td><td>D</td><td>60–69%</td></tr>
+          <tr><td>Below 1.0</td><td>F</td><td>Below 60%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">A 4.0 average is 100%, 3.2 is 90%, 2.5 is 80%, 1.7 is 70%, 1.0 is 60%, and 0 is 50%.</p>
+    </div>
+  </section>
+
+  <!-- ============ DATES ============ -->
+  <section class="panel" id="dates" role="tabpanel" aria-labelledby="tab-dates" hidden>
+    <div id="datesBody"><p class="loading">Loading dates…</p></div>
+    <p class="note" id="datesNote"></p>
+  </section>
+
+  <!-- ============ POLICIES ============ -->
+  <section class="panel" id="policies" role="tabpanel" aria-labelledby="tab-policies" hidden>
+    <div class="sec">
+      <h3>Classroom expectations: RESPECT</h3>
+      <ul class="respect">
+        <li><b>R</b>Responsibility</li>
+        <li><b>E</b>Excellence</li>
+        <li><b>S</b>Self-Control</li>
+        <li><b>P</b>Politeness</li>
+        <li><b>E</b>Empathy</li>
+        <li><b>C</b>Cooperation</li>
+        <li><b>T</b>Trust</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h3>AI policy</h3>
+      <p>AI tools can help you learn, but they can't learn for you. Use them as a tutor, not as a way to finish the work.</p>
+      <div class="cols">
+        <div class="box">
+          <h4>Allowed</h4>
+          <ul>
+            <li>Asking AI to explain a step or idea you don't understand</li>
+            <li>Asking for extra practice problems</li>
+            <li>Checking your answer <em>after</em> you've worked the problem yourself</li>
+            <li>Using AI on an assignment that says AI is allowed</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>Not allowed</h4>
+          <ul>
+            <li>Using AI on quizzes or retakes</li>
+            <li>Having AI do work you turn in, unless the assignment says AI is allowed</li>
+            <li>Using AI to write your Revise work (summaries, fix-its, or teach-its)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:12px">If you use AI on an approved assignment, say how you used it. If work you turn in wasn't done by you, you'll redo it in class.</p>
+    </div>
+
+    <div class="sec">
+      <h3>Doing your own work</h3>
+      <p>Working with classmates is encouraged, but the work you turn in has to be yours. Copying answers from a classmate, an answer website, or AI doesn't show what you know. Copied work will be redone in class.</p>
+    </div>
+
+    <div class="sec">
+      <h3>If you're absent</h3>
+      <ul>
+        <li>Find the notes on Canvas or the <a href="https://msgoodwinmath.github.io/" target="_blank" rel="noopener">class notebook site</a>. Every notebook page has a lesson video.</li>
+        <li>Use Flex Wednesdays and catch-up days to finish missing work.</li>
+        <li>Missed a quiz? Email Ms. Goodwin within two weeks to schedule a makeup.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h3>Missing work</h3>
+      <p>All Learn work is due on quiz day, with the Assignment Check. If you're behind, keep going: work you finish later still unlocks your score. Turn it in before the objective's retake window closes.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/vendor/firebase-app-compat.js"></script>
+<script src="/vendor/firebase-database-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var q = new URLSearchParams(location.search);
+
+  /* ---------- tabs ---------- */
+  var tabs = $$('[role="tab"]');
+  function show(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+  var startTab = (q.get('tab') || location.hash.slice(1) || '').toLowerCase();
+  if (['course', 'grading', 'dates', 'policies'].indexOf(startTab) >= 0) show(startTab);
+  $('#printBtn').addEventListener('click', function () { $$('details.days').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* ---------- class picker ---------- */
+  var CLASSES = { p34: { name: 'Periods 3 & 4', keys: ['t3', 't4'] }, p1: { name: 'Period 1', keys: ['sfs'] } };
+  var cls = q.get('class') || store.get('syl-class') || 'p34';
+  if (!CLASSES[cls]) cls = 'p34';
+  function setClass(c) {
+    cls = c; store.set('syl-class', c);
+    $$('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-class') === c); });
+    render();
+  }
+  $$('.seg button').forEach(function (b) { b.addEventListener('click', function () { setClass(b.getAttribute('data-class')); }); });
+
+  /* ---------- dates ---------- */
+  function P(d) { var a = d.split('-'); return new Date(+a[0], a[1] - 1, +a[2]); }
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fmt(d) { return P(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function fmtS(d) { return P(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  var TODAY = iso(new Date());
+  function schoolDaysAfter(d, n, off) {
+    var x = P(d), c = 0, g = 0;
+    while (c < n && g++ < 400) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w === 0 || w === 6 || off[iso(x)]) continue; c++; }
+    return iso(x);
+  }
+  function monday(d) { var x = P(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return iso(x); }
+
+  /* ---------- data: live pacing guide, else the seed file ---------- */
+  var D = null, CFG = null;
+  var db = null;
+  try { if (window.firebase && window.NB_FIREBASE_CONFIG && !/PASTE/.test(NB_FIREBASE_CONFIG.apiKey)) { firebase.initializeApp(NB_FIREBASE_CONFIG); db = firebase.database(); } } catch (e) { db = null; }
+  function fetchJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function live() {
+    if (!db) return Promise.resolve(null);
+    var get = db.ref('content/pacing').once('value').then(function (s) { return s.val(); }, function () { return null; });
+    return Promise.race([get, new Promise(function (r) { setTimeout(function () { r(null); }, 6000); })]);
+  }
+  var source = '';
+  Promise.all([
+    live().then(function (v) {
+      if (v && v.classes) { source = 'live'; return v; }
+      return fetchJSON('/teacher/pacing-seed.json').then(function (s) { source = 'seed'; return s; });
+    }).catch(function () { return null; }),
+    fetchJSON('/notebook-config.json').catch(function () { return null; })
+  ]).then(function (r) {
+    D = r[0]; CFG = r[1];
+    setClass(cls);
+  });
+
+  var UNIT = { '1': ['--u1', '--u1d', '--u1l'], '2': ['--u2', '--u2d', '--u2l'], '3': ['--u3', '--u3d', '--u3l'], '4': ['--u4', '--u4d', '--u4l'] };
+  function unitOf(o) { return String(o).split('.')[0]; }
+  function uvars(o) { var u = UNIT[unitOf(o)] || UNIT['1']; return '--uc:var(' + u[0] + ');--ucd:var(' + u[1] + ');--ul:var(' + u[2] + ')'; }
+  function objName(o) {
+    var x = CFG && (CFG.objectives || []).filter(function (y) { return y.id === o; })[0];
+    return x ? x.name : '';
+  }
+  function unitName(u) {
+    var x = CFG && (CFG.units || []).filter(function (y) { return y.id === u; })[0];
+    return x ? x.name.replace(/\s*-\s*/, ': ') : 'Unit ' + u;
+  }
+  function isQuiz(plan) { return /^\s*quiz\b/i.test(plan || ''); }
+  function offMap() { var s = {}; ((D && D.noSchool) || []).forEach(function (n) { s[n.d] = n.reason || 'No school'; }); return s; }
+
+  /* objectives in a term, with start, quiz and retake-close dates */
+  function summarize(c) {
+    var off = offMap(), list = [], by = {}, rows = c.rows || [];
+    var end = c.end || (rows.length ? rows[rows.length - 1].d : '');
+    (c.rows || []).forEach(function (r) {
+      if (!r.obj || r.off) return;
+      var o = by[r.obj];
+      if (!o) { o = by[r.obj] = { obj: r.obj, start: r.d, quiz: '' }; list.push(o); }
+      if (isQuiz(r.plan)) o.quiz = r.d;
+    });
+    list.forEach(function (o) {
+      if (o.quiz) {
+        o.close = schoolDaysAfter(o.quiz, D.retakeDays || 10, off); o.ext = schoolDaysAfter(o.quiz, (D.retakeDays || 10) + (D.extDays || 5), off);
+        /* nothing can close after the term ends */
+        if (end && o.close > end) { o.close = end; o.closeEnd = true; }
+        if (end && o.ext > end) { o.ext = end; o.extEnd = true; }
+      }
+      o.status = !o.quiz ? (TODAY >= o.start ? 'now' : 'soon')
+        : TODAY < o.start ? 'soon' : TODAY <= o.quiz ? 'now' : TODAY <= o.ext ? 'open' : 'done';
+    });
+    return list;
+  }
+
+  function render() {
+    renderObjectives(); renderDates();
+  }
+
+  function renderObjectives() {
+    var box = $('#objList');
+    if (!D) { box.innerHTML = '<p>Ask Ms. Goodwin for the list of objectives.</p>'; return; }
+    var objs = [];
+    CLASSES[cls].keys.forEach(function (k) { var c = D.classes[k]; if (c) summarize(c).forEach(function (o) { if (objs.indexOf(o.obj) < 0) objs.push(o.obj); }); });
+    var units = {};
+    objs.forEach(function (o) { (units[unitOf(o)] = units[unitOf(o)] || []).push(o); });
+    $('#objNote').textContent = 'Objectives ' + CLASSES[cls].name + ' cover this semester:';
+    box.innerHTML = Object.keys(units).sort().map(function (u) {
+      return '<div class="unit" style="' + uvars(u + '.0') + '"><h4>' + esc(unitName(u)) + '</h4><ul>' +
+        units[u].map(function (o) { return '<li><b>' + esc(o) + '</b><span>' + esc(objName(o)) + '</span></li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+
+  var STAT = { now: ['st-now', 'Now'], open: ['st-open', 'Retakes open'], done: ['st-done', 'Done'], soon: ['st-soon', 'Coming up'] };
+
+  function renderDates() {
+    var box = $('#datesBody');
+    if (!D || !D.classes) { box.innerHTML = '<p>The dates couldn\'t load. Refresh the page, or check the calendar on Canvas.</p>'; return; }
+    var off = offMap(), html = '', next = null;
+    var keys = CLASSES[cls].keys.filter(function (k) { return D.classes[k]; });
+    keys.forEach(function (k) { summarize(D.classes[k]).forEach(function (o) { if (o.quiz && o.quiz >= TODAY && (!next || o.quiz < next.quiz)) next = o; }); });
+    if (next) {
+      html += '<div class="gold next"><h3>Next quiz: ' + esc(next.obj) + (objName(next.obj) ? ' · ' + esc(objName(next.obj)) : '') + '</h3>' +
+        '<p><strong>' + (next.quiz === TODAY ? 'Today' : esc(fmt(next.quiz))) + '.</strong> Your Assignment Check for ' + esc(next.obj) + ' is due the same day.</p></div>';
+    }
+    keys.forEach(function (k) {
+      var c = D.classes[k], rows = c.rows || [], list = summarize(c);
+      if (!rows.length) return;
+      var first = rows[0].d, last = c.end || rows[rows.length - 1].d;
+      var title = k === 'sfs' ? 'Period 1 · Semester 2' : (c.short || c.label || k);
+      html += '<div class="sec term"><h3>' + esc(title) + ' <small>' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</small></h3>';
+      html += '<div class="tw"><table><thead><tr><th>Objective</th><th>Starts</th><th>Quiz</th><th>Makeups &amp; retakes close</th><th>Status</th></tr></thead><tbody>';
+      list.forEach(function (o) {
+        var s = STAT[o.status];
+        html += '<tr class="' + o.status + '"><td class="obj" style="' + uvars(o.obj) + '">' + esc(o.obj) + (objName(o.obj) ? '<small>' + esc(objName(o.obj)) + '</small>' : '') + '</td>' +
+          '<td>' + esc(fmtS(o.start)) + '</td>' +
+          '<td>' + (o.quiz ? '<strong>' + esc(fmt(o.quiz)) + '</strong>' : '–') + '</td>' +
+          '<td>' + (o.close ? esc(fmt(o.close)) + (o.closeEnd ? ' <span class="note">(last day of the term)</span>' : '') +
+            (o.ext !== o.close ? '<br><span class="note">Extended time: ' + esc(fmtS(o.ext)) + '</span>' : '') : '–') + '</td>' +
+          '<td><span class="chip ' + s[0] + '">' + s[1] + '</span></td></tr>';
+      });
+      html += '</tbody></table></div>';
+      var offs = Object.keys(off).filter(function (d) { return d >= first && d <= last; }).sort();
+      var why = function (d) { return off[d].replace(/^No school\s*[–-]\s*/i, '').replace(/\s*[–-]\s*no class$/i, ''); };
+      var groups = [];
+      offs.forEach(function (d) {
+        var g = groups[groups.length - 1];
+        if (g && why(g.to) === why(d) && schoolDaysAfter(g.to, 1, {}) === d) g.to = d; else groups.push({ from: d, to: d });
+      });
+      if (groups.length) {
+        html += '<p class="note"><strong>No class:</strong> ' + groups.map(function (g) { return esc(fmtS(g.from)) + (g.to !== g.from ? '–' + esc(fmtS(g.to)) : '') + ' (' + esc(why(g.from)) + ')'; }).join(' · ') + '</p>';
+      }
+      html += '</div>';
+      /* day by day */
+      var wk = '', body = '';
+      rows.forEach(function (r) {
+        var m = monday(r.d);
+        if (m !== wk) { wk = m; body += '<tr class="wk"><td colspan="3">Week of ' + esc(fmtS(m)) + '</td></tr>'; }
+        var cl = (r.off || off[r.d]) ? 'off' : isQuiz(r.plan) ? 'q' : '';
+        if (r.d === TODAY) cl += ' today';
+        body += '<tr class="' + cl + '"><td class="d">' + esc(fmt(r.d)) + '</td><td>' + esc(r.obj || '') + '</td><td>' + esc(r.plan || (off[r.d] || '')) + '</td></tr>';
+      });
+      html += '<details class="days"><summary>Day-by-day plan: ' + esc(title) + '</summary><div><div class="tw"><table class="day"><thead><tr><th>Date</th><th>Obj.</th><th>Plan</th></tr></thead><tbody>' + body + '</tbody></table></div></div></details>';
+    });
+    box.innerHTML = html;
+    $('#datesNote').textContent = 'Dates can change. ' + (source === 'live' ? 'This page always shows the current class plan.' : 'If something looks off, check with Ms. Goodwin.') +
+      ' Makeups and retakes close 10 school days after the quiz (15 with extended time), or on the last day of the term if that comes first.';
+  }
+})();
+</script>
+<script>if (window.top === window.self) { var s = document.createElement('script'); s.src = '/teacher-bar.js'; document.body.appendChild(s); }</script>
+</body>
+</html>
