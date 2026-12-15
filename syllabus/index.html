@@ -131,6 +131,11 @@
   .term { margin-bottom: 26px; }
   .termHead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; }
   .termHead h2 { margin: 0; font-size: 26px; }
+  .termHead .sem { font-size: 14px; border-radius: 99px; padding: 2px 10px; background: #fff; border: 2px solid var(--line); }
+  .tbreak { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 26px; padding: 12px 16px; border-radius: 18px; border: 2px dashed var(--line); background: #fff; }
+  .tbreak .ic { font-size: 22px; }
+  .termSub { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .termSub h3 { margin: 0; font-size: 20px; }
   .objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
   .oc { background: #fff; border: 2px solid var(--line); border-top: 8px solid var(--uc); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
   .oc .t > div { min-width: 0; }
@@ -202,7 +207,7 @@
     </div>
 
     <h2 class="h" id="objHead">What we'll learn</h2>
-    <div class="grid g4" id="objList"><p class="loading">Loading…</p></div>
+    <div id="objList"><p class="loading">Loading…</p></div>
 
     <h2 class="h">Where to find things</h2>
     <div class="grid g4 where">
@@ -528,19 +533,29 @@
     return list;
   }
 
+  /* Periods 3 & 4 run in quarters: Term 3 is their Semester 1, Term 4 is their Semester 2. */
+  var TERMS = { t3: { name: 'Term 3', sem: 'Semester 1' }, t4: { name: 'Term 4', sem: 'Semester 2' }, sfs: { name: 'Semester 2', sem: '' } };
+  function termInfo(k) {
+    var c = D.classes[k], rows = c.rows || [], t = TERMS[k] || { name: c.short || c.label || k, sem: '' };
+    return { name: t.name, sem: t.sem, first: rows.length ? rows[0].d : '', last: c.end || (rows.length ? rows[rows.length - 1].d : '') };
+  }
+
   function render() { renderObjectives(); renderDates(); linkTracker(); }
 
   function renderObjectives() {
     var box = $('#objList');
     if (!D) { box.innerHTML = '<p>Ask Ms. Goodwin for the list of objectives.</p>'; return; }
-    var objs = [];
-    CLASSES[cls].keys.forEach(function (k) { var c = D.classes[k]; if (c) summarize(c).forEach(function (o) { if (objs.indexOf(o.obj) < 0) objs.push(o.obj); }); });
-    var units = {};
-    objs.forEach(function (o) { (units[unitOf(o)] = units[unitOf(o)] || []).push(o); });
     $('#objHead').textContent = 'What ' + CLASSES[cls].name + ' will learn';
-    box.innerHTML = Object.keys(units).sort().map(function (u) {
-      return '<div class="card unitCard" style="' + uvars(u + '.0') + '"><h3>' + esc(unitName(u)) + '</h3><ul>' +
-        units[u].map(function (o) { return '<li><b>' + esc(o) + '</b><span>' + esc(objName(o)) + '</span></li>'; }).join('') + '</ul></div>';
+    var keys = CLASSES[cls].keys.filter(function (k) { return D.classes[k]; });
+    box.innerHTML = keys.map(function (k) {
+      var t = termInfo(k), units = {};
+      summarize(D.classes[k]).forEach(function (o) { (units[unitOf(o.obj)] = units[unitOf(o.obj)] || []).push(o.obj); });
+      return '<div class="termSub"><h3>' + esc(t.name) + '</h3>' + (t.sem ? '<span class="tag">' + esc(t.sem) + '</span>' : '') +
+        '<span class="muted small">' + esc(fmtS(t.first)) + ' – ' + esc(fmtS(t.last)) + '</span></div>' +
+        '<div class="grid g4" style="margin-bottom:16px">' + Object.keys(units).sort().map(function (u) {
+          return '<div class="card unitCard" style="' + uvars(u + '.0') + '"><h3>' + esc(unitName(u)) + '</h3><ul>' +
+            units[u].map(function (o) { return '<li><b>' + esc(o) + '</b><span>' + esc(objName(o)) + '</span></li>'; }).join('') + '</ul></div>';
+        }).join('') + '</div>';
     }).join('');
   }
 
@@ -561,9 +576,13 @@
     keys.forEach(function (k) {
       var c = D.classes[k], rows = c.rows || [], list = summarize(c);
       if (!rows.length) return;
-      var first = rows[0].d, last = c.end || rows[rows.length - 1].d;
-      var title = k === 'sfs' ? 'Semester 2' : (c.short || c.label || k);
-      html += '<div class="term"><div class="termHead"><h2>' + esc(title) + '</h2><span class="muted">' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</span></div><div class="objs">';
+      var t = termInfo(k), first = t.first, last = t.last, title = t.name, ki = keys.indexOf(k);
+      if (ki > 0) {
+        var pt = termInfo(keys[ki - 1]);
+        html += '<div class="tbreak"><span class="ic" aria-hidden="true">⇣</span><span><strong>' + esc(pt.name) + ' ends ' + esc(fmt(pt.last)) + '.</strong> ' +
+          esc(t.name) + ' starts ' + esc(fmt(first)) + '. Each term is its own grade: ' + esc(pt.name) + ' is your ' + esc(pt.sem) + ' grade, and ' + esc(t.name) + ' is your ' + esc(t.sem) + ' grade.</span></div>';
+      }
+      html += '<div class="term"><div class="termHead"><h2>' + esc(title) + '</h2>' + (t.sem ? '<span class="sem">' + esc(t.sem) + '</span>' : '') + '<span class="muted">' + esc(fmtS(first)) + ' – ' + esc(fmtS(last)) + '</span></div><div class="objs">';
       list.forEach(function (o) {
         var s = STAT[o.status];
         html += '<div class="oc st-' + o.status + '" style="' + uvars(o.obj) + '">' +
