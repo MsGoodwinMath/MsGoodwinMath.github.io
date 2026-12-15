@@ -38,6 +38,38 @@
     "en": "isolate",
     "es": "aislar"
    }
+  ],
+  "inb": [
+   {
+    "n": 1,
+    "en": "Coefficient",
+    "es": "coeficiente"
+   },
+   {
+    "n": 2,
+    "en": "Like terms",
+    "es": "términos semejantes"
+   },
+   {
+    "n": 3,
+    "en": "Distributive property",
+    "es": "propiedad distributiva"
+   },
+   {
+    "n": 4,
+    "en": "Inverse operations",
+    "es": "operaciones inversas"
+   },
+   {
+    "n": 5,
+    "en": "No solution",
+    "es": "sin solución"
+   },
+   {
+    "n": 6,
+    "en": "Infinite solutions",
+    "es": "soluciones infinitas"
+   }
   ]
  },
  "1.2": {
@@ -79,6 +111,23 @@
     "en": "reverse the sign",
     "es": "invertir el signo"
    }
+  ],
+  "inb": [
+   {
+    "n": 7,
+    "en": "Inequality",
+    "es": "desigualdad"
+   },
+   {
+    "n": 8,
+    "en": "Compound inequality",
+    "es": "desigualdad compuesta"
+   },
+   {
+    "n": 9,
+    "en": "Interval notation",
+    "es": "notación de intervalo"
+   }
   ]
  },
  "1.3": {
@@ -111,6 +160,13 @@
    {
     "en": "no solution",
     "es": "sin solución"
+   }
+  ],
+  "inb": [
+   {
+    "n": 10,
+    "en": "Absolute value",
+    "es": "valor absoluto"
    }
   ]
  },
@@ -145,6 +201,18 @@
     "en": "extraneous solution",
     "es": "solución extraña"
    }
+  ],
+  "inb": [
+   {
+    "n": 11,
+    "en": "Radical",
+    "es": "radical"
+   },
+   {
+    "n": 12,
+    "en": "Extraneous solution",
+    "es": "solución extraña"
+   }
   ]
  },
  "1.5": {
@@ -177,6 +245,18 @@
    {
     "en": "multiply both sides",
     "es": "multiplicar ambos lados"
+   }
+  ],
+  "inb": [
+   {
+    "n": 13,
+    "en": "Rational equation",
+    "es": "ecuación racional"
+   },
+   {
+    "n": 14,
+    "en": "Least common denominator (LCD)",
+    "es": "mínimo común denominador"
    }
   ]
  },
@@ -215,6 +295,43 @@
     "en": "system of equations",
     "es": "sistema de ecuaciones"
    }
+  ],
+  "inb": [
+   {
+    "n": 1,
+    "en": "Slope",
+    "es": "pendiente"
+   },
+   {
+    "n": 2,
+    "en": "x-intercept",
+    "es": "intersección con el eje x"
+   },
+   {
+    "n": 3,
+    "en": "y-intercept",
+    "es": "intersección con el eje y"
+   },
+   {
+    "n": 4,
+    "en": "Slope-intercept form",
+    "es": "forma pendiente-intersección"
+   },
+   {
+    "n": 5,
+    "en": "Standard form",
+    "es": "forma estándar"
+   },
+   {
+    "n": 7,
+    "en": "Horizontal line",
+    "es": "recta horizontal"
+   },
+   {
+    "n": 8,
+    "en": "Vertical line",
+    "es": "recta vertical"
+   }
   ]
  },
  "2.2": {
@@ -251,6 +368,23 @@
    {
     "en": "reciprocal",
     "es": "recíproco"
+   }
+  ],
+  "inb": [
+   {
+    "n": 6,
+    "en": "Point-slope form",
+    "es": "forma punto-pendiente"
+   },
+   {
+    "n": 9,
+    "en": "Parallel lines",
+    "es": "rectas paralelas"
+   },
+   {
+    "n": 10,
+    "en": "Perpendicular lines",
+    "es": "rectas perpendiculares"
    }
   ]
  },
@@ -289,6 +423,28 @@
     "en": "no solution",
     "es": "sin solución"
    }
+  ],
+  "inb": [
+   {
+    "n": 11,
+    "en": "System of equations",
+    "es": "sistema de ecuaciones"
+   },
+   {
+    "n": 12,
+    "en": "Solution of a system",
+    "es": "solución de un sistema"
+   },
+   {
+    "n": 13,
+    "en": "Substitution",
+    "es": "sustitución"
+   },
+   {
+    "n": 14,
+    "en": "Elimination",
+    "es": "eliminación"
+   }
   ]
  },
  "2.4": {
@@ -321,6 +477,18 @@
    {
     "en": "dashed line",
     "es": "línea discontinua"
+   }
+  ],
+  "inb": [
+   {
+    "n": 15,
+    "en": "Linear inequality",
+    "es": "desigualdad lineal"
+   },
+   {
+    "n": 16,
+    "en": "Boundary line",
+    "es": "recta frontera"
    }
   ]
  },
@@ -363,6 +531,33 @@
     "en": "coefficient",
     "es": "coeficiente"
    }
+  ],
+  "inb": [
+   {
+    "n": 1,
+    "en": "Polynomial",
+    "es": "polinomio"
+   },
+   {
+    "n": 2,
+    "en": "Greatest common factor (GCF)",
+    "es": "máximo factor común"
+   },
+   {
+    "n": 3,
+    "en": "Trinomial",
+    "es": "trinomio"
+   },
+   {
+    "n": 4,
+    "en": "Factor by grouping",
+    "es": "factorizar por agrupación"
+   },
+   {
+    "n": 5,
+    "en": "Difference of squares",
+    "es": "diferencia de cuadrados"
+   }
   ]
  },
  "3.2": {
@@ -396,6 +591,28 @@
     "en": "factor",
     "es": "factorizar"
    }
+  ],
+  "inb": [
+   {
+    "n": 6,
+    "en": "Quadratic equation",
+    "es": "ecuación cuadrática"
+   },
+   {
+    "n": 7,
+    "en": "Roots / zeros",
+    "es": "raíces / ceros"
+   },
+   {
+    "n": 8,
+    "en": "Zero product property",
+    "es": "propiedad del producto cero"
+   },
+   {
+    "n": 9,
+    "en": "Square root property",
+    "es": "propiedad de la raíz cuadrada"
+   }
   ]
  },
  "3.3": {
@@ -428,6 +645,23 @@
    {
     "en": "no real solution",
     "es": "sin solución real"
+   }
+  ],
+  "inb": [
+   {
+    "n": 10,
+    "en": "Completing the square",
+    "es": "completar el cuadrado"
+   },
+   {
+    "n": 11,
+    "en": "Quadratic formula",
+    "es": "fórmula cuadrática"
+   },
+   {
+    "n": 12,
+    "en": "Discriminant",
+    "es": "discriminante"
    }
   ]
  },
@@ -465,6 +699,28 @@
    {
     "en": "zeros / x-intercepts",
     "es": "ceros / intersecciones con el eje x"
+   }
+  ],
+  "inb": [
+   {
+    "n": 13,
+    "en": "Vertex",
+    "es": "vértice"
+   },
+   {
+    "n": 14,
+    "en": "Axis of symmetry",
+    "es": "eje de simetría"
+   },
+   {
+    "n": 15,
+    "en": "Maximum",
+    "es": "máximo"
+   },
+   {
+    "n": 16,
+    "en": "Minimum",
+    "es": "mínimo"
    }
   ]
  },
@@ -511,6 +767,53 @@
     "en": "continuous",
     "es": "continua"
    }
+  ],
+  "inb": [
+   {
+    "n": 1,
+    "en": "Relation",
+    "es": "relación"
+   },
+   {
+    "n": 2,
+    "en": "Function",
+    "es": "función"
+   },
+   {
+    "n": 3,
+    "en": "Input",
+    "es": "entrada"
+   },
+   {
+    "n": 4,
+    "en": "Output",
+    "es": "salida"
+   },
+   {
+    "n": 5,
+    "en": "Domain",
+    "es": "dominio"
+   },
+   {
+    "n": 6,
+    "en": "Range",
+    "es": "rango"
+   },
+   {
+    "n": 7,
+    "en": "Discrete",
+    "es": "discreta"
+   },
+   {
+    "n": 8,
+    "en": "Continuous",
+    "es": "continua"
+   },
+   {
+    "n": 9,
+    "en": "Vertical line test",
+    "es": "prueba de la recta vertical"
+   }
   ]
  },
  "4.2": {
@@ -542,6 +845,18 @@
    },
    {
     "en": "composite function",
+    "es": "función compuesta"
+   }
+  ],
+  "inb": [
+   {
+    "n": 10,
+    "en": "Function notation",
+    "es": "notación de función"
+   },
+   {
+    "n": 11,
+    "en": "Composite function",
     "es": "función compuesta"
    }
   ]
@@ -581,6 +896,18 @@
     "en": "intercept",
     "es": "intersección"
    }
+  ],
+  "inb": [
+   {
+    "n": 16,
+    "en": "Increasing",
+    "es": "creciente"
+   },
+   {
+    "n": 17,
+    "en": "Decreasing",
+    "es": "decreciente"
+   }
   ]
  },
  "4.4": {
@@ -613,6 +940,28 @@
    {
     "en": "shift",
     "es": "desplazamiento"
+   }
+  ],
+  "inb": [
+   {
+    "n": 12,
+    "en": "Parent function",
+    "es": "función madre"
+   },
+   {
+    "n": 13,
+    "en": "Transformation",
+    "es": "transformación"
+   },
+   {
+    "n": 14,
+    "en": "Translation",
+    "es": "traslación"
+   },
+   {
+    "n": 15,
+    "en": "Reflection",
+    "es": "reflexión"
    }
   ]
  },
@@ -750,5 +1099,15 @@
    "Basic": "Sentence and response stems, word wall, graphic organizers, question frames, step-by-step directions for partner talk, use of a dictionary",
    "Intermediate": "Anchor charts, word bank, exemplar responses, push for compound and complex sentences, pre-write notes before sharing"
   }
+ },
+ "_inbVocab": {
+  "pdf": "/teacher/inb-vocabulary-units-1-4.pdf",
+  "start": {
+   "1": 160,
+   "2": 164,
+   "3": 168,
+   "4": 172
+  },
+  "rowsPerSpread": 9
  }
 }
