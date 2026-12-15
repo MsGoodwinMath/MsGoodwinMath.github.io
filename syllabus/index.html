@@ -317,7 +317,7 @@
           <div class="item" style="margin:0"><span class="n">2</span><span class="lab">Email Ms. Goodwin to schedule your retake.</span></div>
         </div>
         <div class="band">
-          <p>Students with extended time get one more week. The <strong>Dates</strong> tab shows when each window closes.</p>
+          <p>The <strong>Dates</strong> tab shows when each window closes. Extended time may be granted if it's pre-approved, including for students with an IEP or 504 plan.</p>
           <p style="margin:0">If you don't make up or retake a quiz before the window closes, your score for that objective is a <strong>0</strong>.</p>
         </div>
       </div>
@@ -532,12 +532,11 @@
     });
     list.forEach(function (o) {
       if (o.quiz) {
-        o.close = schoolDaysAfter(o.quiz, D.retakeDays || 10, off); o.ext = schoolDaysAfter(o.quiz, (D.retakeDays || 10) + (D.extDays || 5), off);
+        o.close = schoolDaysAfter(o.quiz, D.retakeDays || 10, off);
         if (end && o.close > end) { o.close = end; o.closeEnd = true; }   /* nothing closes after the term ends */
-        if (end && o.ext > end) o.ext = end;
       }
       o.status = !o.quiz ? (TODAY >= o.start ? 'now' : 'soon')
-        : TODAY < o.start ? 'soon' : TODAY <= o.quiz ? 'now' : TODAY <= o.ext ? 'open' : 'done';
+        : TODAY < o.start ? 'soon' : TODAY <= o.quiz ? 'now' : TODAY <= o.close ? 'open' : 'done';
     });
     return list;
   }
@@ -584,8 +583,7 @@
           '<div class="t"><div><div class="n">' + esc(o.obj) + '</div><div class="nm">' + esc(objName(o.obj)) + '</div></div><span class="tag ' + s[0] + '">' + s[1] + '</span></div>' +
           '<dl><dt>Starts</dt><dd>' + esc(fmtS(o.start)) + '</dd>' +
           '<dt>Quiz</dt><dd class="q">' + (o.quiz ? esc(fmt(o.quiz)) : '–') + '</dd>' +
-          (o.close ? '<dt>Retakes</dt><dd>by ' + esc(fmt(o.close)) + (o.closeEnd ? ' <span class="muted">(end of term)</span>' : '') + '</dd>' +
-            (o.ext !== o.close ? '<dt>Ext. time</dt><dd>by ' + esc(fmtS(o.ext)) + '</dd>' : '') : '') +
+          (o.close ? '<dt>Retakes</dt><dd>by ' + esc(fmt(o.close)) + (o.closeEnd ? ' <span class="muted">(end of term)</span>' : '') + '</dd>' : '') +
           '</dl></div>';
       });
       html += '</div>';
@@ -609,7 +607,7 @@
     });
     box.innerHTML = html;
     $('#datesNote').textContent = 'Dates can change. ' + (source === 'live' ? 'This page always shows the current class plan.' : 'If something looks off, check with Ms. Goodwin.') +
-      ' Makeups and retakes close 10 school days after the quiz (15 with extended time), or on the last day of the term if that comes first.';
+      ' Makeups and retakes close 10 school days after the quiz, or on the last day of the term if that comes first. Extended time may be granted if it\'s pre-approved, including for students with an IEP or 504 plan.';
   }
 })();
 </script>
