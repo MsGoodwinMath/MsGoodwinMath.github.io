@@ -144,26 +144,14 @@
   .oc dd.q { font-family: 'League Spartan', system-ui, sans-serif; font-size: 17px; font-weight: 700; }
   .offs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
   .offs span.o { background: var(--sn); border-radius: 99px; padding: 2px 10px; }
-  details.days { margin-top: 10px; background: #fff; border: 2px solid var(--line); border-radius: 18px; }
-  details.days > summary { cursor: pointer; padding: 12px 16px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 17px; }
-  details.days > div { padding: 0 12px 12px; overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; }
-  .day td, .day th { text-align: left; padding: 7px 10px; border-bottom: 2px solid var(--line); font-size: 15px; vertical-align: top; }
-  .day th { font-size: 13px; color: var(--muted); }
-  .day tr.wk td { background: var(--bg); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-  .day tr.q td { background: var(--s2); font-weight: 700; }
-  .day tr.off td { background: var(--sn); color: var(--muted); font-style: italic; }
-  .day tr.today td { background: var(--today); }
-  .day td.d { white-space: nowrap; width: 130px; }
   .loading { color: var(--muted); font-style: italic; }
 
   @media print {
     html, body { background: #fff; }
-    .seg, .tabs, .headR .btn, details.days > summary, .band .btn { display: none !important; }
+    .seg, .tabs, .headR .btn, .band .btn { display: none !important; }
     [role="tabpanel"][hidden] { display: block !important; }
     [role="tabpanel"] { break-before: page; } [role="tabpanel"]:first-of-type { break-before: auto; }
-    details.days > div { display: block !important; }
-    .card, .oc, .phase { break-inside: avoid; }
+      .card, .oc, .phase { break-inside: avoid; }
   }
 </style>
 </head>
@@ -423,7 +411,7 @@
   var startTab = (q.get('tab') || location.hash.slice(1) || '').toLowerCase();
   if (startTab === 'grades') startTab = 'grading';
   if (['course', 'cycle', 'grading', 'dates', 'policies'].indexOf(startTab) >= 0) show(startTab);
-  $('#printBtn').addEventListener('click', function () { $$('details.days').forEach(function (d) { d.open = true; }); window.print(); });
+  $('#printBtn').addEventListener('click', function () { window.print(); });
 
   /* ---------- learning cycle ---------- */
   var PHASES = {
@@ -494,7 +482,6 @@
     while (c < n && g++ < 400) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w === 0 || w === 6 || off[iso(x)]) continue; c++; }
     return iso(x);
   }
-  function monday(d) { var x = P(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return iso(x); }
 
   /* data: the live Teacher hub pacing guide, else the seed file */
   var D = null, CFG = null, db = null, source = '';
@@ -595,15 +582,7 @@
         if (g && why(g.to) === why(d) && schoolDaysAfter(g.to, 1, {}) === d) g.to = d; else groups.push({ from: d, to: d });
       });
       if (groups.length) html += '<div class="offs"><strong>No class:</strong>' + groups.map(function (g) { return '<span class="o">' + esc(fmtS(g.from)) + (g.to !== g.from ? '–' + esc(fmtS(g.to)) : '') + ' · ' + esc(why(g.from)) + '</span>'; }).join('') + '</div>';
-      var wk = '', body = '';
-      rows.forEach(function (r) {
-        var m = monday(r.d);
-        if (m !== wk) { wk = m; body += '<tr class="wk"><td colspan="3">Week of ' + esc(fmtS(m)) + '</td></tr>'; }
-        var cl = (r.off || off[r.d]) ? 'off' : isQuiz(r.plan) ? 'q' : '';
-        if (r.d === TODAY) cl += ' today';
-        body += '<tr class="' + cl + '"><td class="d">' + esc(fmt(r.d)) + '</td><td>' + esc(r.obj || '') + '</td><td>' + esc(r.plan || (off[r.d] || '')) + '</td></tr>';
-      });
-      html += '<details class="days"><summary>Day-by-day plan · ' + esc(title) + '</summary><div><table class="day"><thead><tr><th>Date</th><th>Objective</th><th>Plan</th></tr></thead><tbody>' + body + '</tbody></table></div></details></div>';
+      html += '</div>';
     });
     box.innerHTML = html;
     $('#datesNote').textContent = 'Dates can change. ' + (source === 'live' ? 'This page always shows the current class plan.' : 'If something looks off, check with Ms. Goodwin.') +
