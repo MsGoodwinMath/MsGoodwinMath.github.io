@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom tool, calm and clear, a little playful.
+   IDEA: a notebook tab divider — each objective is a cycle you go around.
+   PICTURE: a three-part ring (Learn, Revise, Assess) that fills as work is recorded.
+   COLOUR/TYPE: light only; Unit 4 peach-orange lead, soft blue, lavender, mint; League Spartan titles, Quicksand body.
+   LAYOUT: top bar with view switch, then one view at a time; stacks below 760px. */
+:root{color-scheme:light;--bg:#fffaf5;--card:#ffffff;--ink:#2b2622;--mute:#6b625a;--line:#eadfd4;
+--learn:#8cc3ee;--learnT:#1d4e78;--learnB:#e7f3fc;--rev:#b9a6ec;--revT:#47358a;--revB:#f1ecfd;--as:#f6b48a;--asT:#8a3f12;--asB:#fff0e6;
+--ok:#2f7a4f;--okB:#e3f4ea;--warn:#8a5a00;--warnB:#fff4d6;--unit:#f39a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+html,:root,:root[data-theme=dark]{color-scheme:light!important}
+button,input{font:inherit}
+input,textarea,select{background-color:#fff;color:var(--ink);color-scheme:light}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;flex:none;border:2px solid #b9aea3;border-radius:6px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+input[type=checkbox]:checked{background:var(--learnT);border-color:var(--learnT)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+input[type=checkbox].gray:checked{background:#7a7068;border-color:#7a7068}
+.bar input[type=checkbox]:checked{background:var(--revT);border-color:var(--revT)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--unit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);background:#fff;border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.dot{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--learn) 0 120deg,var(--rev) 0 240deg,var(--as) 0)}
+.brand h1{font-size:26px}
+.brand p{margin:0;font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:4px;background:#f6efe8;padding:4px;border-radius:999px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 16px;min-height:40px;border-radius:999px;cursor:pointer;color:var(--mute);font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.sample{font-size:13px;color:var(--mute);padding:8px max(4vw,16px) 0;margin:0}
+.pbar2{display:flex;gap:6px;align-items:center}
+.pbar2 b{font-size:13px;color:var(--ink);margin-right:4px}
+.pbar2 button{min-height:34px;padding:4px 14px}
+
+
+.band{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.pick span{font-size:13px;color:var(--mute);margin-right:4px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700;color:var(--mute)}
+.chip[aria-pressed=true]{border-color:var(--unit);color:var(--ink);background:#fff3ea}
+.gpanel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:20px}
+.gpanel h3{font-size:24px}
+.gcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:10px 0 14px}
+.gc{border-radius:18px;padding:12px 16px}
+.gc small{display:block;font-weight:700;font-size:14px}
+.gc strong{font-family:"League Spartan",sans-serif;font-size:44px;line-height:1.1;display:block}
+.gc span{font-size:13px}
+.ocards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ocard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.otop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.otop b{font-family:"League Spartan",sans-serif;font-size:20px;color:var(--asT)}
+.otop span{font-size:14px;font-weight:700;line-height:1.25}
+.olv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lv{height:34px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute);background:#fff}
+.lv.on{background:var(--as);border-color:var(--as);color:#5a2a0a}
+.lv.can{border:2px dashed var(--as);color:var(--asT);background:#fff7f0}
+.onote{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.onote .big{font-family:"League Spartan",sans-serif;font-size:28px;color:var(--ink)}
+.olegend{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.lv.sw{width:22px;height:16px;display:inline-block;border-radius:5px}
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt th{text-align:left;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line)}
+.gt td{padding:8px;border-top:1.5px dashed var(--line)}
+.gt td:nth-child(2),.gt td:nth-child(3),.gt th:nth-child(2),.gt th:nth-child(3){text-align:center}
+.gt .gn{color:var(--mute);font-size:13px}
+.sgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+.ringbox{background:#fff;border:2px solid var(--line);border-radius:24px;padding:20px;text-align:center;position:sticky;top:16px}
+.ringbox h2{font-size:28px}
+.ringbox .sub{color:var(--mute);font-size:14px;margin:4px 0 8px}
+.ring{width:100%;max-width:280px;aspect-ratio:1;display:block;margin:0 auto}
+.next{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff3ea;color:var(--asT);font-weight:700;font-size:15px}
+.stage{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:16px}
+.stage header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.stage h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.num{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-size:17px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1.5px dashed var(--line);flex-wrap:wrap}
+.item:first-of-type{border-top:0}
+.nd{flex:1 1 200px;min-width:0}
+.nd summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none}
+.nd summary::-webkit-details-marker{display:none}
+.nd summary::after{content:"▾";color:var(--mute);font-size:14px}
+.nd[open] summary::after{content:"▴"}
+.spc{font-size:13px;color:var(--mute)}
+.spr{display:flex;align-items:center;gap:10px;min-height:38px;padding-left:4px;font-size:15px;cursor:pointer}
+.item label{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1 1 200px;min-height:40px}
+
+.up{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;cursor:pointer;min-height:40px}
+
+.flag{font-size:12px;font-weight:700;color:var(--warn);background:var(--warnB);border-radius:8px;padding:2px 8px}
+.rec{font-size:12px;font-weight:700;color:var(--ok)}
+.note{background:var(--warnB);color:var(--warn);border-radius:14px;padding:10px 12px;margin:6px 0 10px;font-size:15px}
+.rvo{border:2px solid var(--revB);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.rvo.on{background:var(--revB)}
+.rvo p{margin:2px 0 0 32px;font-size:14px}
+.rvo .dw{color:var(--mute);font-size:13px}
+.rvh{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:16px}
+.rvh b{font-family:"League Spartan",sans-serif;font-size:18px;color:var(--revT)}
+.rvo input[type=checkbox]:checked{background:var(--revT);border-color:var(--revT)}
+.bar{background:var(--revB);border-radius:14px;padding:10px 14px;margin-top:8px}
+.bar b{display:block;font-size:14px;color:var(--revT);margin-bottom:2px}
+.bar label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:15px;cursor:pointer}
+
+.menu{font-size:14px;color:var(--mute);margin:4px 0 0}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sc{background:var(--asB);border-radius:14px;padding:10px;text-align:center}
+.sc small{display:block;font-size:13px;color:var(--asT)}
+.sc strong{font-family:"League Spartan",sans-serif;font-size:30px;color:var(--asT)}
+.catch{background:#fff;border:2px dashed var(--line);border-radius:22px;padding:16px 20px}
+.catch h3{font-size:20px;margin-bottom:8px}
+.crow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1.5px dashed var(--line);font-size:15px}
+.crow:first-of-type{border-top:0}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}.ringbox{position:static}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.qref{background:var(--revB);border-radius:18px;padding:12px 18px;margin-bottom:14px}
+.qref summary{cursor:pointer;font-family:"League Spartan",sans-serif;font-weight:700;font-size:19px;color:var(--revT);min-height:32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qref summary span{font-family:Quicksand,sans-serif;font-size:14px;font-weight:600;color:var(--revT);opacity:.8}
+.qt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+.qt th{text-align:left;font-size:13px;color:var(--revT);padding:8px 10px;border-bottom:2px solid var(--revB)}
+.qt td{padding:8px 10px;border-top:1px solid var(--revB);vertical-align:top}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:10px}
+.qgrid h4{margin:0 0 4px;font-size:15px;color:var(--revT)}
+.qgrid ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.tw{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;overflow-x:auto}
+.tt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:10px}
+.tt h2{font-size:26px}
+.tt p{margin:0;color:var(--mute);font-size:14px}
+table.gb{border-collapse:collapse;width:100%;min-width:860px;font-size:15px}
+.gb th{font-size:13px;color:var(--mute);font-weight:700;padding:6px 6px;text-align:center;border-bottom:2px solid var(--line)}
+.gb th.g{font-size:14px;border-radius:10px 10px 0 0}
+.gb td{padding:6px;text-align:center;border-bottom:1.5px solid #f3ebe3}
+.gb td.nm{text-align:left;font-weight:700;white-space:nowrap}
+
+.gb input.sc4{width:44px;height:38px;text-align:center;border:2px solid var(--line);border-radius:10px;font-size:17px;font-weight:700}
+.gb input.nt{width:100%;min-width:120px;height:36px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-size:14px}
+.gb th{vertical-align:bottom}
+.gb th.sh{background:#faf7f3;width:104px}
+.hcell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hn{font-style:italic;line-height:1.2;min-height:2.4em;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.hs{font-size:11px;font-weight:500;font-style:italic}
+.actctl{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:4px;font-style:normal}
+.act{vertical-align:middle}
+.act.d::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.mini.fixed{cursor:default;display:inline-flex;align-items:center}
+.mini{width:88px;white-space:nowrap;font-style:normal;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;color:var(--mute);min-height:26px}
+.mini.cnt[aria-pressed=true]{background:#7a7068;color:#fff;border-color:#7a7068}
+.act{width:22px;height:22px;padding:0;border:2px solid #b9aea3;border-radius:6px;background:#fff;cursor:pointer;font-weight:700;font-size:12px;line-height:1;display:inline-grid;place-items:center}
+.picks{font-size:11px;color:var(--revT);margin-top:3px;white-space:nowrap}
+.rv{min-width:86px;height:38px;border:2px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.cap{color:var(--mute);font-weight:700}
+.slo{font-family:"League Spartan",sans-serif;font-size:22px}
+.help{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.nmb{border:0;background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);padding:4px 6px;margin-left:-6px;border-radius:8px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.nmb:hover,.nmb[aria-pressed=true]{background:var(--revB);color:var(--revT)}
+.spanel{background:#fff;border:2px solid var(--rev);border-radius:22px;padding:18px 20px;margin-top:16px}
+.spanel header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.spanel header h3{font-size:26px}
+.spanel header span{color:var(--mute);font-size:14px;flex:1}
+.sp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.sp2 h4{font-family:"League Spartan",sans-serif;font-size:19px;margin:0 0 8px}
+.citem{background:#faf7f3;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.citem p{margin:4px 0 0;font-size:15px}
+.ctop2{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.cnext{color:var(--asT);font-weight:700}
+@media(max-width:860px){.sp2{grid-template-columns:1fr}}
+.mis{margin-top:16px;background:var(--warnB);border-radius:18px;padding:14px 18px}
+.mis h3{font-size:19px;color:var(--warn);margin-bottom:4px}
+.mis ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+
+
+.stw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.stc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.stc h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.srow{padding:10px 0;border-top:1.5px dashed var(--line)}
+.srow:first-of-type{border-top:0}
+.stop{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.stop em{font-weight:500;color:var(--mute);font-size:13px}
+.strack{height:16px;background:#f6efe8;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.sfill{height:100%;border-radius:999px;transition:width .4s}
+.srow details{font-size:14px;color:var(--mute)}
+.srow summary{cursor:pointer;min-height:28px}
+.sdist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+.sd{border-radius:14px;background:var(--asB);color:var(--asT);text-align:center;padding:8px 4px}
+.sd small{display:block;font-size:13px}
+.sd strong{font-family:"League Spartan",sans-serif;font-size:26px}
+
+
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pmsg{font-size:14px;color:var(--mute);margin:0}
+.sheet{background:#fff;color:#111;max-width:1000px;margin:0 auto;padding:28px 32px;border:1px solid #ddd;box-shadow:0 2px 10px rgba(0,0,0,.06);font-family:Quicksand,sans-serif}
+.sheet h2{font-size:24px;margin:0}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}
+.shd p{margin:0;font-size:13px}
+table.pg{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+.pg th,.pg td{border:1px solid #555;height:26px;text-align:center;padding:0 4px}
+.pg th{font-size:10px;font-weight:700;background:#f2f2f2;line-height:1.15;padding:4px}
+.pg td.n{text-align:left;font-weight:600;white-space:nowrap;overflow:hidden}
+.pg th.grp{font-size:12px;background:#e6e6e6}
+.pg td.sh,.pg th.shh{background:#ececec}
+.pg th{vertical-align:bottom}
+.ph{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:break-word;hyphens:auto;line-height:1.15;max-height:3.45em}
+.psub{font-size:9px;font-weight:600;color:#555;margin-top:2px}
+.sheet.holes{padding-left:calc(32px + 0.6in);box-shadow:inset 0.45in 0 0 #faf7f3,0 2px 10px rgba(0,0,0,.06)}
+.key{font-size:11px;margin-top:8px;color:#333}
+.pwrap{overflow-x:auto}
+@media print{body{background:#fff}.top,.sample,.pbar,main:not(#vPrint){display:none!important}#vPrint{display:block!important;padding:0}.sheet{border:0;box-shadow:none;padding:0;max-width:none}.sheet.holes{padding-left:0.6in;box-shadow:none}@page{size:letter landscape;margin:0.4in}}
+
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.rc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.rc header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.rc h3{font-size:22px}
+.rc .wk{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.dates{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.dates label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);font-weight:700;gap:2px}
+.dates input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:15px;color:var(--ink)}
+.rc ol{margin:6px 0 12px;padding-left:20px;font-size:15px}
+.prow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.prow span{font-size:13px;color:var(--mute);margin-right:2px}
+.pp{min-width:64px}
+.pp[aria-pressed=true]{background:var(--okB);border-color:var(--ok);color:var(--ok)}
+.rstat{background:#faf7f3;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:8px}
+.rstat details{color:var(--mute)}
+.resp{margin-top:10px}
+.older{margin-top:18px}
+.wkbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.wkbar b{font-family:"League Spartan",sans-serif;font-size:22px}
+.wkb{min-width:44px;font-size:18px}.wkb[disabled]{opacity:.35;cursor:default}
+.rmain{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px}
+.roster{font-size:15px}.roster tr.sel>td{background:#faf7f3}
+.rdet{padding:8px 4px}
+.rdet h4{font-family:"League Spartan",sans-serif;font-size:19px;margin:6px 0}
+.rdtop{border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.rdcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.rdcols{grid-template-columns:1fr}}
+.rdet .rf{border-color:var(--line);margin-top:8px}
+.pushbox{text-align:center;padding:24px}
+.gtab{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,1.3fr) 70px minmax(0,1.6fr)}
+.gh span{font-size:12px;font-weight:700;color:var(--mute);padding:6px 8px;background:#faf7f3}
+.gr input{border:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:8px;font:inherit;font-size:15px;min-height:40px}
+.gr input:last-child{border-right:0}
+.appr{margin:2px 0 8px;font-size:13px;font-weight:700;color:var(--revT);background:var(--revB);border-radius:10px;padding:6px 10px;display:inline-block}
+.dsel{width:100%;max-width:520px;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px}
+.dgrp{margin-bottom:8px}.dgrp>span{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.dgrp .opt{font-size:13px;min-height:36px;padding:4px 12px}
+.olderw{margin-top:18px}
+.olderw h4{font-family:"League Spartan",sans-serif;font-size:20px;color:var(--mute);margin:0 0 8px}
+.wkpick[aria-pressed=true]{background:var(--revB);border-color:var(--revT);color:var(--revT)}
+.older>summary{cursor:pointer;font-family:"League Spartan",sans-serif;font-weight:700;font-size:20px;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.older .rgrid{margin-top:10px}
+.ckform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:6px 0}
+.ckform input{height:38px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;flex:1 1 160px}
+.ckmsg{color:#a33;font-size:13px}
+.wgoal{background:#fff;border:2px solid var(--as);border-radius:22px;padding:16px 20px;margin-bottom:16px}
+.wgoal h3{font-size:22px;margin:6px 0 4px}
+.wgoal p{margin:2px 0}
+.wck{margin-top:8px;background:var(--asB);color:var(--asT);border-radius:12px;padding:8px 12px;font-size:15px}
+.rtabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:16px}
+.rtab{border:0;background:transparent;font-family:"League Spartan",sans-serif;font-weight:700;font-size:20px;color:var(--mute);padding:10px 18px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;display:flex;align-items:baseline;gap:8px}
+.rtab span{font-family:Quicksand,sans-serif;font-size:13px;font-weight:600}
+.rtab[aria-pressed=true]{color:var(--revT);border-bottom-color:var(--revT)}
+.failt{color:#8a2a2a;font-weight:700}
+.qd{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;margin-top:10px}
+.qd th{text-align:left;font-size:12px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line)}
+.qd td{padding:7px 8px;border-top:1px solid #f3ebe3;vertical-align:top}
+.tagq{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tagq.ok{background:var(--okB);color:var(--ok)}.tagq.no{background:#fbe9e9;color:#8a2a2a}
+.qwhy{font-size:13px;color:var(--mute);margin-top:2px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt[aria-pressed=true]{background:var(--revB);border-color:var(--revT);color:var(--revT)}
+.resp summary{cursor:pointer;font-weight:700;color:var(--revT);min-height:32px;display:flex;align-items:center}
+.ritem{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}
+.ritem b{font-family:"League Spartan",sans-serif;font-size:17px}
+.rq{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.ra{margin:2px 0 0;font-size:15px}
+.newr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.newr span{font-size:14px;color:var(--mute)}
+.rtype{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.rf{background:#fff;border:2px solid var(--rev);border-radius:22px;padding:18px 20px;margin-bottom:16px}
+.rf h3{font-size:22px}
+.rf label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+.rf textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;resize:vertical}
+.rf .err{color:#a33;font-size:13px;margin:6px 0 0}
+.sub2{border:0;background:var(--revT);color:#fff;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:700;cursor:pointer;margin-top:12px}
+
+
+.pace h3{font-size:24px}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{text-align:left;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line)}
+.ptab td{padding:8px;border-top:1.5px dashed var(--line);vertical-align:top}
+.ptab .urow td{background:#faf7f3;font-family:"League Spartan",sans-serif;font-weight:700;font-size:16px;color:var(--asT);border-top:0;padding:10px 8px}
+.pk{font-family:"League Spartan",sans-serif;font-weight:700;font-size:17px;white-space:nowrap}
+.pk2{font-size:13px;white-space:nowrap}
+.lvd summary{cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;min-height:30px}
+.lvd summary span{font-size:12px;color:var(--mute)}
+.ican{margin:4px 0;font-size:14px;font-style:italic}
+.lvl{list-style:none;margin:4px 0 4px;padding:0;display:grid;gap:4px;font-size:14px}
+.lvl b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--asB);color:var(--asT);font-size:12px;margin-right:6px}
+.semb{min-width:118px;font-size:13px}
+.qdate{height:38px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:14px}
+.lt{font-size:12px;color:#8a2a2a;font-weight:700;background:#fbe9e9;border-radius:999px;padding:1px 8px;display:inline-block;margin-top:2px}
+.prow2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.prow2>span{font-size:13px;color:var(--mute);font-weight:700;min-width:92px}
+.pinfo{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.pinfo span{background:#faf7f3;border-radius:999px;padding:4px 12px;font-size:13px}
+.och[aria-pressed=true]{background:var(--asB);border-color:var(--as);color:var(--asT)}
+.och small{font-weight:500}
+.sgrid2{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.scard{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:18px}
+.scard h3{font-size:22px;margin-bottom:4px}
+.scard .k{color:var(--mute);font-size:14px;margin:0 0 12px}
+.arow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1.5px dashed var(--line);font-size:15px}
+.arow:first-of-type{border-top:0}
+.arow a{color:var(--learnT);font-size:13px;word-break:break-all}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sps{padding:0 0 10px 0;display:grid;gap:6px}
+.sps label{display:grid;grid-template-columns:118px minmax(0,1fr);white-space:nowrap;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.sps input{height:36px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:14px;color:var(--ink)}
+.del{border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.del:hover{background:#f6efe8}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--mute)}
+.fld input,.fld textarea{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.fld textarea{min-height:150px;font-size:14px;line-height:1.6}
+.types{display:flex;gap:6px;flex-wrap:wrap}
+.types button[aria-pressed=true]{border-color:var(--unit);background:#fff3ea;color:var(--ink)}
+.go{border:0;background:var(--learnT);color:#fff;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:700;cursor:pointer}
+.msg{font-size:14px;margin:10px 0 0}
+.fmt{font-size:13px;color:var(--mute);background:#faf7f3;border-radius:12px;padding:10px 12px;margin:0 0 10px;line-height:1.6}
+.fmt code{font-size:13px;color:var(--ink)}
+.dhead,.drow{display:grid;grid-template-columns:112px minmax(0,1.2fr) minmax(0,1fr) 138px 36px;gap:6px;align-items:center}
+.dhead{font-size:12px;font-weight:700;color:var(--mute);padding:0 2px 4px}
+.drow{margin-bottom:6px}
+.drow input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.drow input.bad{border-color:#d77}
+.nsp{display:flex;gap:6px}.nsp label{display:flex;flex-direction:column;font-size:11px;font-weight:700;color:var(--mute);flex:1}
+.nprev{font-size:13px;color:var(--mute)}
+.tbtn{height:40px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:13px;cursor:pointer}
+@media(max-width:860px){.dhead{display:none}.drow{grid-template-columns:1fr 36px;padding:10px 0;border-top:1.5px dashed var(--line)}.drow>*{grid-column:1}.drow .del{grid-column:2;grid-row:1}}
+.newobj{display:none;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:-6px 0 18px}
+.newobj.on{display:flex}
+.newobj .fld{margin:0}
+@media(max-width:860px){.sgrid2{grid-template-columns:1fr}.arow{grid-template-columns:auto minmax(0,1fr) auto}.arow .dd{display:none}}
+
+
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bhead h2{font-size:clamp(30px,4vw,46px)}
+.bhead p{margin:4px 0 0;color:var(--mute)}
+.flexbtn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer;color:var(--mute)}
+.flexbtn[aria-pressed=true]{background:var(--revB);border-color:var(--rev);color:var(--revT)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.bcard{background:#fff;border:2px solid var(--line);border-radius:26px;padding:clamp(18px,2.5vw,30px)}
+.bcard h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:4px}
+.bcard .k{color:var(--mute);font-size:16px;margin:0 0 12px}
+.due{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:2px dashed var(--line);font-size:clamp(18px,1.8vw,22px);font-weight:700}
+.due:first-of-type{border-top:0}
+.due .when{font-family:"League Spartan",sans-serif;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--learnB);color:var(--learnT)}
+.due.quiz .when{background:var(--asB);color:var(--asT)}
+.up2{margin-top:14px;padding:12px 16px;border-radius:16px;background:#fff3ea;color:var(--asT);font-weight:700;font-size:17px}
+.cl{padding:14px 0;border-top:2px dashed var(--line)}
+.cl:first-of-type{border-top:0}
+.cl b{display:block;font-family:"League Spartan",sans-serif;font-size:clamp(20px,2vw,26px)}
+.cl span{color:var(--mute);font-size:16px}
+.days{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.flexlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fx{border-radius:22px;padding:18px 20px;background:var(--revB)}
+.fx b{display:block;font-family:"League Spartan",sans-serif;font-size:26px;color:var(--revT)}
+.fx ul{margin:8px 0 0;padding-left:20px;font-size:17px}
+.fx .days{background:#fff;color:var(--revT)}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+
+/* additions for the live app */
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.save{font-size:13px;font-weight:700;color:var(--mute);min-width:70px;text-align:right}
+.save.bad{color:#a33}
+.whoami{font-size:13px;color:var(--mute)}
+.banner{background:var(--revB);color:var(--revT);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14px;font-weight:600}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:22px;padding:24px;text-align:center;color:var(--mute)}
+.empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
+.objrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 16px}
+.objrow span{font-size:13px;color:var(--mute);margin-right:4px}
+input[type=checkbox]:disabled{opacity:.6;cursor:default}
+.boardonly .seg,.boardonly .whoami{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:50;max-width:90vw}
+.toast[hidden]{display:none}
+.rost{width:100%;border-collapse:collapse;font-size:15px}
+.rost th{text-align:left;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line)}
+.rost td{padding:8px;border-top:1.5px dashed var(--line);vertical-align:middle}
+.rost .em{font-size:13px;color:var(--mute);word-break:break-all}
+.imp textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.pv{background:#faf7f3;border-radius:14px;padding:10px 12px;font-size:14px}
+.pv b{display:block;font-family:"League Spartan",sans-serif;font-size:18px;margin-bottom:2px}
+.pv ul{margin:4px 0 0;padding-left:18px;max-height:180px;overflow:auto}
+.addst{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.addst .fld{margin:0}
+.addst input,.addst select{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.lnk{color:var(--learnT);font-weight:700}
+.chip[disabled]{opacity:.5;cursor:default}
+.ilink{display:flex;gap:6px;align-items:center;margin-top:4px}
+.ilink input{height:32px;border:2px solid var(--line);border-radius:8px;padding:0 8px;font:inherit;font-size:13px;flex:1;min-width:120px}
+.ilink input[type=date]{flex:none;width:150px}
+
+.xt{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--revT);background:var(--revB);border-radius:999px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.gb input.sc4.nr{border-style:dashed;background:#faf7f3}
+.rtk{margin-top:12px;background:#fff7f0;border-radius:14px;padding:10px 14px}
+.rtk>b{font-family:"League Spartan",sans-serif;font-size:18px;color:var(--asT)}
+.xtb[aria-pressed=true]{background:var(--revB);border-color:var(--revT);color:var(--revT)}
+.howto{background:#faf7f3;border-radius:12px;padding:8px 12px;margin:8px 0 10px;font-size:14px}.howto summary{cursor:pointer;font-weight:700}.howto ol{margin:6px 0 2px;padding-left:20px}.howto li{margin:3px 0}
+.filepick{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:#fff}.filepick input{position:absolute;opacity:0;width:1px;height:1px}.filepick:focus-within{outline:2px solid var(--learnT)}
+.rsel{height:38px;border:2px solid var(--line);border-radius:10px;font:inherit;padding:0 6px}
+.rost tr.redit td{background:#faf7f3}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="dot" aria-hidden="true"></div><div><h1>Learning Cycle</h1><p>Algebra 3/4 · <span id="tname">Ms. Goodwin</span></p></div></div>
+  <div class="seg" role="group" aria-label="View" id="nav" hidden>
+    <button data-v="teacher" aria-pressed="false">Teacher</button>
+    <button data-v="student" aria-pressed="false">Student</button>
+    <button data-v="stats" aria-pressed="false">Stats</button>
+    <button data-v="refl" aria-pressed="false">Reflections</button>
+    <button data-v="pace" aria-pressed="false">Pacing</button>
+    <button data-v="setup" aria-pressed="false">Setup</button>
+    <button data-v="roster" aria-pressed="false">Roster</button>
+    <button data-v="board" aria-pressed="false">Board</button>
+  </div>
+  <div class="right"><span class="whoami" id="whoami"></span><span class="save" id="save" aria-live="polite"></span></div>
+</header>
+<div class="sample" id="subbar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap" hidden><span id="subl"></span><span class="pbar2" id="perBar"></span></div>
+
+<main class="band" id="vNone" hidden><div class="empty" id="noneMsg"></div></main>
+
+<main class="band" id="vStudent" hidden>
+  <div id="previewNote"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px"><div class="pick" id="stuPick" style="margin:0"></div><button class="go" id="gradeBtn" aria-pressed="false" style="min-width:160px">Show my grade</button></div>
+  <div class="objrow" id="sObjPick"></div>
+  <div id="gradeBox"></div>
+  <div id="sEmpty"></div>
+  <div class="sgrid" id="sGrid">
+    <aside class="ringbox" id="ringBox"></aside>
+    <div id="stages"></div>
+  </div>
+</main>
+
+<main class="band" id="vTeacher" hidden>
+  <div class="pick" id="objPick"><span>Objective</span></div>
+  <details class="qref" id="qref"><summary>Revise quick reference <span>what counts for phase 2</span></summary>
+    <p style="margin:8px 0 0;font-size:14px;color:var(--revT)">Students do <b>2 of the 3</b>. Their picks show under Done? in the grid.</p>
+    <table class="qt"><thead><tr><th>Option</th><th>What they do</th><th>Done when</th></tr></thead><tbody>
+      <tr><td><b>Summarize</b></td><td>Summarize and annotate each notes spread</td><td>Every spread has a summary in their own words, one worked example, and the mistake to watch out for</td></tr>
+      <tr><td><b>Fix it</b></td><td>Redo missed Skill Builder, Core or quiz problems</td><td>Each missed problem is corrected, with a sentence on what went wrong</td></tr>
+      <tr><td><b>Teach it</b></td><td>Explain one problem to a classmate or tutor</td><td>Partner signs or initials it, and the student writes down the question the partner asked</td></tr>
+    </tbody></table>
+    <p style="margin:8px 0 0;font-size:14px">Flip through, read one closely, then mark <b>Done</b> (D) or <b>Not yet</b> (N) with a note on what to fix.</p>
+  </details>
+  <div id="tEmpty"></div>
+  <div class="tw" id="tWrap">
+    <div class="tt"><h2 id="tTitle"></h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><p id="tSub"></p><button class="chip" id="toPrint">Printable grid</button></div></div>
+    <table class="gb">
+      <thead>
+        <tr id="tGroups"></tr>
+        <tr id="tHead"></tr>
+      </thead>
+      <tbody id="tBody"></tbody>
+    </table>
+    <p class="help">Click a name to log a conversation or see their reflections. Space checks a box. Type 0–4 and it jumps to the next student. Activities: click to cycle, or type D (done) or E (excused). "All ✓" marks every blank as done. "Record only" means it doesn't affect Learn or the score. Revise: click to cycle, or type D (done) or N (not yet). Ready to retake: check it once they've fixed their quiz and passed the retake ticket; a dashed Retake box means they haven't yet. One retake per objective. "+1 wk" marks extended time. Everything saves on its own.</p>
+  </div>
+  <div id="stuPanel"></div>
+  <div class="mis" id="mis"></div>
+</main>
+
+<main class="band" id="vStats" hidden>
+  <div class="pick" id="statPick"><span>Objective</span></div>
+  <div class="tt" style="margin-bottom:14px"><h2 id="sTitle" style="font-size:28px"></h2><p id="sSub" style="margin:0;color:var(--mute)"></p></div>
+  <div class="stw" id="sBody"></div>
+</main>
+
+<main class="band" id="vPrint" hidden>
+  <div class="pbar"><button class="chip" id="backT">Back to grid</button><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="pmsg" id="pmsg"></p><button class="chip" id="holeBtn" aria-pressed="true">Hole-punch margin</button><button class="chip" id="doPrint" aria-pressed="true">Print</button></div></div>
+  <div class="pwrap"><div class="sheet" id="sheet"></div></div>
+</main>
+
+<main class="band" id="vRefl" hidden>
+  <div class="rtabs" id="rTabs"></div>
+  <div class="newr" id="rNew"></div>
+  <div id="rList"></div>
+</main>
+
+<main class="band" id="vPace" hidden><section class="scard" id="pace"></section></main>
+
+<main class="band" id="vSetup" hidden>
+  <div class="pick" id="setPick"><span>Objective</span></div>
+  <div class="newobj" id="newObj">
+    <label class="fld">Number<input id="noNum" placeholder="4.3" style="width:90px"></label>
+    <label class="fld">Name<input id="noName" placeholder="Graphing functions with tables" style="width:260px"></label>
+    <button class="go" id="noAdd">Create objective</button>
+    <p class="msg" id="noMsg"></p>
+  </div>
+  <div class="sgrid2">
+    <section class="scard"><h3 id="aTitle"></h3><p class="k">What students see on their checklist, in this order. The quiz date is set on the Pacing tab for each class.</p><div id="aList"></div></section>
+    <section class="scard"><h3>Add assignments</h3><p class="k">One row per assignment. Click the type to change it (Notes, Assignment, Activity, Extension, Quiz). Link and due date are optional.</p>
+      <div class="dhead"><span>Type</span><span>Name</span><span>Link</span><span>Due</span><span></span></div>
+      <div id="draft"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="chip" id="addRow">+ Add row</button><button class="chip" id="fillStd">Fill in the usual set</button></div>
+      <div style="margin-top:14px"><button class="go" id="draftAdd">Add to checklist</button><p class="msg" id="draftMsg"></p></div>
+    </section>
+  </div>
+</main>
+
+<main class="band" id="vRoster" hidden>
+  <div class="sgrid2">
+    <section class="scard imp"><h3>Import roster</h3>
+      <p class="k">Students are matched by perm ID, so name changes and middle initials won't make duplicates. Nobody is deleted.</p>
+      <details class="howto" open><summary>How to get the roster from Synergy</summary><ol>
+        <li>In Synergy, go to <b>Reports</b> and find <b>Class List (STU408)</b>. Not Class Roster (STU409).</li>
+        <li>Click <b>Open report interface</b>. Make sure <b>Perm ID</b> is selected.</li>
+        <li>Export as <b>CSV</b> and save the file.</li>
+        <li>Choose that file below. Each student goes into their period from the Period column.</li></ol></details>
+      <label class="filepick">Choose CSV file<input type="file" id="rFile" accept=".csv,.txt,text/csv"></label>
+      <p class="k" style="margin:8px 0 4px">Or open the file, press Ctrl+A then Ctrl+C, and paste it here:</p>
+      <textarea id="rPaste" aria-label="Pasted roster" placeholder="Paste the whole sheet here"></textarea>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px">
+        <label class="up"><input type="checkbox" id="rMI" checked> Remove middle initials</label>
+        <label class="up" id="rPerWrap">Put everyone in <select id="rPer" style="height:36px;border:2px solid var(--line);border-radius:10px;margin-left:6px"></select></label>
+      </div>
+      <button class="go" id="rPrev" style="margin-top:10px">Preview</button>
+      <div id="rPreview"></div>
+    </section>
+    <section class="scard"><h3 id="rTitle"></h3><p class="k" id="rSub"></p>
+      <div id="rList2"></div>
+      <h3 style="margin-top:20px;font-size:19px">Add one student</h3>
+      <div class="addst" style="margin-top:8px">
+        <label class="fld">Last name<input id="aLast" style="width:130px"></label>
+        <label class="fld">First name<input id="aFirst" style="width:130px"></label>
+        <label class="fld">Perm ID<input id="aPid" inputmode="numeric" style="width:110px"></label>
+        <button class="go" id="aAdd">Add</button>
+      </div>
+      <p class="msg" id="aMsg"></p>
+      <p class="k" id="sheetLink" style="margin-top:16px"></p>
+    </section>
+  </div>
+</main>
+
+<main class="band" id="vBoard" hidden>
+  <div class="bhead"><div><h2 id="bTitle"></h2><p id="bSub"></p></div><button class="flexbtn" id="flexBtn" aria-pressed="false">Flex day</button></div>
+  <div id="bBody"></div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ───────── data from the server ───────── */
+const D=__PAYLOAD__;
+const isT=D.role==="teacher",isS=D.role==="student";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem("lc_"+k);}catch(_){return null;}},set:(k,v)=>{try{localStorage.setItem("lc_"+k,v);}catch(_){}}};
+const TODAY=D.today;
+const SET=D.settings||{};
+const RETAKE=+SET.retakeDays||10;
+const EXT=SET.extDays==null?5:+SET.extDays;
+if(SET.teacherName)$("tname").textContent=SET.teacherName;
+const TNAME=SET.teacherName||"Ms. Goodwin";
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},3500);}
+function call(fn,...args){return new Promise((res,rej)=>{google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e))[fn](...args);});}
+function errMsg(e){return(e&&e.message)||String(e);}
+
+/* ───────── not signed in / errors ───────── */
+if(D.role==="none"||D.role==="error"){
+  $("vNone").hidden=false;
+  $("noneMsg").innerHTML=D.role==="error"
+    ?`<h2>Something isn't set up yet</h2><p>${esc(D.msg)}</p>`
+    :`<h2>You're not on the roster</h2><p>You're signed in as <b>${esc(D.me&&D.me.email||"an unknown account")}</b>. Sign in with your school Google account, or ask ${esc(TNAME)} to add you.</p>`;
+}else{
+
+/* ───────── calendar ───────── */
+const NOSCHOOL=new Set(D.noSchool||[]);
+const parseD=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd);};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmtD=d=>{if(!d)return"–";return parseD(d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});};
+const fmtS=d=>d?fmtD(d).replace(/^\w+, /,""):"–";
+const isSchool=k=>{const w=parseD(k).getDay();return w>0&&w<6&&!NOSCHOOL.has(k)&&k>=SET.start&&k<=SET.end;};
+function addSchoolDays(start,n){const d=parseD(start);let c=0,guard=0;while(c<n&&guard++<400){d.setDate(d.getDate()+1);const k=iso(d);if(!isSchool(k))continue;c++;}return iso(d);}
+function schoolDaysLeft(from,to){if(!to||to<from)return 0;const d=parseD(from);let c=isSchool(from)?1:0,guard=0;while(iso(d)<to&&guard++<400){d.setDate(d.getDate()+1);if(isSchool(iso(d)))c++;}return c;}
+const WEEKS=[];{const d=parseD(SET.start);d.setDate(d.getDate()-((d.getDay()+6)%7));while(iso(d)<=SET.end){const days=[0,1,2,3,4].map(i=>{const x=new Date(d);x.setDate(x.getDate()+i);return iso(x);}).filter(isSchool);
+  if(days.length){const f=parseD(days[0]);f.setDate(f.getDate()+2);WEEKS.push({mon:iso(d),first:days[0],check:iso(f)});}d.setDate(d.getDate()+7);}}
+const weekOf=k=>{let w=WEEKS[0];for(const x of WEEKS)if(x.mon<=k)w=x;return w;};
+const weekObj=wk=>WEEKS.find(w=>w.mon===wk)||weekOf(wk);
+const THISWEEK=WEEKS.length?weekOf(TODAY).mon:TODAY;
+
+/* ───────── periods, terms, objectives ───────── */
+const PERIODS=(D.periods||[]).filter(p=>p.active).map(p=>p.p).sort((a,b)=>a-b);
+const groupOf=p=>((D.periods||[]).find(x=>x.p===p)||{}).g||"vista";
+const GROUPS=D.groups||{};
+const termsOf=g=>(GROUPS[g]||{terms:[]}).terms;
+const curTerm=g=>{const ts=termsOf(g);return ts.find(t=>t.start<=TODAY&&TODAY<=t.end)||ts.find(t=>t.start>TODAY)||ts[ts.length-1]||{id:"",name:"",covers:"",start:"",end:"",post:"",gps:[],sem:1};};
+const cmpK=(a,b)=>{const[x1,y1]=a.split(".").map(Number),[x2,y2]=b.split(".").map(Number);return x1-x2||y1-y2;};
+let SCALES=(D.objectives||[]).slice().sort((a,b)=>cmpK(a.k,b.k));
+let SC={};const reSC=()=>{SC={};SCALES.forEach(x=>SC[x.k]=x);};reSC();
+const UNITS={1:"Solve equations and inequalities in one variable",2:"Graph linear equations and inequalities; solve systems",3:"Simplify and factor polynomials to solve quadratic equations",4:"Identify, evaluate, interpret, and represent functions",5:"Trigonometry and special right triangles",6:"Statistics and probability"};
+const nameOf=k=>(SC[k]&&SC[k].n)||k;
+let ITEMS=D.items||[];
+const itemsOf=k=>ITEMS.filter(i=>i.obj===k).sort((a,b)=>a.ord-b.ord);
+const learnOf=k=>itemsOf(k).filter(i=>i.type==="notes"||i.type==="canvas");
+const actsOf=k=>itemsOf(k).filter(i=>i.type==="activity");
+const extsOf=k=>itemsOf(k).filter(i=>i.type==="extension");
+const quizOf=k=>itemsOf(k).find(i=>i.type==="quiz");
+const objWithItems=()=>[...new Set(ITEMS.map(i=>i.obj))].sort(cmpK);
+D.pacing=D.pacing||{};
+const pace=(g,k)=>(D.pacing[g]||{})[k]||{quiz:"",terms:[]};
+const quizDate=(k,g)=>pace(g,k).quiz||"";
+const closesOf=(k,g)=>{const q=quizDate(k,g);return q?addSchoolDays(q,RETAKE):"";};
+const closesFor=(k,g,pid)=>{const q=quizDate(k,g);if(!q)return"";return addSchoolDays(q,RETAKE+((stuOf(pid)||{}).ext?EXT:0));};
+const assessList=(g,tid)=>SCALES.filter(x=>(pace(g,x.k).terms||[]).includes(tid)).map(x=>x.k);
+function currentObj(g){const tm=curTerm(g),ks=assessList(g,tm.id).filter(k=>itemsOf(k).length||quizDate(k,g));
+  const byQ=(a,b)=>quizDate(a,g).localeCompare(quizDate(b,g));
+  const up=ks.filter(k=>quizDate(k,g)>=TODAY).sort(byQ);if(up.length)return up[0];
+  const past=ks.filter(k=>quizDate(k,g)).sort(byQ);if(past.length)return past[past.length-1];
+  const w=objWithItems();return ks[0]||w[w.length-1]||null;}
+function objChoices(g){const tm=curTerm(g);const s=new Set(assessList(g,tm.id).filter(k=>itemsOf(k).length));objWithItems().forEach(k=>s.add(k));return[...s].sort(cmpK);}
+
+/* ───────── records ───────── */
+D.marks=D.marks||{};D.checks=D.checks||{};D.refl=D.refl||{};D.conv=D.conv||[];D.flexPush=D.flexPush||{};D.students=D.students||[];
+const blankT=()=>({m:{},R:"",q:"",rt:"",note:"",ready:false});
+const recT=(k,pid)=>D.marks[k+"|"+pid]||blankT();
+const recS=(k,pid)=>D.checks[k+"|"+pid]||{c:{},sp:{},rv:[0,0,0]};
+const actOk=a=>a==="D"||a==="E";
+function calc(k,t){const L=learnOf(k),A=actsOf(k);const done=L.every(i=>t.m[i.id]==1)&&A.every(a=>!a.counts||actOk(t.m[a.id]));const cap=!done?0:(t.R==="P"?4:1);const qs=[t.q,t.rt].filter(x=>x!==""&&x!=null).map(Number);const best=qs.length?Math.max(...qs):null;return{done,cap,best,slo:best===null?(done?null:0):Math.min(best,cap)};}
+const show=v=>v===null||v===undefined?"–":v;
+const letter=v=>v<1?"F":v<1.75?"D":v<2.5?"C":v<3.2?"B":"A";
+const stuOf=pid=>D.students.find(s=>s.pid===pid)||{pid,name:pid,first:"",last:"",period:0};
+const stuName=pid=>{const s=stuOf(pid);return s.first?`${s.first} ${s.last}`:s.name;};
+
+/* ───────── saving (batched, in the background) ───────── */
+const Q={ops:new Map(),timer:null,busy:false};
+function setSave(t,bad){const s=$("save");s.textContent=t;s.classList.toggle("bad",!!bad);}
+function mergeP(a,b){for(const f in b){if((f==="m"||f==="c"||f==="sp")&&b[f]&&typeof b[f]==="object")a[f]=Object.assign({},a[f]||{},b[f]);else a[f]=b[f];}return a;}
+function queue(t,k,pid,patch){const key=t+"|"+k+"|"+pid;const cur=Q.ops.get(key)||{t,obj:k,pid,patch:{}};mergeP(cur.patch,patch);Q.ops.set(key,cur);setSave("Saving…");clearTimeout(Q.timer);Q.timer=setTimeout(flush,600);}
+function flush(){if(Q.busy||!Q.ops.size)return;Q.busy=true;const ops=[...Q.ops.values()];Q.ops.clear();
+  google.script.run.withSuccessHandler(()=>{Q.busy=false;if(Q.ops.size)flush();else setSave("Saved");})
+   .withFailureHandler(e=>{Q.busy=false;ops.forEach(o=>{const key=o.t+"|"+o.obj+"|"+o.pid,newer=Q.ops.get(key);Q.ops.set(key,newer?{...o,patch:mergeP(JSON.parse(JSON.stringify(o.patch)),newer.patch)}:o);});
+     setSave("Not saved yet",true);toast("Couldn't save: "+errMsg(e)+". Trying again…");setTimeout(flush,5000);}).apiSave(ops);}
+window.addEventListener("beforeunload",e=>{if(Q.ops.size||Q.busy){e.preventDefault();e.returnValue="";}});
+function setMark(k,pid,patch){const key=k+"|"+pid,r=D.marks[key]||(D.marks[key]=blankT());for(const f in patch){if(f==="m"){for(const id in patch.m){if(patch.m[id]===null||patch.m[id]===""||patch.m[id]===0)delete r.m[id];else r.m[id]=patch.m[id];}}else r[f]=patch[f];}queue("mark",k,pid,patch);}
+function setCheck(k,patch){const pid=D.me.pid,key=k+"|"+pid,r=D.checks[key]||(D.checks[key]={c:{},sp:{},rv:[0,0,0]});mergeP(r,patch);if(patch.c)for(const id in patch.c)if(!patch.c[id])delete r.c[id];queue("check",k,pid,patch);}
+function busy(p){setSave("Saving…");return p.then(v=>{setSave("Saved");return v;},e=>{setSave("Not saved",true);toast(errMsg(e));throw e;});}
+
+/* ───────── state ───────── */
+let curP=isT?(PERIODS.includes(+ls.get("curP"))?+ls.get("curP"):PERIODS[0]):D.me.period;
+let STU=[];
+const sortStu=a=>a.slice().sort((x,y)=>(x.last||x.name).localeCompare(y.last||y.name)||(x.first||"").localeCompare(y.first||""));
+function setPeriod(p){curP=p;STU=sortStu(D.students.filter(s=>s.period===p&&s.status!=="Left"));if(isT)ls.set("curP",String(p));}
+setPeriod(curP);
+let who=isT?(STU[0]&&STU[0].pid):D.me.pid;
+let view=isT?(D.view==="board"?"board":"teacher"):"student";
+const boardOnly=isT&&D.view==="board";
+let obj=currentObj(groupOf(curP))||objWithItems()[0]||null;
+let sObj=null;
+let showGrade=false,openStu=null,flex=false,holes=true;
+const openNd=new Set();
+if(boardOnly)document.body.classList.add("boardonly");
+$("whoami").textContent=isS?D.me.name:"";
+if(isT){$("nav").hidden=false;$("subbar").hidden=false;}
+
+/* ───────── student view ───────── */
+const RVM=[{n:"Summarize",d:"Summarize and annotate each notes spread.",w:"every spread has a summary in your own words, one worked example, and the mistake to watch out for."},{n:"Fix it",d:"Redo the problems you missed on the Skill Builder, Core or quiz.",w:"each missed problem is corrected, with a sentence on what went wrong."},{n:"Teach it",d:"Explain one problem to a classmate or tutor.",w:"they sign or initial it, and you write down the question they asked."}];
+function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+function ring(fr,c,k){
+  const segs=[["Learn","var(--learn)","var(--learnT)",fr[0],0],["Revise","var(--rev)","var(--revT)",fr[1],120],["Assess","var(--as)","var(--asT)",fr[2],240]];
+  let s=`<svg class="ring" viewBox="0 0 280 280" role="img" aria-label="Learning cycle progress: Learn, Revise, Assess"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9bcb0"/></marker></defs>`;
+  for(const[n,col,tc,f,a]of segs){const a0=a+6,a1=a+114;
+    s+=`<path d="${arc(140,140,104,a0,a1)}" stroke="#f3ebe3" stroke-width="26" fill="none" stroke-linecap="round"/>`;
+    if(f>0)s+=`<path d="${arc(140,140,104,a0,a0+(a1-a0)*Math.min(f,1))}" stroke="${col}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="${arc(140,140,132,a+108,a+128)}" stroke="#c9bcb0" stroke-width="3" fill="none" marker-end="url(#ah)"/>`;
+    const m=(a+60-90)*Math.PI/180,lx=140+62*Math.cos(m),ly=140+62*Math.sin(m);
+    s+=`<text x="${lx.toFixed(0)}" y="${(ly+5).toFixed(0)}" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="16" fill="${tc}">${n}</text>`;}
+  s+=`<text x="140" y="134" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="13" fill="#6b625a">${esc(k)} score</text><text x="140" y="168" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="40" fill="#2b2622">${show(c.slo)}</text></svg>`;
+  return s;}
+function nextStep(k,t,c,g){
+  if(!c.done){const left=learnOf(k).filter(i=>t.m[i.id]!=1).length+actsOf(k).filter(a=>a.counts&&!actOk(t.m[a.id])).length;return`Finish Learn: ${left} item${left===1?"":"s"} not recorded yet.`;}
+  if(t.R==="R")return"Revise isn't done yet. See the note in Revise.";
+  if(t.R!=="P")return c.best!==null&&c.best>1?`Finish Revise to raise your score to ${c.best}.`:"Next: Revise.";
+  if(c.best===null)return"Next: take the quiz.";
+  if(t.rt!=="")return"Retake used. This score is final.";
+  if(c.best<4){const cl=closesFor(k,g,who);return t.ready?`You're cleared to retake${cl?" by "+fmtS(cl):""}.`:`To retake: Fix it on your quiz, then a retake ticket${cl?" by "+fmtS(cl):""}.`;}
+  return"Cycle complete.";}
+const recTag=(v,sc)=>v?`<span class="rec">Recorded</span>`:(sc?`<span class="flag">Not recorded yet</span>`:"");
+const linkOr=(name,link)=>link?`<a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--learnT)">${esc(name)}</a>`:esc(name);
+
+function retakeBox(k,t,c,cl){if(t.q===""||t.rt!==""||c.best===4)return t.rt!==""?`<p class="menu" style="margin:10px 0 0">You've used your one retake for ${k}.</p>`:"";
+  const ok=x=>x?`<span class="rec">Done</span>`:`<span class="flag">Not yet</span>`;
+  return`<div class="rtk"><b>To retake ${k}</b> <span class="spc">One retake${cl?" · by "+esc(fmtS(cl)):""}</span>
+    <div class="crow"><span>1. Learn work done</span>${ok(c.done)}</div>
+    <div class="crow"><span>2. Fix it on your quiz, by hand, in class</span>${ok(t.ready)}</div>
+    <div class="crow"><span>3. Retake ticket with ${esc(TNAME)}</span>${ok(t.ready)}</div></div>`;}
+function renderStudent(){
+  const preview=isT;
+  $("previewNote").innerHTML=preview?`<p class="banner">Preview of a student's page. Students check their own boxes, so checkboxes don't save here.</p>`:"";
+  $("gradeBtn").setAttribute("aria-pressed",showGrade);$("gradeBtn").textContent=showGrade?"Hide my grade":"Show my grade";
+  $("stuPick").innerHTML=preview?'<span>Viewing as</span>'+(STU.length?STU.map(s=>`<button class="chip" data-s="${s.pid}" aria-pressed="${s.pid===who}">${esc(stuName(s.pid))}</button>`).join(""):`<span>No students in Period ${curP} yet.</span>`):`<span></span>`;
+  if(!who){$("gradeBox").innerHTML="";$("sGrid").hidden=true;$("sObjPick").innerHTML="";$("sEmpty").innerHTML=`<div class="empty"><h2>No students yet</h2><p>Import your roster on the Roster tab.</p></div>`;return;}
+  const g=groupOf(stuOf(who).period||curP);
+  $("gradeBox").innerHTML=showGrade?gradePanel(who,g):"";
+  const ch=objChoices(g);
+  const k=sObj&&ch.includes(sObj)?sObj:(currentObj(g)||ch[ch.length-1]);
+  $("sObjPick").innerHTML=ch.length>1?'<span>Objective</span>'+ch.map(x=>`<button class="chip" data-so="${x}" aria-pressed="${x===k}">${x} ${esc(nameOf(x))}</button>`).join(""):"";
+  if(!k||!itemsOf(k).length&&!quizDate(k,g)){$("sGrid").hidden=true;$("sEmpty").innerHTML=`<div class="empty"><h2>Nothing posted yet</h2><p>Your checklist shows up here once ${esc(TNAME)} adds assignments.</p></div>`+(isS?studentReflHtml(g):"");return;}
+  $("sEmpty").innerHTML="";$("sGrid").hidden=false;
+  const t=recT(k,who),st=recS(k,who),c=calc(k,t),L=learnOf(k),A=actsOf(k),X=extsOf(k),qz=quizOf(k),cl=closesFor(k,g,who),qd=quizDate(k,g);
+  const lTot=L.length+A.filter(a=>a.counts).length,lGot=L.filter(i=>t.m[i.id]==1).length+A.filter(a=>a.counts&&actOk(t.m[a.id])).length;
+  const picked=(st.rv||[]).filter(Boolean).length;
+  const fr=[lTot?lGot/lTot:1,t.R==="P"?1:(t.R==="R"?0.5:Math.min(picked,2)/2*0.6),c.best===null?0:1];
+  $("ringBox").innerHTML=`<h2>${k} ${esc(nameOf(k))}</h2><p class="sub">${cl?"Closes "+esc(fmtS(cl)):"&nbsp;"}</p>${ring(fr,c,k)}<p class="next">${esc(nextStep(k,t,c,g))}</p>`;
+  const dis=preview?"disabled":"";
+  const lp=lGot===lTot?`<span class="pill" style="background:var(--okB);color:var(--ok)">Complete</span>`:`<span class="pill" style="background:var(--learnB);color:var(--learnT)">${lGot} of ${lTot} recorded</span>`;
+  let Lh=`<section class="stage" style="border-color:var(--learnB)"><header><h3><span class="num" style="background:var(--learnB);color:var(--learnT)">1</span>Learn</h3>${lp}</header>`;
+  L.forEach(it=>{const sc=!!st.c[it.id],rec=t.m[it.id]==1;
+    if(it.spreads&&it.spreads.length){const sp=(st.sp&&st.sp[it.id])||it.spreads.map(()=>sc?1:0),got=sp.filter(Boolean).length;
+      Lh+=`<div class="item" style="align-items:flex-start"><input type="checkbox" data-k="L" data-id="${it.id}" ${sc?"checked":""} ${dis} aria-label="${esc(it.name)}" style="margin-top:9px"><details class="nd" ${openNd.has(it.id)?"open":""} data-id="${it.id}"><summary>${esc(it.name)} <span class="spc">${got} of ${sp.length} spreads</span></summary>${it.spreads.map((x,j)=>`<label class="spr"><input type="checkbox" data-k="SP" data-id="${it.id}" data-j="${j}" ${sp[j]?"checked":""} ${dis}> ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--learnT)">Pages ${esc(x.p)}</a>`:`Pages ${esc(x.p)}`}</label>`).join("")}</details>`+(rec?`<span class="rec" style="margin-top:10px">Recorded</span>`:(sc?`<span class="flag" style="margin-top:10px">Not recorded yet</span>`:""))+`</div>`;return;}
+    Lh+=`<div class="item"><label><input type="checkbox" data-k="L" data-id="${it.id}" ${sc?"checked":""} ${dis}> ${linkOr(it.name,it.link)}</label>${recTag(rec,sc)}</div>`;});
+  A.forEach(a=>{const v=t.m[a.id],sc=!!st.c[a.id];Lh+=`<div class="item"><label><input type="checkbox" data-k="L" data-id="${a.id}" ${sc?"checked":""} ${dis}> ${linkOr(a.name,a.link)}</label>${v==="D"?`<span class="rec">Recorded</span>`:v==="E"?`<span class="rec">Excused</span>`:(sc?`<span class="flag">Not recorded yet</span>`:"")}</div>`;});
+  X.forEach(x=>{const sc=!!st.c[x.id];Lh+=`<div class="item"><label><input type="checkbox" data-k="L" data-id="${x.id}" ${sc?"checked":""} ${dis}> ${linkOr(x.name,x.link)}</label>${t.m[x.id]?`<span class="rec">Recorded</span>`:""}</div>`;});
+  if(!L.length&&!A.length&&!X.length)Lh+=`<p class="k">No Learn work posted yet.</p>`;
+  Lh+=`</section>`;
+  const rp=t.R==="P"?`<span class="pill" style="background:var(--okB);color:var(--ok)">Done</span>`:t.R==="R"?`<span class="pill" style="background:var(--warnB);color:var(--warn)">Not yet</span>`:`<span class="pill" style="background:var(--revB);color:var(--revT)">Not checked yet</span>`;
+  let R=`<section class="stage" style="border-color:var(--revB)"><header><h3><span class="num" style="background:var(--revB);color:var(--revT)">2</span>Revise</h3>${rp}</header>`;
+  if(t.R==="R"&&t.note)R+=`<div class="note"><b>${esc(TNAME)}:</b> ${esc(t.note)}</div>`;
+  R+=`<p class="menu" style="margin-bottom:8px">Do 2 of these 3. Check the ones you did. <b>Fix it on your quiz is required before a retake.</b></p>`+RVM.map((m,i)=>`<div class="rvo${st.rv&&st.rv[i]?" on":""}"><label class="rvh"><input type="checkbox" data-k="RV" data-i="${i}" ${st.rv&&st.rv[i]?"checked":""} ${dis}> <b>${esc(m.n)}</b></label><p>${esc(m.d)}</p><p class="dw">Done when: ${esc(m.w)}</p></div>`).join("")+`<p class="spc" style="margin:8px 0 0">${picked} of 2 picked${picked>2?" (2 is enough)":""}</p></section>`;
+  const qn=qz?linkOr(qz.name,qz.link):"Quiz";
+  let As=`<section class="stage" style="border-color:var(--asB)"><header><h3><span class="num" style="background:var(--asB);color:var(--asT)">3</span>Assess</h3><span class="pill" style="background:var(--asB);color:var(--asT)">${qd?`Quiz ${esc(fmtD(qd))}`:""}${qd&&cl?" · ":""}${cl?`Retakes close ${esc(fmtS(cl))}`:""}</span></header>
+    ${qz&&qz.link?`<p class="menu" style="margin:-4px 0 10px">${qn}</p>`:""}<div class="scores"><div class="sc"><small>Quiz</small><strong>${t.q===""?"–":esc(t.q)}</strong></div><div class="sc"><small>Retake</small><strong>${t.rt===""?"–":esc(t.rt)}</strong></div><div class="sc"><small>Cap</small><strong>${c.cap}</strong></div><div class="sc"><small>Score</small><strong>${show(c.slo)}</strong></div></div>${retakeBox(k,t,c,cl)}</section>`;
+  const open=objChoices(g).filter(x=>x!==k&&quizDate(x,g)&&quizDate(x,g)<=TODAY&&closesFor(x,g,who)>=TODAY).map(x=>({x,t:recT(x,who)})).map(o=>({...o,c:calc(o.x,o.t)})).filter(o=>!o.c.done||o.t.R!=="P");
+  const C=`<section class="catch"><h3>Catch-up</h3>`+(open.length?open.map(o=>`<div class="crow"><span><b>${o.x} ${esc(nameOf(o.x))}</b> · ${!o.c.done?"Learn":"Revise"} not done · score ${show(o.c.slo)}</span><span class="pill" style="background:var(--warnB);color:var(--warn)">Closes ${esc(fmtS(closesFor(o.x,g,who)))}</span></div>`).join(""):`<div class="crow"><span>Nothing open. You're caught up.</span></div>`)+`</section>`;
+  $("stages").innerHTML=studentReflHtml(g)+Lh+R+As+C+studentConv();}
+
+$("vStudent").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest(".rf"))return;
+  if(b.id==="gradeBtn"){showGrade=!showGrade;renderStudent();return;}
+  if(b.dataset.s){who=b.dataset.s;renderStudent();return;}
+  if(b.dataset.so){sObj=b.dataset.so;renderStudent();}});
+$("stages").addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("nd"))return;d.open?openNd.add(d.dataset.id):openNd.delete(d.dataset.id);},true);
+$("stages").addEventListener("change",e=>{const x=e.target;if(!x.dataset.k||isT)return;
+  const g=groupOf(curP),ch=objChoices(g),k=sObj&&ch.includes(sObj)?sObj:(currentObj(g)||ch[ch.length-1]);const st=recS(k,who);
+  if(x.dataset.k==="SP"){const id=x.dataset.id,it=ITEMS.find(i=>i.id===id);const sp=((st.sp&&st.sp[id])||it.spreads.map(()=>st.c[id]?1:0)).slice();sp[+x.dataset.j]=x.checked?1:0;setCheck(k,{sp:{[id]:sp},c:{[id]:sp.every(Boolean)?1:0}});}
+  else if(x.dataset.k==="L"){const id=x.dataset.id,it=ITEMS.find(i=>i.id===id),p={c:{[id]:x.checked?1:0}};if(it&&it.spreads)p.sp={[id]:it.spreads.map(()=>x.checked?1:0)};setCheck(k,p);}
+  else if(x.dataset.k==="RV"){const rv=(st.rv||[0,0,0]).slice();rv[+x.dataset.i]=x.checked?1:0;setCheck(k,{rv});}
+  renderStudent();});
+
+/* ───────── grade panel ───────── */
+function gradeFor(pid,g){const tm=curTerm(g),ks=assessList(g,tm.id);
+  const rows=ks.map(k=>{const t=recT(k,pid),c=calc(k,t),qd=quizDate(k,g);
+    const given=t.q!==""||t.rt!==""||(qd&&qd<=TODAY);const now=c.slo===null?0:c.slo;
+    const could=given?(c.best===null?0:c.best):null;return{k,t,c,given,now,could,qd,cl:closesFor(k,g,pid)};});
+  const g1=rows.filter(r=>r.given),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  return{tm,rows,now:g1.length?avg(g1.map(r=>r.now)):null,nothing:rows.length?avg(rows.map(r=>r.now)):null,best:rows.length?avg(rows.map(r=>r.could===null?4:Math.max(r.could,r.now))):null};}
+function gradePanel(pid,g){const G=gradeFor(pid,g),f=v=>v===null?"–":v.toFixed(2);
+  if(!G.rows.length)return`<section class="gpanel"><h3>My grade · ${esc(G.tm.name)}</h3><p class="k">No objectives are set to count yet.</p></section>`;
+  const card=(lab,v,sub,bg,fg)=>`<div class="gc" style="background:${bg};color:${fg}"><small>${lab}</small><strong>${v===null?"–":letter(v)}</strong><span>${f(v)}${sub?" · "+sub:""}</span></div>`;
+  return`<section class="gpanel"><h3>My grade · ${esc(G.tm.name)}</h3><p class="k">${esc(G.tm.covers)} · final grades post ${esc(fmtD(G.tm.post))}</p>
+  <div class="gcs">${card("Right now",G.now,"quizzes given so far","var(--learnB)","var(--learnT)")}${card("If you do nothing else",G.nothing,"anything not done counts as 0","#fbe9e9","#8a2a2a")}${card("If you finish every cycle",G.best,"best quiz scores, 4 for quizzes still coming","var(--okB)","var(--ok)")}</div>
+  <div class="ocards">${G.rows.map(r=>{const cap=r.could===null?4:Math.max(r.could,r.now),now=r.given?r.now:0;
+    const note=!r.given?`Quiz ${r.qd?esc(fmtD(r.qd)):"coming up"}`:now<cap?(r.c.done?"Finish Revise":"Finish Learn")+(r.cl?` by ${esc(fmtS(r.cl))}`:""):"Locked in";
+    return`<div class="ocard"><div class="otop"><b>${r.k}</b><span>${esc(nameOf(r.k))}</span></div><div class="olv">${[1,2,3,4].map(v=>`<div class="lv ${v<=now?"on":v<=cap?"can":""}"><span>${v}.0</span></div>`).join("")}</div><div class="onote"><span class="big">${r.given?now:"–"}</span><span>${now<cap?`could be <b>${cap}</b> · `:""}${note}</span></div></div>`;}).join("")}</div>
+  <p class="olegend"><span class="lv on sw"></span> your score <span class="lv can sw"></span> what you can still earn</p></section>`;}
+
+/* ───────── teacher grid ───────── */
+const actLab=v=>v==="E"?"E":"";
+const actStyle=v=>v==="D"?"background:#7a7068;color:#fff;border-color:#7a7068":v==="E"?"background:#fff;color:#7a7068;border-color:#7a7068":"";
+const rvLab=r=>r==="P"?"Done":r==="R"?"Not yet":"–";
+const rvStyle=r=>r==="P"?"background:var(--okB);color:var(--ok);border-color:var(--okB)":r==="R"?"background:var(--warnB);color:var(--warn);border-color:var(--warnB)":"";
+const short=n=>String(n).replace(/^\d+\.\d+ /,"");
+const objPickHtml=(cur,extra)=>'<span>Objective</span>'+objWithItems().map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===cur}">${k} ${esc(nameOf(k))}</button>`).join("")+(extra||"");
+function renderTeacher(){
+  const ks=objWithItems();if(obj&&!ks.includes(obj))obj=ks[0]||null;
+  $("objPick").innerHTML=objPickHtml(obj);
+  if(!obj){$("tWrap").hidden=true;$("mis").innerHTML="";$("stuPanel").innerHTML="";$("tEmpty").innerHTML=`<div class="empty"><h2>No assignments yet</h2><p>Add an objective's assignments on the Setup tab, and they'll show up here as gradebook columns.</p></div>`;return;}
+  $("tEmpty").innerHTML="";$("tWrap").hidden=false;
+  const g=groupOf(curP),L=learnOf(obj),A=actsOf(obj),X=extsOf(obj),cl=closesOf(obj,g);
+  $("tTitle").textContent=`${obj} ${nameOf(obj)} · Period ${curP}`;
+  $("tSub").textContent=cl?`Quiz ${fmtS(quizDate(obj,g))} · retake window closes ${fmtS(cl)}`:"Set the quiz date on the Pacing tab";
+  $("tGroups").innerHTML=`<th></th><th colspan="${Math.max(1,L.length+A.length+X.length)}" class="g" style="background:var(--learnB);color:var(--learnT)">1 · Learn</th><th colspan="2" class="g" style="background:var(--revB);color:var(--revT)">2 · Revise</th><th colspan="3" class="g" style="background:var(--asB);color:var(--asT)">3 · Assess</th><th colspan="2">Auto</th>`;
+  const shHead=(it,sub,ctl)=>`<th class="sh"><div class="hcell"><div class="hn">${esc(short(it.name))}</div><div class="hs">${sub}</div><div class="actctl">${ctl}</div></div></th>`;
+  $("tHead").innerHTML=`<th style="text-align:left">Student</th>`+(L.length+A.length+X.length?"":"<th></th>")+L.map(x=>`<th>${esc(short(x.name))}</th>`).join("")+
+    A.map(a=>shHead(a,"activity",`<button class="mini bulk" data-id="${a.id}" title="Mark every blank as done">All ✓</button><button class="mini cnt" data-id="${a.id}" aria-pressed="${a.counts}">${a.counts?"Counts":"Record only"}</button>`)).join("")+
+    X.map(x=>shHead(x,"optional",`<button class="mini bulk" data-id="${x.id}" title="Check every student">All ✓</button><span class="mini fixed">Record only</span>`)).join("")+
+    `<th>Done?</th><th>Note to student</th><th>Quiz</th><th title="Fixed their quiz and passed the retake ticket">Ready</th><th>Retake</th><th>Cap</th><th>Score</th>`;
+  if(!STU.length){$("tBody").innerHTML=`<tr><td colspan="20" style="padding:20px;color:var(--mute)">No students in Period ${curP} yet. Import your roster on the Roster tab.</td></tr>`;$("mis").innerHTML="";$("stuPanel").innerHTML="";return;}
+  $("tBody").innerHTML=STU.map((s,r)=>{const t=recT(obj,s.pid),c=calc(obj,t),st=recS(obj,s.pid),nm=esc(stuName(s.pid));
+    return`<tr data-r="${r}" data-pid="${s.pid}"><td class="nm"><button class="nmb" data-open="${s.pid}" aria-pressed="${openStu===s.pid}">${nm}</button>${s.ext?`<span class="xt" title="Extended time: retakes close ${esc(fmtS(closesFor(obj,g,s.pid)))}">+1 wk${curTerm(g).end&&closesFor(obj,g,s.pid)>curTerm(g).end?" · after term":""}</span>`:""}</td>`+(L.length+A.length+X.length?"":"<td></td>")+
+    L.map(it=>`<td><input type="checkbox" class="lm" data-id="${it.id}" ${t.m[it.id]==1?"checked":""} aria-label="${nm} ${esc(it.name)}"></td>`).join("")+
+    A.map(a=>{const v=t.m[a.id]||"";return`<td style="background:#faf7f3"><button class="act${v==="D"?" d":""}" data-id="${a.id}" style="${actStyle(v)}" aria-label="${nm} ${esc(a.name)}">${actLab(v)}</button></td>`;}).join("")+
+    X.map(x=>`<td style="background:#faf7f3"><input type="checkbox" class="lm gray" data-id="${x.id}" ${t.m[x.id]?"checked":""} aria-label="${nm} ${esc(x.name)}"></td>`).join("")+
+    `<td><button class="rv" style="${rvStyle(t.R)}">${rvLab(t.R)}</button>${(st.rv||[]).some(Boolean)?`<div class="picks">${RVM.filter((m,i)=>st.rv[i]).map(m=>esc(m.n)).join(" + ")}</div>`:""}</td>`+
+    `<td><input class="nt" value="${esc(t.note)}" placeholder="${t.R==="R"?"What to fix":""}" aria-label="Note for ${nm}"></td>`+
+    `<td><input class="sc4" inputmode="numeric" maxlength="1" data-f="q" data-r="${r}" value="${esc(t.q)}" aria-label="Quiz ${nm}"></td>`+
+    `<td><input type="checkbox" class="rdy" ${t.ready?"checked":""} aria-label="${nm} ready to retake"></td>`+
+    `<td><input class="sc4${t.ready||t.rt!==""?"":" nr"}" inputmode="numeric" maxlength="1" data-f="rt" data-r="${r}" value="${esc(t.rt)}" aria-label="Retake ${nm}"></td>`+
+    `<td class="cap">${c.cap}</td><td class="slo">${show(c.slo)}</td></tr>`;}).join("");
+  renderMis();$("stuPanel").innerHTML=stuPanel();}
+function updRow(pid){const tr=document.querySelector(`#tBody tr[data-pid="${pid}"]`);if(!tr)return;const t=recT(obj,pid),c=calc(obj,t);
+  tr.querySelector(".cap").textContent=c.cap;tr.querySelector(".slo").textContent=show(c.slo);const b=tr.querySelector(".rv");b.textContent=rvLab(t.R);b.style.cssText=rvStyle(t.R);renderMis();}
+function renderMis(){const L=learnOf(obj),list=[];
+  for(const s of STU){const t=recT(obj,s.pid),st=recS(obj,s.pid);L.forEach(it=>{if(st.c[it.id]&&t.m[it.id]!=1)list.push(`<li><b>${esc(stuName(s.pid))}</b> checked off ${esc(it.name)}</li>`);});}
+  $("mis").innerHTML=list.length?`<h3>Check Canvas</h3><p style="margin:0;font-size:14px;color:var(--warn)">Students who marked work done that isn't in your gradebook.</p><ul>${list.join("")}</ul>`:`<h3>Check Canvas</h3><p style="margin:0">Everything students checked off is recorded.</p>`;}
+const pidOf=el=>el.closest("tr").dataset.pid;
+function setAct(btn,v){const pid=pidOf(btn),id=btn.dataset.id;setMark(obj,pid,{m:{[id]:v||null}});btn.textContent=actLab(v);btn.style.cssText=actStyle(v);btn.classList.toggle("d",v==="D");updRow(pid);}
+$("tHead").addEventListener("click",e=>{const b=e.target.closest(".mini");if(!b||!b.dataset.id)return;const id=b.dataset.id,it=ITEMS.find(i=>i.id===id);
+  if(b.classList.contains("bulk")){const v=it.type==="activity"?"D":1;for(const s of STU){if(!recT(obj,s.pid).m[id])setMark(obj,s.pid,{m:{[id]:v}});}renderTeacher();return;}
+  it.counts=!it.counts;renderTeacher();busy(call("apiUpdateItem",id,{counts:it.counts})).then(v=>{ITEMS=v;});});
+const tb=$("tBody");
+tb.addEventListener("change",e=>{const x=e.target;if(x.classList.contains("rdy")){const pid=pidOf(x);setMark(obj,pid,{ready:x.checked});const r=x.closest("tr").querySelector('.sc4[data-f="rt"]');r.classList.toggle("nr",!x.checked&&r.value==="");return;}if(x.classList.contains("lm")){const pid=pidOf(x);setMark(obj,pid,{m:{[x.dataset.id]:x.checked?1:null}});updRow(pid);}});
+tb.addEventListener("click",e=>{const nb=e.target.closest(".nmb");if(nb){openStu=openStu===nb.dataset.open?null:nb.dataset.open;renderTeacher();if(openStu)$("stuPanel").scrollIntoView({behavior:"smooth",block:"nearest"});return;}
+  const ab=e.target.closest(".act");if(ab){const v=recT(obj,pidOf(ab)).m[ab.dataset.id]||"";setAct(ab,{"":"D","D":"E","E":""}[v]);return;}
+  const b=e.target.closest(".rv");if(!b)return;const pid=pidOf(b),t=recT(obj,pid);setMark(obj,pid,{R:{"":"P","P":"R","R":""}[t.R]});updRow(pid);});
+tb.addEventListener("keydown",e=>{const ab=e.target.closest(".act");if(ab){const k=e.key.toUpperCase();let v=null;if(k==="D"||k===" ")v="D";else if(k==="E")v="E";else if(e.key==="Backspace"||e.key==="Delete")v="";if(v!==null){e.preventDefault();setAct(ab,v);}return;}
+  const b=e.target.closest(".rv");if(b){const k=e.key.toUpperCase(),pid=pidOf(b);if(k==="D"||k==="P"||k==="N"||k==="R"){setMark(obj,pid,{R:(k==="D"||k==="P")?"P":"R"});updRow(pid);e.preventDefault();}else if(e.key==="Backspace"||e.key==="Delete"){setMark(obj,pid,{R:""});updRow(pid);}return;}
+  const x=e.target;if(x.classList.contains("sc4")&&e.key==="Enter"){const n=tb.querySelector(`.sc4[data-f="${x.dataset.f}"][data-r="${+x.dataset.r+1}"]`);if(n){n.focus();n.select();}}});
+tb.addEventListener("focusin",e=>{if(e.target.classList.contains("sc4"))e.target.select();});
+let noteT={};
+tb.addEventListener("input",e=>{const x=e.target;
+  if(x.classList.contains("nt")){const pid=pidOf(x);recT(obj,pid);clearTimeout(noteT[pid]);const v=x.value;noteT[pid]=setTimeout(()=>setMark(obj,pid,{note:v}),400);return;}
+  if(x.classList.contains("sc4")){if(!/^[0-4]?$/.test(x.value))x.value="";const pid=pidOf(x);setMark(obj,pid,{[x.dataset.f]:x.value});updRow(pid);
+    if(x.value!==""){const n=tb.querySelector(`.sc4[data-f="${x.dataset.f}"][data-r="${+x.dataset.r+1}"]`);if(n){n.focus();n.select();}}}});
+$("objPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){obj=b.dataset.o;renderTeacher();}});
+$("toPrint").addEventListener("click",()=>{view="print";render();});
+
+/* ───────── student panel (teacher) + conversations ───────── */
+const TOPICS=["Objective / goal","Flex","Grade check","Other"];
+let convDraft={topic:"Objective / goal",obj:"",note:"",next:"",date:TODAY};
+const fmtAnsList=(tp,a)=>tp.prompts.map((p,i)=>a[i]&&fmtAns(p,a[i])?`<p class="rq">${esc(p.q)}</p><p class="ra">${esc(fmtAns(p,a[i]))}</p>`:"").join("");
+const convHtml=c=>`<div class="citem"><div class="ctop2"><b>${esc(fmtD(c.date))}</b><span class="tag" style="background:var(--revB);color:var(--revT)">${esc(c.topic)}${c.obj?" · "+esc(c.obj):""}${c.status?" · "+esc(c.status):""}</span></div><p>${esc(c.note)}</p>${c.next?`<p class="cnext">Next: ${esc(c.next)}</p>`:""}</div>`;
+function stuPanel(){if(!openStu)return"";const id=openStu,g=groupOf(curP),G=gradeFor(id,g),my=D.conv.filter(c=>c.pid===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const refl=Object.keys(D.refl).filter(k=>k.endsWith("|"+id)).sort((x,y)=>y.split(":")[1].localeCompare(x.split(":")[1]));const objs=assessList(g,curTerm(g).id);
+  return`<section class="spanel"><header><h3>${esc(stuName(id))}</h3>${stuOf(id).ext?`<span class="xt">Extended time +${EXT} days</span>`:""}<span>Grade now <b>${G.now===null?"–":letter(G.now)+" ("+G.now.toFixed(2)+")"}</b> · if nothing else <b>${G.nothing===null?"–":letter(G.nothing)+" ("+G.nothing.toFixed(2)+")"}</b></span><button class="chip" id="closeStu">Close</button></header>
+  <div class="sp2"><div><h4>Log a conversation</h4>
+    <div class="fld">Topic<div class="opts">${TOPICS.map(t=>`<button class="chip ctop opt" data-v="${esc(t)}" aria-pressed="${convDraft.topic===t}">${esc(t)}</button>`).join("")}</div></div>
+    <div class="fld">Objective (optional)<div class="opts">${objs.map(k=>`<button class="chip cobj opt" data-v="${k}" aria-pressed="${convDraft.obj===k}">${k}</button>`).join("")}</div></div>
+    <label class="fld">What we talked about<textarea id="cNote" style="min-height:70px">${esc(convDraft.note)}</textarea></label>
+    <label class="fld">Next step or agreement<input id="cNext" value="${esc(convDraft.next)}" placeholder="Finish 4.1 Core by Friday"></label>
+    <label class="fld" style="max-width:200px">Date<input id="cDate" type="date" value="${esc(convDraft.date)}"></label>
+    <button class="go" id="cSave">Save</button><p class="msg" id="cMsg"></p><p class="k" style="margin-top:6px">Students see these on their page.</p></div>
+  <div><h4>Conversations</h4>${my.length?my.map(convHtml).join(""):`<p class="k">None yet.</p>`}
+  <h4 style="margin-top:16px">Reflections</h4>${refl.length?refl.map(k=>{const[ty,rest]=k.split(":"),wk=rest.split("|")[0],tp=TPL[ty],a=D.refl[k].a;return`<div class="citem"><div class="ctop2"><b>${esc(tp.title)}</b><span class="k" style="margin:0">week of ${esc(fmtD(weekObj(wk).first))}</span></div>${fmtAnsList(tp,a)}</div>`;}).join(""):`<p class="k">None turned in.</p>`}</div></div></section>`;}
+function studentConv(){const my=D.conv.filter(c=>c.pid===who).sort((a,b)=>b.date.localeCompare(a.date));if(!my.length)return"";
+  return`<section class="catch" style="margin-top:16px;border-style:solid"><h3>Conversations with ${esc(TNAME)}</h3>${my.map(c=>`<div class="crow" style="display:block"><b>${esc(fmtD(c.date))}</b> · <span style="color:var(--revT)">${esc(c.topic)}${c.obj?" · "+esc(c.obj):""}${c.status?" · "+esc(c.status):""}</span><div>${esc(c.note)}</div>${c.next?`<div style="color:var(--asT);font-weight:700">Next: ${esc(c.next)}</div>`:""}</div>`).join("")}</section>`;}
+const spEl=$("stuPanel");
+spEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="closeStu"){openStu=null;renderTeacher();return;}
+  if(b.classList.contains("ctop")){convDraft.topic=b.dataset.v;}
+  else if(b.classList.contains("cobj")){convDraft.obj=convDraft.obj===b.dataset.v?"":b.dataset.v;}
+  else if(b.id==="cSave"){if(!convDraft.note.trim()){const m=$("cMsg");m.textContent="Write what you talked about first.";m.style.color="#a33";return;}
+    b.disabled=true;const c={pid:openStu,date:convDraft.date||TODAY,topic:convDraft.topic,obj:convDraft.obj,note:convDraft.note.trim(),next:convDraft.next.trim()};
+    busy(call("apiConversation",c)).then(row=>{D.conv.push(row);convDraft={topic:"Objective / goal",obj:"",note:"",next:"",date:TODAY};spEl.innerHTML=stuPanel();}).catch(()=>{b.disabled=false;});return;}
+  else return;spEl.innerHTML=stuPanel();});
+spEl.addEventListener("input",e=>{const x=e.target;if(x.id==="cNote")convDraft.note=x.value;else if(x.id==="cNext")convDraft.next=x.value;else if(x.id==="cDate")convDraft.date=x.value;const m=$("cMsg");if(m)m.textContent="";});
+
+/* ───────── stats ───────── */
+function renderStats(){
+  const ks=objWithItems();if(obj&&!ks.includes(obj))obj=ks[0]||null;
+  $("statPick").innerHTML=objPickHtml(obj);
+  if(!obj){$("sTitle").textContent="";$("sSub").textContent="";$("sBody").innerHTML=`<div class="empty"><h2>Nothing to count yet</h2><p>Add assignments on the Setup tab first.</p></div>`;return;}
+  const g=groupOf(curP),n=STU.length,rows=STU.map(s=>{const t=recT(obj,s.pid);return{s,t,c:calc(obj,t)};});
+  $("sTitle").textContent=`${obj} ${nameOf(obj)}`;
+  $("sSub").textContent=`Period ${curP} · ${n} students${closesOf(obj,g)?" · closes "+fmtS(closesOf(obj,g)):""}`;
+  if(!n){$("sBody").innerHTML=`<div class="empty"><p>No students in Period ${curP} yet.</p></div>`;return;}
+  const bar=(label,pred,col,opt,ml)=>{const yes=rows.filter(pred),miss=rows.filter(r=>!pred(r)),p=Math.round(100*yes.length/n);
+    return`<div class="srow"><div class="stop"><span>${esc(label)}${opt?` <em>optional · not graded</em>`:""}</span><span>${yes.length} of ${n}</span></div><div class="strack"><div class="sfill" style="width:${p}%;background:${col}"></div></div>`+
+    (miss.length&&miss.length<n?`<details><summary>${ml||(opt?"Didn't do it":"Still missing")} (${miss.length})</summary>${miss.map(r=>esc(stuName(r.s.pid))).join(", ")}</details>`:"")+`</div>`;};
+  let h=`<section class="stc"><h3><span class="num" style="background:var(--learnB);color:var(--learnT)">1</span>Learn</h3>`+
+    learnOf(obj).map(it=>bar(it.name,r=>r.t.m[it.id]==1,"var(--learn)")).join("")+extsOf(obj).map(x=>bar(x.name,r=>!!r.t.m[x.id],"#d9cfc5",true)).join("")+
+    actsOf(obj).map(a=>{const ex=rows.filter(r=>r.t.m[a.id]==="E");return bar(`★ ${a.name}`,r=>r.t.m[a.id]==="D","var(--learn)",false,"Not done")+(ex.length?`<p style="margin:-4px 0 6px;font-size:13px;color:var(--mute)">Excused: ${ex.map(r=>esc(stuName(r.s.pid))).join(", ")}</p>`:"");}).join("")+bar("All Learn work done",r=>r.c.done,"var(--learnT)")+`</section>`;
+  const redo=rows.filter(r=>r.t.R==="R");
+  h+=`<section class="stc"><h3><span class="num" style="background:var(--revB);color:var(--revT)">2</span>Revise</h3>`+
+    bar("Done",r=>r.t.R==="P","var(--rev)",false,"Not done")+
+    `<div class="srow"><div class="stop"><span>Marked not yet</span><span>${redo.length}</span></div>${redo.length?`<details><summary>Who</summary>${redo.map(r=>esc(stuName(r.s.pid))).join(", ")}</details>`:""}</div>`+
+    `<div class="srow"><div class="stop"><span>Not checked yet</span><span>${rows.filter(r=>!r.t.R).length}</span></div></div></section>`;
+  const q=rows.filter(r=>r.t.q!==""),rt=rows.filter(r=>r.t.rt!==""),avg=a=>a.length?(a.reduce((x,r)=>x+Number(r),0)/a.length).toFixed(1):"–";
+  const cnt=[0,0,0,0,0];rows.forEach(r=>cnt[r.c.slo===null?0:r.c.slo]++);
+  h+=`<section class="stc"><h3><span class="num" style="background:var(--asB);color:var(--asT)">3</span>Assess</h3>`+
+    bar("Took the quiz",r=>r.t.q!=="","var(--as)")+bar("Ready to retake",r=>r.t.ready||r.t.rt!=="","var(--as)",false,"Not ready")+bar("Took a retake",r=>r.t.rt!=="","var(--as)",false,"No retake")+
+    `<div class="srow"><div class="stop"><span>Quiz average <em>before the cap</em></span><span>${avg(q.map(r=>r.t.q))}</span></div></div><div class="srow"><div class="stop"><span>Retake average <em>before the cap</em></span><span>${avg(rt.map(r=>r.t.rt))}</span></div></div>`+
+    `<div class="srow"><div class="stop"><span>Students at each final score <em>after the cap</em></span></div><div class="sdist">${[0,1,2,3,4].map(v=>`<div class="sd"><small>Score ${v}</small><strong>${cnt[v]}</strong><small>student${cnt[v]===1?"":"s"}</small></div>`).join("")}</div></div></section>`;
+  $("sBody").innerHTML=h;}
+$("statPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){obj=b.dataset.o;renderStats();}});
+
+/* ───────── reflections ───────── */
+const TPL={SLO:{title:"Weekly SLO reflection",prompts:[{q:"Which objective are you focusing on this week?",type:"obj"},{q:"What's your goal score for it?",type:"choice",opts:["1","2","3","4"]},{q:"What's your next step to get there?",type:"text"}]},
+ Flex:{title:"Flex reflection",prompts:[{q:"Check your current grades",type:"grades"},{q:"Are you passing this week's Flex period?",type:"choice",opts:["Yes","No"]},{q:"Are you passing all your classes?",type:"choice",opts:["Yes","No"]},{q:"Do you have Edgenuity classes to work on?",type:"choice",opts:["Yes","No"]},{q:"Do you owe a grade change?",type:"choice",opts:["Yes","No"]},{q:"Are you interested in attending any of the Flex options?",type:"choice",opts:["Yes","No"]},{q:"If yes, what?",type:"text",showIf:[5,"Yes"]},{q:"Flex destination requested",type:"dest"},{q:"What are you going to work on during Flex?",type:"text"}]}};
+const DEST=D.dest&&D.dest.length?D.dest:[["Stay",["Stay with "+TNAME]]];
+const STAY=(DEST[0]&&DEST[0][1][0])||"";
+const fmtAns=(p,v)=>p.type==="grades"?(Array.isArray(v)?v.filter(x=>x.c).map(x=>`${x.c}: ${x.g}${x.m?" · "+x.m:""}`).join(" | "):""):String(v||"");
+const typeStyle=t=>t==="SLO"?"background:var(--asB);color:var(--asT)":"background:var(--revB);color:var(--revT)";
+const getResp=(type,wk,pid)=>{const r=D.refl[type+":"+wk+"|"+pid];return r?r.a:null;};
+const pushed=(wk,p)=>(D.flexPush[wk]||[]).includes(p);
+const avail=(type,wk,p)=>type==="SLO"?wk<=THISWEEK:pushed(wk,p);
+const finGrade=pid=>gradeFor(pid,groupOf(stuOf(pid).period)).nothing;
+const nowGrade=pid=>gradeFor(pid,groupOf(stuOf(pid).period)).now;
+let reflTab="SLO",reflWeek=THISWEEK,selStu=null,editing=null,ckDraft={status:"On track",note:"",next:""};const draftAns={};
+function reflForm(type,wk,sid,asStudent,preview){const key=type+":"+wk,tp=TPL[type],dk=key+"|"+sid,old=getResp(type,wk,sid),d=draftAns[dk]=draftAns[dk]||(old?JSON.parse(JSON.stringify(old)):tp.prompts.map(()=>""));
+  const g0=groupOf(stuOf(sid).period||curP),objOpts=assessList(g0,curTerm(g0).id);
+  return`<form class="rf" data-key="${key}" data-sid="${sid}">`+(asStudent?`<span class="rtype" style="${typeStyle(type)}">${type==="SLO"?"Goal for the week of "+esc(fmtD(weekObj(wk).first)):"Due "+esc(fmtD(weekObj(wk).check))}</span><h3 style="margin-top:6px">${esc(tp.title)}</h3>`:"")+
+    tp.prompts.map((p,i)=>{if(p.showIf&&d[p.showIf[0]]!==p.showIf[1])return"";const id=`r_${key.replace(/\W/g,"")}_${sid}_${i}`,lab=`<label for="${id}">${esc(p.q)}</label>`;
+      if(p.type==="text")return lab+`<textarea id="${id}" data-i="${i}">${esc(d[i])}</textarea>`;
+      if(p.type==="grades"){if(!Array.isArray(d[i])){const gg=nowGrade(sid);d[i]=[{c:"Algebra 3/4",g:gg===null?"":letter(gg),m:""},{c:"",g:"",m:""},{c:"",g:"",m:""}];}
+        return`<label>${esc("1. "+p.q)}</label><div class="gtab"><div class="gh"><span>Class</span><span>Grade</span><span>Missing / next steps</span></div>${d[i].map((x,r)=>`<div class="gr"><input data-i="${i}" data-r="${r}" data-f="c" value="${esc(x.c)}" placeholder="Class" aria-label="Class"><input data-i="${i}" data-r="${r}" data-f="g" value="${esc(x.g)}" placeholder="B" aria-label="Grade"><input data-i="${i}" data-r="${r}" data-f="m" value="${esc(x.m)}" placeholder="What's missing" aria-label="Missing or next steps"></div>`).join("")}</div><button type="button" class="chip addg" data-i="${i}">+ Add class</button>`;}
+      if(p.type==="dest")return`<label for="${id}">${esc(p.q)}</label><p class="appr">Requests are subject to ${esc(TNAME)}'s approval.</p><select id="${id}" class="dsel" data-i="${i}"><option value="" ${d[i]?"":"selected"} disabled>Choose where you want to go</option>${DEST.map(([gr,list])=>`<optgroup label="${esc(gr)}">${list.map(o=>`<option value="${esc(o)}" ${d[i]===o?"selected":""}>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+      const opts=p.type==="obj"?objOpts:p.opts;return lab+`<div class="opts">${opts.length?opts.map(o=>`<button type="button" class="chip opt" data-i="${i}" data-v="${esc(o)}" aria-pressed="${d[i]===o}">${esc(p.type==="obj"?o+" "+nameOf(o):o)}</button>`).join(""):`<span class="k">No objectives are counting yet.</span>`}</div>`;}).join("")+
+    `<p class="err" hidden>Answer every question first.</p>`+(preview?`<button class="sub2" type="button" disabled>Preview only</button>`:`<button class="sub2" type="submit">${asStudent?"Turn in":"Save for student"}</button>`)+`</form>`;}
+function summarize(tp,a){return tp.prompts.map((p,i)=>a[i]&&fmtAns(p,a[i])?p.q+" "+fmtAns(p,a[i]):"").filter(Boolean).join(" / ");}
+function formEvents(el){
+  el.addEventListener("click",e=>{const ag=e.target.closest(".rf .addg");if(ag){const f=ag.closest(".rf");draftAns[f.dataset.key+"|"+f.dataset.sid][+ag.dataset.i].push({c:"",g:"",m:""});render();return;}const b=e.target.closest(".rf .opt");if(!b)return;const f=b.closest(".rf"),d=draftAns[f.dataset.key+"|"+f.dataset.sid];d[+b.dataset.i]=b.dataset.v;render();});
+  el.addEventListener("submit",e=>{const f=e.target.closest(".rf");if(!f)return;e.preventDefault();const key=f.dataset.key,sid=f.dataset.sid,[type,wk]=key.split(":"),tp=TPL[type],d=draftAns[key+"|"+sid];
+    const missing=tp.prompts.some((p,i)=>{if(p.showIf&&d[p.showIf[0]]!==p.showIf[1])return false;if(p.type==="grades")return!(Array.isArray(d[i])&&d[i].some(x=>x.c.trim()&&x.g.trim()));return!String(d[i]).trim();});
+    if(missing){f.querySelector(".err").hidden=false;return;}
+    const ans=d.map((v,i)=>{const p=tp.prompts[i];if(p.type==="grades")return v.filter(x=>x.c.trim()).map(x=>({c:x.c.trim(),g:x.g.trim(),m:x.m.trim()}));return p.showIf&&d[p.showIf[0]]!==p.showIf[1]?"":String(v).trim();});
+    const btn=f.querySelector(".sub2");btn.disabled=true;btn.textContent="Saving…";
+    busy(call("apiReflection",type,wk,sid,ans,summarize(tp,ans))).then(r=>{D.refl[key+"|"+sid]=r;delete draftAns[key+"|"+sid];editing=null;render();}).catch(()=>{btn.disabled=false;btn.textContent="Try again";});});
+  el.addEventListener("input",e=>{const f=e.target.closest(".rf");if(!f)return;f.querySelector(".err").hidden=true;const t=e.target;if(t.dataset.i===undefined)return;const d=draftAns[f.dataset.key+"|"+f.dataset.sid];if(t.dataset.r!==undefined)d[+t.dataset.i][+t.dataset.r][t.dataset.f]=t.value;else d[+t.dataset.i]=t.value;});
+  el.addEventListener("change",e=>{const t=e.target;if(!t.classList.contains("dsel"))return;const f=t.closest(".rf");draftAns[f.dataset.key+"|"+f.dataset.sid][+t.dataset.i]=t.value;});}
+formEvents($("stages"));formEvents($("sEmpty"));formEvents($("vRefl"));
+function reflDetail(sid){const key=reflTab+":"+reflWeek,a=getResp(reflTab,reflWeek,sid),tp=TPL[reflTab],w=weekObj(reflWeek);
+  const end=iso(new Date(parseD(w.mon).getTime()+6*864e5));
+  const convs=D.conv.filter(c=>c.pid===sid&&(c.ref===key||(!c.ref&&c.date>=w.mon&&c.date<=end))).sort((x,y)=>y.date.localeCompare(x.date));
+  const past=Object.keys(D.refl).filter(k=>k.startsWith(reflTab+":")&&k.endsWith("|"+sid)&&k!==key+"|"+sid).sort().reverse();
+  return`<div class="rdet"><div class="rdtop"><h4>${reflTab==="SLO"?`Check-in · ${esc(fmtD(w.check))}`:"Conversation"}</h4>
+    <div class="ckform"><div class="opts">${(reflTab==="SLO"?["On track","Needs help","Goal met"]:["Approved","Not approved","Talked"]).map(v=>`<button class="chip opt ckst" data-v="${v}" aria-pressed="${ckDraft.status===v}">${v}</button>`).join("")}</div>
+    <input class="cknote" placeholder="What we talked about" value="${esc(ckDraft.note)}"><input class="cknext" placeholder="Next step (optional)" value="${esc(ckDraft.next)}"><button class="go cksave" data-sid="${sid}">Save</button><span class="ckmsg"></span></div>
+    ${convs.map(convHtml).join("")}</div>
+  <div class="rdcols"><div><h4>This week's reflection</h4>${a?`<div class="citem">${fmtAnsList(tp,a)}</div><button class="chip editr" data-sid="${sid}">Edit for student</button>`:`<p class="k">Not turned in. You can type it in for them:</p>`}${!a||editing===sid?reflForm(reflTab,reflWeek,sid,false,false):""}</div>
+  <div><h4>Earlier weeks</h4>${past.length?past.map(k=>{const r=D.refl[k].a,wk=k.split(":")[1].split("|")[0];return`<div class="citem"><div class="ctop2"><b>Week of ${esc(fmtD(weekObj(wk).first))}</b></div>${fmtAnsList(tp,r)}</div>`;}).join(""):`<p class="k">None yet.</p>`}</div></div></div>`;}
+function renderRefl(){const key=reflTab+":"+reflWeek,w=weekObj(reflWeek),ix=WEEKS.findIndex(x=>x.mon===reflWeek);
+  $("rTabs").innerHTML=["SLO","Flex"].map(t=>`<button class="rtab" data-tab="${t}" aria-pressed="${t===reflTab}">Weekly ${t}</button>`).join("");
+  const isNow=reflWeek===THISWEEK;
+  $("rNew").innerHTML=`<div class="wkbar"><button class="chip wkb" data-d="-1" ${ix<=0?"disabled":""} aria-label="Previous week">‹</button><div><b>Week of ${esc(fmtD(w.first))}</b>${isNow?` <span class="tagq ok">This week</span>`:""}<div class="k" style="margin:0">${reflTab==="SLO"?`Goal ${esc(fmtD(w.first))} · check-in ${esc(fmtD(w.check))} · new one every school week`:`Pushed by you, period by period`}</div></div><button class="chip wkb" data-d="1" ${reflWeek>=THISWEEK?"disabled":""} aria-label="Next week">›</button>${!isNow?`<button class="chip wkb" data-now="1">Back to this week</button>`:""}</div>`;
+  let body="";
+  if(!avail(reflTab,reflWeek,curP)){body=reflTab==="Flex"?`<div class="pushbox"><p>No Flex reflection for Period ${curP} this week.</p><button class="go" id="pushFlex">Push this week's Flex reflection to Period ${curP}</button></div>`:`<p class="k">This week hasn't started yet.</p>`;}
+  else if(!STU.length){body=`<p class="k">No students in Period ${curP} yet.</p>`;}
+  else{const done=STU.filter(s=>getResp(reflTab,reflWeek,s.pid)).length;
+    const head=reflTab==="SLO"?`<th>Student</th><th>Monday goal</th><th>Score now</th><th>Check-in</th>`:`<th>Student</th><th>Algebra now</th><th>Final if nothing else</th><th>All classes</th><th>Destination requested</th>`;
+    const rows=STU.map(s=>{const a=getResp(reflTab,reflWeek,s.pid),ck=D.conv.filter(c=>c.ref===key&&c.pid===s.pid).pop();let cells;
+      if(!a)cells=`<td colspan="${reflTab==="SLO"?2:3}"><span style="color:var(--mute)">Not turned in</span></td>`+(reflTab==="SLO"?`<td>${ck?`<span class="tagq ${ck.status==="Needs help"?"no":"ok"}">${esc(ck.status)}</span>`:""}</td>`:`<td></td>`);
+      else if(reflTab==="SLO"){const t=recT(a[0],s.pid),sc=t.q!==""||t.rt!==""?calc(a[0],t).slo:null;cells=`<td><b>${esc(a[0])}</b> · goal <b>${esc(a[1])}</b><div class="qwhy">${esc(a[2])}</div></td><td>${show(sc)}</td><td>${ck?`<span class="tagq ${ck.status==="Needs help"?"no":"ok"}">${esc(ck.status)}</span><div class="qwhy">${esc(ck.note)}</div>`:`<span style="color:var(--mute)">–</span>`}</td>`;}
+      else{const gN=nowGrade(s.pid),fin=finGrade(s.pid),pass=gN!==null&&gN>=1,req=a[7]&&a[7]!==STAY,flags=[a[3]==="Yes"?"Edgenuity":"",a[4]==="Yes"?"Owes grade change":""].filter(Boolean);
+        cells=`<td>${gN===null?"–":letter(gN)+" ("+gN.toFixed(2)+")"}</td><td>${fin===null?"–":`<span class="${fin<1?"failt":""}">${letter(fin)} (${fin.toFixed(2)})</span>`}</td><td>${a[2]==="Yes"?"Passing":`<span class="failt">Not passing</span>`}${flags.length?`<div class="qwhy">${flags.join(" · ")}</div>`:""}</td><td>${req?`<span class="tagq ${pass?"ok":"no"}">${pass?"Request · passing":"Request · not passing"}</span><div class="qwhy">${esc(a[7])}</div>`:`<span style="color:var(--mute)">Staying</span>`}${a[8]?`<div class="qwhy">Work on: ${esc(a[8])}</div>`:""}</td>`;}
+      return`<tr class="${selStu===s.pid?"sel":""}"><td><button class="nmb rs" data-sid="${s.pid}" aria-pressed="${selStu===s.pid}">${esc(stuName(s.pid))}</button></td>${cells}</tr>`+(selStu===s.pid?`<tr class="ckrow"><td colspan="${reflTab==="SLO"?4:5}">${reflDetail(s.pid)}</td></tr>`:"");}).join("");
+    body=`<p class="k"><b>Period ${curP}:</b> ${done} of ${STU.length} turned in. Click a name to open their reflection and log a conversation.</p><table class="qd roster"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;}
+  const older=WEEKS.filter(x=>x.mon<THISWEEK&&avail(reflTab,x.mon,curP)).reverse();
+  $("rList").innerHTML=`<section class="rmain">${body}</section>`+(older.length?`<section class="olderw"><h4>Earlier weeks</h4><div class="opts">${older.map(x=>`<button class="chip wkpick" data-wk="${x.mon}" aria-pressed="${x.mon===reflWeek}">${esc(fmtS(x.first))} · ${STU.filter(s=>getResp(reflTab,x.mon,s.pid)).length}/${STU.length}</button>`).join("")}</div></section>`:"");}
+$("vRefl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest(".rf"))return;
+  if(b.dataset.tab){reflTab=b.dataset.tab;selStu=null;}
+  else if(b.classList.contains("wkb")){if(b.dataset.now)reflWeek=THISWEEK;else{const ix=WEEKS.findIndex(x=>x.mon===reflWeek)+(+b.dataset.d);if(WEEKS[ix])reflWeek=WEEKS[ix].mon;}selStu=null;}
+  else if(b.classList.contains("wkpick")){reflWeek=b.dataset.wk;selStu=null;}
+  else if(b.id==="pushFlex"){b.disabled=true;busy(call("apiPushFlex",reflWeek,curP)).then(list=>{D.flexPush[reflWeek]=list;renderRefl();}).catch(()=>{b.disabled=false;});return;}
+  else if(b.classList.contains("rs")){selStu=selStu===b.dataset.sid?null:b.dataset.sid;editing=null;ckDraft={status:reflTab==="SLO"?"On track":"Talked",note:"",next:""};}
+  else if(b.classList.contains("editr")){editing=b.dataset.sid;delete draftAns[reflTab+":"+reflWeek+"|"+b.dataset.sid];}
+  else if(b.classList.contains("ckst")){ckDraft.status=b.dataset.v;}
+  else if(b.classList.contains("cksave")){if(!ckDraft.note.trim()){b.parentNode.querySelector(".ckmsg").textContent="Add a quick note first.";return;}const key=reflTab+":"+reflWeek,a=getResp(reflTab,reflWeek,b.dataset.sid)||[];
+    b.disabled=true;busy(call("apiConversation",{pid:b.dataset.sid,ref:key,date:TODAY,topic:reflTab==="SLO"?"SLO check-in":"Flex",obj:reflTab==="SLO"?(a[0]||""):"",status:ckDraft.status,note:ckDraft.note.trim(),next:ckDraft.next.trim()}))
+      .then(row=>{D.conv.push(row);ckDraft={status:ckDraft.status,note:"",next:""};renderRefl();}).catch(()=>{b.disabled=false;});return;}
+  else return;renderRefl();});
+$("vRefl").addEventListener("input",e=>{const x=e.target;if(x.classList.contains("cknote"))ckDraft.note=x.value;else if(x.classList.contains("cknext"))ckDraft.next=x.value;});
+function weekGoal(){const key="SLO:"+THISWEEK,a=getResp("SLO",THISWEEK,who);if(!a)return"";const ck=D.conv.filter(c=>c.ref===key&&c.pid===who).pop(),w=weekObj(THISWEEK);
+  return`<section class="wgoal"><span class="rtype" style="${typeStyle("SLO")}">Week of ${esc(fmtD(w.first))}</span><h3>This week's goal</h3><p><b>${esc(a[0])} ${esc(nameOf(a[0]))}</b> · goal score <b>${esc(a[1])}</b></p><p>Next step: ${esc(a[2])}</p><div class="wck"><b>Check-in ${esc(fmtD(w.check))}:</b> ${ck?`${esc(ck.status)} · ${esc(ck.note)}${ck.next?` · Next: ${esc(ck.next)}`:""}`:"coming up"}</div></section>`;}
+function studentReflHtml(){if(!WEEKS.length||TODAY<SET.start||TODAY>SET.end)return"";const p=stuOf(who).period||curP;let h=weekGoal();if(!getResp("SLO",THISWEEK,who))h+=reflForm("SLO",THISWEEK,who,true,isT);if(pushed(THISWEEK,p)&&!getResp("Flex",THISWEEK,who))h+=reflForm("Flex",THISWEEK,who,true,isT);return h;}
+
+/* ───────── printable grid ───────── */
+function renderPrint(){if(!obj){view="teacher";render();return;}const g=groupOf(curP),rows=STU.map(s=>stuName(s.pid));while(rows.length<28)rows.push("");
+  const req=learnOf(obj).map(x=>({n:short(x.name),sh:false,sub:""}));
+  const opt=actsOf(obj).map(a=>({n:short(a.name),sh:true,sub:a.counts?"counts":"record only"})).concat(extsOf(obj).map(x=>({n:short(x.name).replace(/^Extension$/,"Extension"),sh:true,sub:"record only"})));
+  const cols=req.concat(opt);
+  const sh=$("sheet");sh.classList.toggle("holes",holes);
+  $("holeBtn").setAttribute("aria-pressed",holes);
+  sh.innerHTML=`<div class="shd"><div><h2>${obj} ${esc(nameOf(obj))} · Period ${curP}</h2><p>Learning cycle gradebook${closesOf(obj,g)?" · retakes close "+esc(fmtS(closesOf(obj,g))):""}</p></div><p>Week of ________</p></div>
+  <table class="pg"><colgroup><col style="width:20%">${cols.map(()=>'<col>').join("")}<col style="width:8%"><col style="width:6%"><col style="width:5%"><col style="width:6%"><col style="width:16%"></colgroup>
+  <thead><tr><th></th><th class="grp" colspan="${Math.max(1,cols.length)}">1 · Learn (✓)</th><th class="grp">2 · Revise</th><th class="grp" colspan="3">3 · Assess</th><th></th></tr>
+  <tr><th style="text-align:left">Student</th>${cols.length?cols.map(c=>`<th${c.sh?' class="shh"':""}><div class="ph" title="${esc(c.n)}">${esc(c.n)}</div>${c.sub?`<div class="psub">${c.sub}</div>`:""}</th>`).join(""):"<th></th>"}<th><div class="ph">Revise</div><div class="psub">✓ / NY</div></th><th>Quiz</th><th><div class="ph">Ready</div><div class="psub">✓</div></th><th>Retake</th><th>Notes</th></tr></thead>
+  <tbody>${rows.map(n=>`<tr><td class="n">${esc(n)}</td>${cols.length?cols.map(c=>`<td${c.sh?' class="sh"':""}></td>`).join(""):"<td></td>"}<td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
+  <p class="key">Learn: ✓ when you've seen it. Shaded columns (activities and extension): ✓ done, E excused; record-only columns don't affect the score. Revise: ✓ = done, NY = not yet. Quiz and Retake: raw score 0–4. Ready: fixed their quiz and passed the retake ticket. One retake.</p>`;
+  $("pmsg").textContent="";}
+$("holeBtn").addEventListener("click",()=>{holes=!holes;renderPrint();});
+$("backT").addEventListener("click",()=>{view="teacher";render();});
+$("doPrint").addEventListener("click",()=>{try{window.print();}catch(_){$("pmsg").textContent="Printing was blocked. Try Ctrl+P.";}});
+
+/* ───────── setup ───────── */
+const TYPES={notes:["Notes","var(--learnB)","var(--learnT)"],canvas:["Assignment","var(--learnB)","var(--learnT)"],activity:["Activity","#f1ece6","#5f564e"],extension:["Extension","#f1ece6","#5f564e"],quiz:["Quiz","var(--asB)","var(--asT)"]};
+const mkSpreads=(st,n)=>Array.from({length:n},(_,k)=>({p:`${st+2*k}–${st+2*k+1}`,link:""}));
+const notesName=(st,n)=>`Notes pp. ${st}–${st+2*n-1}`;
+const goodLink=u=>/^https?:\/\//i.test(u)?u:"";
+let draft=[{t:"canvas",n:"",l:"",d:""}];
+let setObj=null;
+function renderDraft(flag){const k=setObj;$("draft").innerHTML=draft.map((r,i)=>{const t=TYPES[r.t];if(r.t==="notes")return`<div class="drow"><button class="tbtn" data-r="${i}" style="background:${t[1]};color:${t[2]}">${t[0]}</button><div class="nsp"><label>First page<input type="number" min="1" data-r="${i}" data-f="st" value="${esc(r.st||"")}" class="${flag&&!(+r.st>0)?"bad":""}"></label><label>Spreads<input type="number" min="1" max="12" data-r="${i}" data-f="sc" value="${esc(r.sc||"")}" class="${flag&&!(+r.sc>0)?"bad":""}"></label></div><span class="nprev">${+r.st>0&&+r.sc>0?esc(notesName(+r.st,+r.sc))+" · links per spread after adding":"Links go on each spread after adding"}</span><input type="date" data-r="${i}" data-f="d" value="${esc(r.d)}" aria-label="Due"><button class="del rdel" data-r="${i}" aria-label="Remove row">×</button></div>`;
+  const isQ=r.t==="quiz";return`<div class="drow"><button class="tbtn" data-r="${i}" style="background:${t[1]};color:${t[2]}">${t[0]}</button><input data-r="${i}" data-f="n" value="${esc(r.n)}" placeholder="${r.t==="activity"?"Escape room":isQ?k+" Quiz":k+" Skill Builder"}" aria-label="Name" class="${flag&&!r.n.trim()&&(r.l||r.d)?"bad":""}"><input data-r="${i}" data-f="l" value="${esc(r.l)}" placeholder="https://..." aria-label="Link">${isQ?`<span class="nprev">Date on Pacing tab</span>`:`<input type="date" data-r="${i}" data-f="d" value="${esc(r.d)}" aria-label="Due">`}<button class="del rdel" data-r="${i}" aria-label="Remove row">×</button></div>`;}).join("");}
+function renderSetup(){
+  const ks=objWithItems();if(!setObj||!SC[setObj])setObj=obj||ks[0]||currentObj(groupOf(curP))||(SCALES[0]&&SCALES[0].k);
+  const chips=[...new Set(ks.concat([setObj]))].sort(cmpK);
+  $("setPick").innerHTML='<span>Objective</span>'+chips.map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===setObj}">${k} ${esc(nameOf(k))}</button>`).join("")+
+    `<label class="up" style="margin-left:6px">or pick <select id="setAny" style="height:36px;border:2px solid var(--line);border-radius:10px;margin-left:6px"><option value="">another objective…</option>${SCALES.filter(x=>!chips.includes(x.k)).map(x=>`<option value="${x.k}">${x.k} ${esc(x.n)}</option>`).join("")}</select></label><button class="chip" id="newObjBtn">+ New objective</button>`;
+  const k=setObj;$("aTitle").textContent=`${k} ${nameOf(k)}`;
+  const its=itemsOf(k);
+  const row=it=>{const t=TYPES[it.type]||TYPES.canvas;
+    return`<div class="arow"><span class="tag" style="background:${t[1]};color:${t[2]}">${t[0]}</span><span>${esc(it.name)}${it.type==="activity"?` <span class="k" style="font-size:12px">· ${it.counts?"counts":"record only"}</span>`:""}${!it.spreads?`<div class="ilink"><input data-link="${it.id}" value="${esc(it.link)}" placeholder="Link (optional)" aria-label="Link for ${esc(it.name)}">${it.type!=="quiz"?`<input type="date" data-due="${it.id}" value="${esc(it.due)}" aria-label="Due date for ${esc(it.name)}">`:""}</div>`:""}</span><span class="dd" style="font-size:13px;color:var(--mute);white-space:nowrap">${it.type==="quiz"?(quizDate(k,groupOf(curP))?esc(fmtD(quizDate(k,groupOf(curP)))):"date on Pacing"):(it.spreads&&it.due?"Due "+esc(fmtD(it.due)):"")}</span><button class="del" data-del="${it.id}" aria-label="Remove ${esc(it.name)}">×</button></div>`+
+    (it.spreads?`<div class="sps">${it.spreads.map((x,j)=>`<label>Pages ${esc(x.p)}<input data-spn="${it.id}" data-j="${j}" value="${esc(x.link)}" placeholder="Canvas page link"></label>`).join("")}</div>`:"");};
+  $("aList").innerHTML=its.length?its.map(row).join(""):`<p class="k">No assignments yet. Add them on the right.</p>`;
+  renderDraft();}
+const vS=$("vSetup");
+vS.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.o){setObj=b.dataset.o;draft=[{t:"canvas",n:"",l:"",d:""}];renderSetup();return;}
+  if(b.id==="newObjBtn"){$("newObj").classList.toggle("on");return;}
+  if(b.dataset.del){const it=ITEMS.find(i=>i.id===b.dataset.del);if(!confirm(`Remove "${it.name}" from ${setObj}? Checkmarks already recorded for it will stop showing.`))return;
+    ITEMS=ITEMS.filter(i=>i.id!==it.id);renderSetup();busy(call("apiDeleteItem",it.id)).then(v=>{ITEMS=v;renderSetup();});return;}
+  if(b.id==="fillStd"){const k=setObj;draft=[{t:"notes",n:"",st:"",sc:"3",l:"",d:""},{t:"canvas",n:`${k} Skill Builder`,l:"",d:""},{t:"canvas",n:`${k} Core`,l:"",d:""},{t:"extension",n:`${k} Extension`,l:"",d:""},{t:"quiz",n:`${k} Quiz`,l:"",d:""}];renderDraft();return;}
+  if(b.id==="addRow"){draft.push({t:"canvas",n:"",l:"",d:""});renderDraft();vS.querySelector(`#draft .drow:last-child input`).focus();return;}
+  if(b.classList.contains("tbtn")){const r=draft[+b.dataset.r],ord=["notes","canvas","activity","extension","quiz"];r.t=ord[(ord.indexOf(r.t)+1)%5];renderDraft();return;}
+  if(b.classList.contains("rdel")){draft.splice(+b.dataset.r,1);if(!draft.length)draft=[{t:"canvas",n:"",l:"",d:""}];renderDraft();return;}
+  if(b.id==="draftAdd"){const m=$("draftMsg");let bad=false;
+    draft.forEach(r=>{if(r.t==="notes"){if((r.st||r.d)&&!(+r.st>0&&+r.sc>0))bad=true;}else if(!r.n.trim()&&(r.l||r.d))bad=true;});
+    if(bad){renderDraft(true);m.textContent="Notes rows need a first page and a number of spreads. Other rows with a link or date need a name.";m.style.color="#a33";return;}
+    const rows=draft.filter(r=>r.t==="notes"?(+r.st>0&&+r.sc>0):r.n.trim());if(!rows.length){m.textContent="Fill in at least one row first.";m.style.color="#a33";return;}
+    const list=rows.map(r=>r.t==="notes"?{type:"notes",name:notesName(+r.st,+r.sc),link:"",due:r.d,spreads:mkSpreads(+r.st,+r.sc)}:{type:r.t,name:r.n.trim(),link:goodLink(r.l.trim()),due:r.t==="quiz"?"":r.d});
+    b.disabled=true;m.textContent="Adding…";m.style.color="var(--mute)";
+    busy(call("apiAddItems",setObj,list)).then(v=>{ITEMS=v;draft=[{t:"canvas",n:"",l:"",d:""}];obj=obj||setObj;b.disabled=false;renderSetup();const mm=$("draftMsg");mm.textContent=`Added ${list.length}.`;mm.style.color="var(--ok)";}).catch(()=>{b.disabled=false;m.textContent="";});return;}
+  if(b.id==="noAdd"){const num=$("noNum").value.trim(),nm=$("noName").value.trim(),m=$("noMsg");
+    if(!/^\d+\.\d+$/.test(num)||!nm){m.textContent="Enter a number like 4.3 and a name.";m.style.color="#a33";return;}
+    if(SC[num]){m.textContent=`${num} already exists. Pick it from the list.`;m.style.color="#a33";return;}
+    b.disabled=true;busy(call("apiCreateObjective",num,nm)).then(v=>{SCALES=v.sort((a,c)=>cmpK(a.k,c.k));reSC();setObj=num;b.disabled=false;$("newObj").classList.remove("on");renderSetup();}).catch(e=>{b.disabled=false;m.textContent=errMsg(e);m.style.color="#a33";});}
+});
+vS.addEventListener("change",e=>{const x=e.target;
+  if(x.id==="setAny"&&x.value){setObj=x.value;draft=[{t:"canvas",n:"",l:"",d:""}];renderSetup();return;}
+  if(x.dataset.spn!==undefined){const it=ITEMS.find(i=>i.id===x.dataset.spn),sp=it.spreads.map(s=>({...s}));sp[+x.dataset.j].link=goodLink(x.value.trim());if(x.value.trim()&&!sp[+x.dataset.j].link){toast("Links need to start with https://");return;}it.spreads=sp;busy(call("apiUpdateItem",it.id,{spreads:sp})).then(v=>{ITEMS=v;});return;}
+  if(x.dataset.link!==undefined){const it=ITEMS.find(i=>i.id===x.dataset.link),l=goodLink(x.value.trim());if(x.value.trim()&&!l){toast("Links need to start with https://");return;}it.link=l;busy(call("apiUpdateItem",it.id,{link:l})).then(v=>{ITEMS=v;});return;}
+  if(x.dataset.due!==undefined){const it=ITEMS.find(i=>i.id===x.dataset.due);it.due=x.value;busy(call("apiUpdateItem",it.id,{due:x.value})).then(v=>{ITEMS=v;});}});
+vS.addEventListener("input",e=>{const x=e.target;if(x.dataset.f===undefined||x.dataset.r===undefined)return;draft[+x.dataset.r][x.dataset.f]=x.value;x.classList.remove("bad");if(x.dataset.f==="st"||x.dataset.f==="sc"){const r=draft[+x.dataset.r],pv=x.closest(".drow").querySelector(".nprev");if(pv)pv.textContent=+r.st>0&&+r.sc>0?notesName(+r.st,+r.sc)+" · links per spread after adding":"Links go on each spread after adding";}$("draftMsg").textContent="";});
+
+/* ───────── pacing ───────── */
+let showAllPace=false,pg=groupOf(curP),pt=curTerm(pg).id;
+function closeCell(k,tm){const q=quizDate(k,pg);if(!q)return`<span style="color:var(--mute)">set a quiz date</span>`;const c=addSchoolDays(q,RETAKE),late=tm.end&&c>tm.end;
+  return`<b>${esc(fmtD(c))}</b>${late?`<div class="lt">after ${esc(tm.name)} ends</div>`:""}`;}
+function renderPace(){const G=GROUPS[pg]||{label:pg,terms:[]};if(!G.terms.length){$("pace").innerHTML=`<p class="k">No terms set up for this class. Add them on the Terms tab of the data Sheet.</p>`;return;}
+  const tm=G.terms.find(t=>t.id===pt)||G.terms[0],sel=assessList(pg,tm.id),tsem=tm.sem||1;
+  const list=SCALES.filter(x=>showAllPace||x.sem===tsem);const semLab=v=>v===1?"Semester 1":v===2?"Semester 2":"Not planned";
+  let rows="",u=0;
+  for(const x of list){if(x.unit!==u){u=x.unit;rows+=`<tr class="urow"><td colspan="7">Unit ${u}${UNITS[u]?" · "+esc(UNITS[u]):""}</td></tr>`;}
+    const n=itemsOf(x.k).filter(i=>i.type!=="quiz").length;
+    rows+=`<tr><td><input type="checkbox" class="inc" data-k="${x.k}" ${sel.includes(x.k)?"checked":""} aria-label="Count ${x.k} in ${esc(tm.name)}"></td><td class="pk">${x.k}</td><td><details class="lvd"><summary><b>${esc(x.n)}</b><span>${esc(x.std)}</span></summary>${x.ican?`<p class="ican">${esc(x.ican)}</p>`:""}<ol class="lvl">${x.lv.filter(Boolean).map((l,i)=>`<li><b>${i+1}</b> ${esc(l)}</li>`).join("")}</ol></details></td><td><input type="date" class="qdate" data-k="${x.k}" value="${esc(quizDate(x.k,pg))}" aria-label="Estimated quiz date for ${x.k}"></td><td class="pk2">${closeCell(x.k,tm)}</td><td><button class="chip semb" data-k="${x.k}">${semLab(x.sem)}</button></td><td class="pk2">${n?`${n} assignment${n===1?"":"s"}`:`<span style="color:var(--mute)">none yet</span>`}</td></tr>`;}
+  $("pace").innerHTML=`<div class="pace"><h3>Pacing</h3><p class="k">Pick the class and term, then check the objectives that count in that term's final grade.</p>
+  <div class="prow2"><span>Class</span>${Object.keys(GROUPS).map(g=>`<button class="chip pgb" data-g="${g}" aria-pressed="${g===pg}">${esc(GROUPS[g].label)}</button>`).join("")}</div>
+  <div class="prow2"><span>${pg==="sfs"?"Semester":"Term"}</span>${G.terms.map(t=>`<button class="chip ptb" data-t="${t.id}" aria-pressed="${t.id===tm.id}">${esc(t.name)}${t.id===curTerm(pg).id?" · now":""}</button>`).join("")}</div>
+  <div class="pinfo"><span>${esc(tm.covers)}</span><span>${esc(fmtD(tm.start))} – ${esc(fmtD(tm.end))}</span>${tm.gps.map(g=>`<span>${esc(g[0])} progress grades ${esc(fmtD(g[1]))}</span>`).join("")}<span><b>Final grades post ${esc(fmtD(tm.post))}</b></span></div>
+  <div class="ptools"><b>${sel.length} counting in ${esc(tm.name)}</b><button class="chip" id="checkPlanned">Check all ${semLab(tsem)} objectives</button><button class="chip" id="clearAll">Uncheck all</button><label class="up" style="margin-left:auto"><input type="checkbox" id="showAllP" ${showAllPace?"checked":""}> Show all objectives</label></div>
+  <table class="ptab"><thead><tr><th>Counts</th><th></th><th>Objective <span style="font-weight:500">(click for the scale)</span></th><th>Quiz date (est.)</th><th>Retakes close</th><th>Planned for</th><th>Setup</th></tr></thead><tbody>${rows}</tbody></table></div>`;}
+function saveCounts(list){const G=GROUPS[pg],tm=G.terms.find(t=>t.id===pt)||G.terms[0];
+  SCALES.forEach(x=>{const p=(D.pacing[pg]=D.pacing[pg]||{})[x.k]||(D.pacing[pg][x.k]={quiz:"",terms:[]});p.terms=p.terms.filter(t=>t!==tm.id);if(list.includes(x.k))p.terms.push(tm.id);});
+  renderPace();busy(call("apiSetCounts",pg,tm.id,list)).then(v=>{D.pacing=v;});}
+$("pace").addEventListener("change",e=>{const x=e.target;
+  if(x.id==="showAllP"){showAllPace=x.checked;renderPace();return;}
+  if(x.classList.contains("qdate")){const k=x.dataset.k;const p=(D.pacing[pg]=D.pacing[pg]||{})[k]||(D.pacing[pg][k]={quiz:"",terms:[]});p.quiz=x.value;renderPace();busy(call("apiSetQuizDate",pg,k,x.value)).then(v=>{D.pacing=v;});return;}
+  if(x.classList.contains("inc")){const G=GROUPS[pg],tm=G.terms.find(t=>t.id===pt)||G.terms[0];const L=assessList(pg,tm.id),k=x.dataset.k;saveCounts(x.checked?L.concat([k]):L.filter(y=>y!==k));}});
+$("pace").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g){pg=b.dataset.g;pt=curTerm(pg).id;}else if(b.dataset.t){pt=b.dataset.t;}
+  else if(b.classList.contains("semb")){const x=SC[b.dataset.k];x.sem=(x.sem+1)%3;busy(call("apiSetSem",x.k,x.sem));}
+  else if(b.id==="checkPlanned"){const G=GROUPS[pg],tm=G.terms.find(t=>t.id===pt)||G.terms[0];saveCounts(SCALES.filter(x=>x.sem===(tm.sem||1)).map(x=>x.k));return;}
+  else if(b.id==="clearAll"){if(!confirm("Uncheck every objective for this term?"))return;saveCounts([]);return;}
+  else return;renderPace();});
+
+/* ───────── roster ───────── */
+function titleCase(s){return s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])\S/g,c=>c.toUpperCase()):s;}
+function cleanName(raw,dropMI){raw=String(raw||"").trim().replace(/\s+/g," ");let last,first;
+  if(raw.includes(",")){[last,first]=raw.split(/,(.*)/s).map(x=>(x||"").trim());}else{const p=raw.split(" ");last=p.pop()||"";first=p.join(" ");}
+  let f=first.split(" ").filter(Boolean);if(dropMI&&f.length>1&&/^[A-Za-z]\.?$/.test(f[f.length-1]))f.pop();
+  return{last:titleCase(last),first:titleCase(f.join(" "))};}
+function splitRows(text){if(!text.includes("\t")&&text.includes(",")){const rows=[];let row=[],cur="",q=false;for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;else if(ch===","){row.push(cur.trim());cur="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cur.trim());if(row.some(c=>c))rows.push(row);row=[];cur="";}else cur+=ch;}
+  row.push(cur.trim());if(row.some(c=>c))rows.push(row);return rows;}
+  return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split("\t").map(c=>c.trim()));}
+function parsePaste(text){const lines=splitRows(text);
+  if(!lines.length)return{error:"Paste your roster first."};
+  if(lines.every(r=>r.length<2))return{error:"That doesn't look like it came from a spreadsheet. Open the roster file, press Ctrl+A then Ctrl+C, and paste again."};
+  const NAMES=["student name","name","student","student full name","full name"],IDS=["sis number","perm id","perm","permid","perm #","student id","sis #","id","student number","perm id #","permanent id","perm number"];
+  let hi=lines.findIndex(r=>r.some(c=>NAMES.includes(c.toLowerCase()))&&r.some(c=>IDS.includes(c.toLowerCase())));
+  let ni,pi,peri=-1,start;
+  if(hi>=0){const h=lines[hi].map(c=>c.toLowerCase());ni=h.findIndex(c=>NAMES.includes(c));pi=h.findIndex(c=>IDS.includes(c));peri=h.findIndex(c=>c==="period"||c==="per");start=hi+1;}
+  else{ni=8;pi=9;start=0;const ph=lines.findIndex(r=>/^per(iod)?$/i.test(r[3]||""));if(ph>=0){peri=3;start=ph+1;}else if(lines.filter(r=>/^\d{1,2}$/.test(r[3]||"")).length>lines.length/2)peri=3;} // printable roster: name in column I, perm ID in column J
+  const rows=[];lines.slice(start).forEach(r=>{const id=(r[pi]||"").replace(/\s/g,"");if(!r[ni]||!/^\d{3,}$/.test(id))return;rows.push({raw:r[ni],pid:id,period:peri>=0?parseInt(r[peri],10)||0:0});});
+  if(!rows.length)return{error:hi>=0?"I found the header row but no students with a perm ID under it.":"I couldn't find a Student Name / Perm ID header, and columns I and J didn't have names and perm IDs either. Copy the whole sheet, including the header row."};
+  return{rows,hasPeriod:peri>=0&&rows.some(r=>r.period),mode:hi>=0?"header":"columns I and J"+(peri===3?", period from column D":"")};}
+let impPlan=null,rEdit=null;
+function renderRoster(){
+  $("rPer").innerHTML=PERIODS.map(p=>`<option value="${p}" ${p===curP?"selected":""}>Period ${p}</option>`).join("");
+  const all=sortStu(D.students.filter(s=>s.period===curP)),act=all.filter(s=>s.status!=="Left"),left=all.filter(s=>s.status==="Left");
+  $("rTitle").textContent=`Period ${curP}`;$("rSub").textContent=`${act.length} active${left.length?` · ${left.length} left the class`:""}`;
+  const tr=s=>s.pid===rEdit?`<tr class="redit"><td colspan="4"><div class="addst"><label class="fld">Last name<input id="eLast" value="${esc(s.last||"")}"></label><label class="fld">First name<input id="eFirst" value="${esc(s.first||"")}"></label><label class="fld">Email<input id="eEmail" value="${esc(s.email||"")}" style="width:240px"></label><label class="fld">Period<select id="ePer" class="rsel" style="margin:0">${PERIODS.map(p=>`<option value="${p}" ${p===s.period?"selected":""}>Period ${p}</option>`).join("")}</select></label><button class="go" id="eSave" data-pid="${s.pid}">Save</button><button class="chip" id="eCancel">Cancel</button></div><p class="k" style="margin:4px 0 0">Perm ID ${esc(s.pid)} · leave Email blank to rebuild it from the first name and perm ID.</p><p class="msg" id="eMsg"></p></td></tr>`
+    :`<tr><td><b>${esc(s.last?s.last+", "+s.first:s.name)}</b><div class="em">${esc(s.email)}</div></td><td>${esc(s.pid)}</td><td><button class="chip edb" data-pid="${s.pid}">Edit</button> <button class="chip xtb" data-pid="${s.pid}" aria-pressed="${!!s.ext}" title="Adds ${EXT} school days to their window">Extended time</button></td><td><button class="chip stb" data-pid="${s.pid}" data-st="${s.status==="Left"?"Active":"Left"}">${s.status==="Left"?"Bring back":"Mark left"}</button></td></tr>`;
+  $("rList2").innerHTML=act.length?`<table class="rost"><thead><tr><th>Student</th><th>Perm ID</th><th></th><th></th></tr></thead><tbody>${act.map(tr).join("")}</tbody></table>`:`<p class="k">No students yet. Paste your roster on the left.</p>`;
+  if(left.length)$("rList2").innerHTML+=`<details style="margin-top:12px"><summary class="k" style="cursor:pointer">Left the class (${left.length})</summary><table class="rost"><tbody>${left.map(tr).join("")}</tbody></table></details>`;
+  $("sheetLink").innerHTML=D.sheetUrl?`All data lives in your Google Sheet: <a class="lnk" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">open the data Sheet</a>. Fix a student's email on its Roster tab if their sign-in doesn't match.`:"";}
+function previewImport(){const box=$("rPreview"),res=parsePaste($("rPaste").value);
+  if(res.error){box.innerHTML=`<p class="msg" style="color:#a33">${esc(res.error)}</p>`;impPlan=null;return;}
+  const dropMI=$("rMI").checked,target=+$("rPer").value;
+  const skipped=new Set();const list=[];
+  res.rows.forEach(r=>{const p=res.hasPeriod?r.period:target;if(!PERIODS.includes(p)){skipped.add(p);return;}const n=cleanName(r.raw,dropMI);list.push({pid:r.pid,first:n.first,last:n.last,period:p});});
+  const norm=s=>String(s).replace(/^0+(?=.)/,"");const byId={};D.students.forEach(s=>byId[s.pid]=s);
+  const periods=[...new Set(list.map(r=>r.period))].sort((a,b)=>a-b);
+  const add=[],ren=[],mov=[],back=[];const seen=new Set();
+  list.forEach(r=>{const id=norm(r.pid);seen.add(id);const s=byId[id];if(!s){add.push(r);return;}
+    if(s.status==="Left")back.push(r);if(s.period!==r.period)mov.push({...r,from:s.period});if(s.first!==r.first||s.last!==r.last)ren.push({...r,old:s.last+", "+s.first});});
+  const miss=D.students.filter(s=>periods.includes(s.period)&&s.status!=="Left"&&!seen.has(s.pid));
+  impPlan={list,periods};
+  const col=(t,arr,f)=>`<div class="pv"><b>${t} · ${arr.length}</b>${arr.length?`<ul>${arr.slice(0,60).map(f).join("")}</ul>`:""}</div>`;
+  box.innerHTML=`<p class="k" style="margin-top:12px">Read ${res.rows.length} students (${esc(res.mode)})${res.hasPeriod?`, using the Period column: ${periods.map(p=>"Period "+p).join(", ")}`:` into Period ${target}`}.${skipped.size?` Skipped period ${[...skipped].join(", ")} (not set up here).`:""}</p>
+  <div class="prev">${col("New",add,r=>`<li>${esc(r.last)}, ${esc(r.first)} · P${r.period}</li>`)}${col("Name updates",ren,r=>`<li>${esc(r.old)} → ${esc(r.last)}, ${esc(r.first)}</li>`)}${col("Period changes",mov,r=>`<li>${esc(r.last)}, ${esc(r.first)} · P${r.from} → P${r.period}</li>`)}${col("Coming back",back,r=>`<li>${esc(r.last)}, ${esc(r.first)}</li>`)}${col("Not in this file",miss,s=>`<li>${esc(s.last)}, ${esc(s.first)} · P${s.period}</li>`)}</div>
+  ${miss.length?(()=>{const base=D.students.filter(s=>periods.includes(s.period)&&s.status!=="Left").length,many=miss.length>Math.max(3,base*0.3);
+    return`${many?`<p class="note">${miss.length} of your ${base} current students aren't in this file. If this isn't your whole roster, leave the box below unchecked.</p>`:""}<label class="up"><input type="checkbox" id="rLeft" ${many?"":"checked"}> Mark the ${miss.length} not in this file as "left the class" (their scores stay)</label>`;})():""}
+  <button class="go" id="rDo" style="margin-top:8px">Import ${list.length} students</button>`;}
+$("vRoster").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="rPrev"){previewImport();return;}
+  if(b.id==="rDo"&&impPlan){const lb=$("rLeft");b.disabled=true;b.textContent="Importing…";
+    busy(call("apiImportRoster",impPlan.list,{markLeft:!!(lb&&lb.checked),periods:impPlan.periods})).then(r=>{D.students=r.students;setPeriod(curP);if(!who&&STU[0])who=STU[0].pid;impPlan=null;$("rPaste").value="";
+      $("rPreview").innerHTML=`<p class="msg" style="color:var(--ok)">Done: ${r.added} added, ${r.updated} updated${r.left?`, ${r.left} marked left`:""}.</p>`;renderRoster();}).catch(()=>{b.disabled=false;b.textContent="Try again";});return;}
+  if(b.classList.contains("edb")){rEdit=b.dataset.pid;renderRoster();const f=$("eLast");if(f)f.focus();return;}
+  if(b.id==="eCancel"){rEdit=null;renderRoster();return;}
+  if(b.id==="eSave"){const m=$("eMsg"),f={last:$("eLast").value.trim(),first:$("eFirst").value.trim(),email:$("eEmail").value.trim(),period:+$("ePer").value};
+    if(!f.last||!f.first){m.textContent="Enter a first and last name.";m.style.color="#a33";return;}
+    b.disabled=true;busy(call("apiUpdateStudent",b.dataset.pid,f)).then(v=>{D.students=v;rEdit=null;setPeriod(curP);renderRoster();}).catch(err=>{b.disabled=false;m.textContent=(err&&err.message)||"Couldn't save.";m.style.color="#a33";});return;}
+  if(b.classList.contains("xtb")){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);busy(call("apiSetExt",b.dataset.pid,on)).then(v=>{D.students=v;setPeriod(curP);renderRoster();});return;}
+  if(b.classList.contains("stb")){b.disabled=true;busy(call("apiSetStatus",b.dataset.pid,b.dataset.st)).then(v=>{D.students=v;setPeriod(curP);renderRoster();}).catch(()=>{b.disabled=false;});return;}
+  if(b.id==="aAdd"){const last=$("aLast").value.trim(),first=$("aFirst").value.trim(),pid=$("aPid").value.trim(),m=$("aMsg");
+    if(!last||!first||!/^\d{3,}$/.test(pid)){m.textContent="Enter a last name, first name, and perm ID.";m.style.color="#a33";return;}
+    b.disabled=true;busy(call("apiImportRoster",[{pid,first,last,period:curP}],{markLeft:false})).then(r=>{D.students=r.students;setPeriod(curP);b.disabled=false;["aLast","aFirst","aPid"].forEach(i=>$(i).value="");m.textContent=r.added?"Added.":"Updated.";m.style.color="var(--ok)";renderRoster();}).catch(()=>{b.disabled=false;});}});
+$("rPaste").addEventListener("input",()=>{$("rPreview").innerHTML="";impPlan=null;});
+$("rFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("rPaste").value=t;previewImport();e.target.value="";});});
+
+/* ───────── board (projector, no student data) ───────── */
+function renderBoard(){
+  const t=$("bTitle"),sub=$("bSub"),body=$("bBody"),g=groupOf(curP),now=currentObj(g);
+  $("flexBtn").setAttribute("aria-pressed",flex);
+  const dc=n=>n<=3?"background:var(--warnB);color:var(--warn)":"background:var(--okB);color:var(--ok)";
+  const due=now?itemsOf(now).filter(i=>i.type!=="quiz"&&i.type!=="extension"):[];
+  const open=objChoices(g).filter(k=>k!==now&&quizDate(k,g)&&quizDate(k,g)<TODAY&&closesOf(k,g)>=TODAY).sort((a,b)=>closesOf(a,g).localeCompare(closesOf(b,g)));
+  const need=["Learn work","Revise","Retakes"];
+  if(flex){t.textContent="Catch-up day";sub.textContent="Work on anything still open. Start with whatever closes first.";
+    body.innerHTML=`<div class="flexlist">`+open.map(k=>`<div class="fx"><b>${k} ${esc(nameOf(k))}</b><span class="days">Closes ${esc(fmtS(closesOf(k,g)))} · ${schoolDaysLeft(TODAY,closesOf(k,g))} school days</span><ul>${need.map(n=>`<li>${n}</li>`).join("")}</ul></div>`).join("")+
+      (now?`<div class="fx" style="background:var(--learnB)"><b style="color:var(--learnT)">${now} ${esc(nameOf(now))}</b><span class="days" style="color:var(--learnT)">Current objective</span><ul>${due.map(d=>`<li>${esc(d.name)}${d.due?" · due "+esc(fmtD(d.due)):""}</li>`).join("")}</ul></div>`:"")+`</div>`;return;}
+  if(!now){t.textContent="Algebra 3/4";sub.textContent=`Period ${curP}`;body.innerHTML=`<div class="empty"><p>Nothing set up yet.</p></div>`;return;}
+  t.textContent=`${now} ${nameOf(now)}`;sub.textContent=`Period ${curP}`;
+  const qd=quizDate(now,g);
+  body.innerHTML=`<div class="bgrid"><section class="bcard"><h3>What's due</h3><p class="k">Learn work for ${now}</p>`+
+    (due.length?due.map(d=>`<div class="due"><span>${esc(d.name)}</span><span class="when">${d.due?esc(fmtD(d.due)):(qd?esc(fmtD(qd)):"–")}</span></div>`).join(""):`<p class="k">No assignments posted yet.</p>`)+
+    (qd?`<div class="due quiz"><span>${now} Quiz</span><span class="when">${esc(fmtD(qd))}</span></div>`:"")+`<div class="up2">Skill Builder and Core go on Canvas. Check that yours uploaded.</div></section>`+
+    `<section class="bcard"><h3>Closing soon</h3><p class="k">Last day for work and retakes</p>`+
+    (open.length?open.map(k=>{const c=closesOf(k,g),n=schoolDaysLeft(TODAY,c);return`<div class="cl"><b>${k} ${esc(nameOf(k))}</b><span>Closes ${esc(fmtD(c))}</span><br><span class="days" style="${dc(n)}">${n} school day${n===1?"":"s"} left</span></div>`;}).join(""):`<p class="k">Nothing closing right now.</p>`)+`</section></div>`;}
+$("flexBtn").addEventListener("click",()=>{flex=!flex;renderBoard();});
+
+/* ───────── shell ───────── */
+function renderPerBar(){$("perBar").innerHTML=`<b>Period</b>${PERIODS.map(p=>`<button class="chip perb" data-p="${p}" aria-pressed="${p===curP}">${p}</button>`).join("")}`;
+  $("subl").textContent=`${curTerm(groupOf(curP)).name||""}${curTerm(groupOf(curP)).name?" · ":""}${fmtD(TODAY)}`;}
+$("perBar").addEventListener("click",e=>{const b=e.target.closest(".perb");if(!b)return;setPeriod(+b.dataset.p);who=STU[0]&&STU[0].pid;openStu=null;selStu=null;sObj=null;pg=groupOf(curP);pt=curTerm(pg).id;render();});
+const VIEWS={student:"vStudent",teacher:"vTeacher",stats:"vStats",refl:"vRefl",pace:"vPace",setup:"vSetup",roster:"vRoster",board:"vBoard",print:"vPrint"};
+function render(){if(isT)renderPerBar();
+  for(const v in VIEWS)$(VIEWS[v]).hidden=v!==view;
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(view==="print"?"teacher":view)));
+  ({student:renderStudent,teacher:renderTeacher,stats:renderStats,refl:renderRefl,pace:renderPace,setup:renderSetup,roster:renderRoster,board:renderBoard,print:renderPrint})[view]();}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;if(view==="student")who=STU.find(s=>s.pid===who)?who:(STU[0]&&STU[0].pid);render();}});
+render();
+}
+}
+
+</script>
+</body>
+</html>
