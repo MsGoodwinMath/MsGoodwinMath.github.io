@@ -234,7 +234,7 @@
     <div class="cycle">
       <button type="button" class="phase" data-phase="learn" aria-expanded="true" aria-controls="phaseDetail" style="--pc:var(--u1);--pbg:var(--u1bg)">
         <span class="top"><span class="num">1</span><span class="name">Learn</span></span>
-        <span class="what">Notes, vocabulary, Skill Builder, Core</span>
+        <span class="what">Notes, vocabulary, activities, practice</span>
         <span class="more">Unlocks a score up to <strong>1</strong></span>
       </button>
       <div class="arrow" aria-hidden="true">→</div>
@@ -424,13 +424,12 @@
   /* ---------- learning cycle ---------- */
   var PHASES = {
     learn: { title: 'Part 1: Learn', body:
-      '<p>Do the work for the objective. Check each item off in your tracker as you finish it.</p><div class="items">' +
-      '<div class="item"><span class="lab">Notes pages in your notebook</span><span class="lvl">Every level</span></div>' +
-      '<div class="item"><span class="lab">Vocabulary rows for the objective</span><span class="lvl">Every level</span></div>' +
-      '<div class="item"><span class="lab">Skill Builder</span><span class="lvl">Levels 1–2</span></div>' +
-      '<div class="item"><span class="lab">Core</span><span class="lvl">Level 3</span></div>' +
-      '<div class="item"><span class="lab">Extension <span class="muted">(optional)</span></span><span class="lvl">Level 4</span></div>' +
-      '</div><p class="small" style="margin:4px 0 0"><strong>Due:</strong> your Assignment Check (all of your Learn work) is due on quiz day.</p>' },
+      '<p>The Learn part of the cycle typically includes:</p><div class="items">' +
+      '<div class="item"><span class="lab"><strong>Notes</strong> in your interactive notebook</span></div>' +
+      '<div class="item"><span class="lab"><strong>Vocabulary</strong> for the objective</span></div>' +
+      '<div class="item"><span class="lab"><strong>In-class activities</strong></span></div>' +
+      '<div class="item"><span class="lab"><strong>Take-home practice</strong></span></div>' +
+      '</div><p class="small" style="margin:4px 0 0">Check items off in your tracker as you finish them. Your Assignment Check (all of your Learn work) is due on quiz day.</p>' },
     revise: { title: 'Part 2: Revise', body:
       '<p>Go back through your own work and do <strong>2 of these 3</strong>:</p>' +
       '<div class="grid g3">' +
