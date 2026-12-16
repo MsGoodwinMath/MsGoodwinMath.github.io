@@ -12,6 +12,7 @@
     { group: 'Class', label: 'Lessons',         href: '/lessons/',            note: 'Lesson videos' },
     { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Apps Script checklist' },
     { group: 'Class', label: 'Syllabus',        href: '/syllabus/',           note: 'Course syllabus with live dates' },
+    { group: 'Class', label: 'Learning outcomes', href: '/scales/',          note: 'Proficiency scales for every objective' },
     { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Add lessons and notebook pages' },
     { group: 'Teacher', label: 'Pacing',        href: '/teacher/?tab=pacing', note: 'Spring 2027 pacing guide' },
     { group: 'Teacher', label: 'Record a lesson', href: '/teacher/record.html', note: 'Screen and voice recorder' },

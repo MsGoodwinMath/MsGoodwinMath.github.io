@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Algebra 3/4 Learning Outcomes · Ms. Goodwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light only;
+    --ink: #1f2433; --muted: #5b6275; --line: #e3e6ef; --bg: #fbf9f4; --card: #fff;
+    --u1: #3a67c9; --u1bg: #e6efff; --u2: #2b8a4b; --u2bg: #e3f5e7;
+    --u3: #8a4fc0; --u3bg: #f1e8fb; --u4: #c0621b; --u4bg: #ffeedd;
+    --u5: #2f7f86; --u5bg: #e0f3f4; --u6: #a2416b; --u6bg: #fbe6ef;
+    --s4: #cdeed6; --s3: #d9e7ff; --s2: #fff0bf; --s1: #ffdcc7;
+    --focus: #2d5bd7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Quicksand', system-ui, sans-serif; font-weight: 600; line-height: 1.5; }
+  h1, h2, h3, .ls { font-family: 'League Spartan', system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 18px clamp(12px, 2.5vw, 32px) 48px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--u1); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  p { margin: 0 0 10px; }
+
+  .head { border-radius: 22px; padding: 20px 22px; border-left: 10px solid var(--u1); background: var(--u1bg); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .head h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; }
+  .head .sub { margin-top: 6px; font-size: 16px; color: var(--muted); max-width: 760px; }
+  .headR { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+  .lbl { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 9px 14px; font-family: 'League Spartan', system-ui, sans-serif; font-weight: 700; font-size: 17px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+
+  .unit { margin: 0 0 24px; }
+  .unit > h2 { margin: 0 0 10px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+  .unit > h2::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--uc); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+
+  .obj { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .obj .top { background: var(--ubg); border-left: 10px solid var(--uc); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+  .obj .num { font-family: 'League Spartan', system-ui, sans-serif; font-size: 34px; font-weight: 800; line-height: 1; color: var(--uc); min-width: 56px; }
+  .obj h3 { margin: 0; font-size: 20px; line-height: 1.2; }
+  .obj .ican { margin: 4px 0 0; font-size: 15px; }
+  .obj .std { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--muted); background: #fff; border-radius: 99px; padding: 1px 8px; }
+  .lv { list-style: none; margin: 0; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .lv li { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; margin: 0; }
+  .lv .chip { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; font-weight: 800; }
+  .lv .t { padding-top: 2px; }
+  .lv .t small { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .note { font-size: 14px; color: var(--muted); }
+  .loading { color: var(--muted); font-style: italic; }
+
+  @media print {
+    html, body { background: #fff; }
+    .headR { display: none !important; }
+    .obj { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="lbl">Algebra 3/4 · Ms. Goodwin</div>
+      <h1>Learning Outcomes</h1>
+      <div class="sub">Each objective is scored 1–4 using its proficiency scale. Here's what each level looks like.</div>
+    </div>
+    <div class="headR">
+      <div>
+        <div class="lbl">Your class</div>
+        <div class="seg" role="group" aria-label="Your class">
+          <button type="button" data-class="p34" aria-pressed="true">Periods 3 &amp; 4</button>
+          <button type="button" data-class="p1" aria-pressed="false">Period 1</button>
+        </div>
+      </div>
+      <div>
+        <div class="lbl" id="termLbl">Term</div>
+        <div class="seg" role="group" aria-label="Term" id="termSeg"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="list"><p class="loading">Loading…</p></div>
+  <p class="note" id="foot"></p>
+</div>
+
+<script src="/vendor/firebase-app-compat.js"></script>
+<script src="/vendor/firebase-database-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var q = new URLSearchParams(location.search);
+
+  function P(d) { var a = d.split('-'); return new Date(+a[0], a[1] - 1, +a[2]); }
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var TODAY = iso(new Date());
+
+  var CLASSES = { p34: { keys: ['t3', 't4'] }, p1: { keys: ['sfs'] } };
+  var TERMS = { t3: 'Term 3', t4: 'Term 4', sfs: 'Semester 2' };
+  var cls = q.get('class') || store.get('syl-class') || 'p34'; if (!CLASSES[cls]) cls = 'p34';
+  var term = q.get('term');   /* a pacing key, or 'all' */
+  var D = null, S = null, CFG = null, db = null;
+
+  /* ---------- data: pacing (live, else seed), scales, unit names ---------- */
+  try { if (window.firebase && window.NB_FIREBASE_CONFIG && !/PASTE/.test(NB_FIREBASE_CONFIG.apiKey)) { firebase.initializeApp(NB_FIREBASE_CONFIG); db = firebase.database(); } } catch (e) { db = null; }
+  function fetchJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function live() {
+    if (!db) return Promise.resolve(null);
+    var get = db.ref('content/pacing').once('value').then(function (s) { return s.val(); }, function () { return null; });
+    return Promise.race([get, new Promise(function (r) { setTimeout(function () { r(null); }, 6000); })]);
+  }
+  Promise.all([
+    live().then(function (v) { return v && v.classes ? v : fetchJSON('/teacher/pacing-seed.json'); }).catch(function () { return null; }),
+    fetchJSON('/teacher/pacing-scales.json').catch(function () { return null; }),
+    fetchJSON('/notebook-config.json').catch(function () { return null; })
+  ]).then(function (r) { D = r[0]; S = r[1]; CFG = r[2]; setClass(cls, true); });
+
+  function classKeys() { return D && D.classes ? CLASSES[cls].keys.filter(function (k) { return D.classes[k]; }) : []; }
+  function firstDay(k) { var rows = D.classes[k].rows || []; return rows.length ? rows[0].d : ''; }
+  function currentTerm() { var keys = classKeys(), pick = keys[0]; keys.forEach(function (k) { if (TODAY >= firstDay(k)) pick = k; }); return pick; }
+  function objsIn(k) {
+    var out = [];
+    (D.classes[k].rows || []).forEach(function (r) { if (r.obj && !r.off && out.indexOf(r.obj) < 0) out.push(r.obj); });
+    return out;
+  }
+  function allObjs() { return Object.keys(S || {}).filter(function (k) { return /^\d+\.\d+$/.test(k); }); }
+
+  /* ---------- pickers ---------- */
+  function setClass(c, keepTerm) {
+    cls = c; store.set('syl-class', c);
+    $$('.seg button[data-class]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-class') === c); });
+    if (!keepTerm) term = null;
+    render();
+  }
+  $$('.seg button[data-class]').forEach(function (b) { b.addEventListener('click', function () { setClass(b.getAttribute('data-class')); }); });
+
+  function renderTerms() {
+    var keys = classKeys();
+    if (term !== 'all' && (!term || keys.indexOf(term) < 0)) term = keys.length ? currentTerm() : 'all';
+    $('#termLbl').textContent = cls === 'p1' ? 'Semester' : 'Term';
+    $('#termSeg').innerHTML = keys.concat(['all']).map(function (k) {
+      return '<button type="button" data-term="' + k + '" aria-pressed="' + (k === term) + '">' + (k === 'all' ? 'All objectives' : esc(TERMS[k] || k)) + '</button>';
+    }).join('');
+    $$('#termSeg button').forEach(function (b) { b.addEventListener('click', function () { term = b.getAttribute('data-term'); render(); }); });
+  }
+
+  /* ---------- list ---------- */
+  var UC = { '1': 'u1', '2': 'u2', '3': 'u3', '4': 'u4', '5': 'u5', '6': 'u6' };
+  var LEVEL_BG = ['', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+  function unitOf(o) { return String(o).split('.')[0]; }
+  function uvars(u) { var c = UC[u] || 'u1'; return '--uc:var(--' + c + ');--ubg:var(--' + c + 'bg)'; }
+  function unitName(u) {
+    var x = CFG && (CFG.units || []).filter(function (y) { return y.id === u; })[0];
+    return x ? x.name.replace(/\s*-\s*/, ': ') : 'Unit ' + u;
+  }
+  function objName(o) {
+    if (S[o] && S[o].name) return S[o].name;
+    var x = CFG && (CFG.objectives || []).filter(function (y) { return y.id === o; })[0];
+    return x ? x.name : '';
+  }
+
+  function render() {
+    var box = $('#list');
+    if (!S) { box.innerHTML = '<p>The scales couldn\'t load. Refresh the page, or ask Ms. Goodwin.</p>'; return; }
+    renderTerms();
+    var objs = term === 'all' ? allObjs() : objsIn(term);
+    objs = objs.filter(function (o) { return S[o]; });
+    var units = {}, order = [];
+    objs.forEach(function (o) { var u = unitOf(o); if (!units[u]) { units[u] = []; order.push(u); } units[u].push(o); });
+    order.sort();
+    box.innerHTML = order.map(function (u) {
+      return '<section class="unit" style="' + uvars(u) + '"><h2>' + esc(unitName(u)) + '</h2><div class="grid">' +
+        units[u].map(function (o) {
+          var s = S[o];
+          return '<article class="obj" style="' + uvars(u) + '" id="obj-' + esc(o.replace('.', '-')) + '">' +
+            '<div class="top"><div class="num">' + esc(o) + '</div><div>' +
+            '<h3>' + esc(objName(o)) + '</h3>' +
+            (s.ican ? '<p class="ican">' + esc(s.ican) + '</p>' : '') +
+            (s.std ? '<span class="std">Standard ' + esc(s.std) + '</span>' : '') +
+            '</div></div><ol class="lv">' +
+            (s.levels || []).map(function (t, i) {
+              return '<li><span class="chip" style="background:' + LEVEL_BG[i + 1] + '" aria-hidden="true">' + (i + 1) + '</span><span class="t"><small>Level ' + (i + 1) + '</small>' + esc(t) + '</span></li>';
+            }).join('') + '</ol></article>';
+        }).join('') + '</div></section>';
+    }).join('') || '<p>No objectives for this term yet.</p>';
+    $('#foot').textContent = term === 'all' ? 'Showing every objective in the course scales, including ones your class may not cover this year.' : '';
+  }
+})();
+</script>
+<script>if (window.top === window.self) { var s = document.createElement('script'); s.src = '/teacher-bar.js'; document.body.appendChild(s); }</script>
+</body>
+</html>
