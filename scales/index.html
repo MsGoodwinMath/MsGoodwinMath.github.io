@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
   :root {
     color-scheme: light only;
@@ -37,22 +39,34 @@
   .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 
-  .unit { margin: 0 0 24px; }
-  .unit > h2 { margin: 0 0 10px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
-  .unit > h2::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--uc); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
-
-  .obj { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-  .obj .top { background: var(--ubg); border-left: 10px solid var(--uc); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
-  .obj .num { font-family: 'League Spartan', system-ui, sans-serif; font-size: 34px; font-weight: 800; line-height: 1; color: var(--uc); min-width: 56px; }
-  .obj h3 { margin: 0; font-size: 20px; line-height: 1.2; }
-  .obj .ican { margin: 4px 0 0; font-size: 15px; }
-  .obj .std { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--muted); background: #fff; border-radius: 99px; padding: 1px 8px; }
-  .lv { list-style: none; margin: 0; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
-  .lv li { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; margin: 0; }
-  .lv .chip { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-family: 'League Spartan', system-ui, sans-serif; font-size: 22px; font-weight: 800; }
-  .lv .t { padding-top: 2px; }
-  .lv .t small { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .unit { margin: 0 0 30px; }
+  .uhead { border-radius: 18px; background: var(--ubg); border-left: 10px solid var(--uc); padding: 14px 18px; margin: 0 0 14px; }
+  .uhead h2 { margin: 0 0 4px; font-size: 24px; }
+  .uhead p { margin: 0; font-size: 15px; }
+  .uhead .pre { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .obj { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; margin: 0 0 16px; }
+  .obj .top { display: flex; gap: 14px; align-items: center; padding: 12px 16px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
+  .obj .num { font-family: 'League Spartan', system-ui, sans-serif; font-size: 34px; font-weight: 800; line-height: 1; color: var(--uc); }
+  .obj h3 { margin: 0; font-size: 21px; line-height: 1.2; flex: 1 1 300px; }
+  .obj .std { font-size: 12px; color: var(--muted); background: var(--bg); border: 2px solid var(--line); border-radius: 99px; padding: 1px 10px; white-space: nowrap; }
+  .levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .levels { grid-template-columns: 1fr; } }
+  .lvl { padding: 12px 14px 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .lvl:first-child { border-left: 0; }
+  @media (max-width: 900px) { .lvl { border-top: 2px solid var(--line); } .lvl:nth-child(odd) { border-left: 0; } .lvl:nth-child(-n+2) { border-top: 0; } }
+  @media (max-width: 560px) { .lvl { border-left: 0; border-top: 2px solid var(--line); } .lvl:first-child { border-top: 0; } }
+  .lh { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 6px 8px; background: var(--lc); }
+  .lh .chip { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #fff; font-family: 'League Spartan', system-ui, sans-serif; font-size: 20px; font-weight: 800; flex: none; }
+  .lh .nm { font-family: 'League Spartan', system-ui, sans-serif; font-weight: 800; font-size: 17px; line-height: 1.1; }
+  .builds { font-size: 12px; color: var(--muted); }
+  .lvl .tx { margin: 0; font-size: 15px; }
+  .lvl ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .lvl li { margin: 0 0 2px; }
+  .ex { background: var(--bg); border: 2px dashed var(--line); border-radius: 12px; padding: 8px 10px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .ex .el { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .ex .m { text-align: center; overflow-x: auto; overflow-y: hidden; font-size: 15px; }
+  .ex img { max-width: 100%; max-height: 170px; align-self: center; border-radius: 6px; background: #fff; }
   .note { font-size: 14px; color: var(--muted); }
   .loading { color: var(--muted); font-style: italic; }
 
@@ -69,7 +83,7 @@
     <div>
       <div class="lbl">Algebra 3/4 · Ms. Goodwin</div>
       <h1>Learning Outcomes</h1>
-      <div class="sub">Each objective is scored 1–4 using its proficiency scale. Here's what each level looks like.</div>
+      <div class="sub">Each objective is scored 1–4 using the district's proficiency scale. Here's what each level looks like, with examples.</div>
     </div>
     <div class="headR">
       <div>
@@ -110,7 +124,7 @@
   var TERMS = { t3: 'Term 3', t4: 'Term 4', sfs: 'Semester 2' };
   var cls = q.get('class') || store.get('syl-class') || 'p34'; if (!CLASSES[cls]) cls = 'p34';
   var term = q.get('term');   /* a pacing key, or 'all' */
-  var D = null, S = null, CFG = null, db = null;
+  var D = null, R = null, CFG = null, db = null;
 
   /* ---------- data: pacing (live, else seed), scales, unit names ---------- */
   try { if (window.firebase && window.NB_FIREBASE_CONFIG && !/PASTE/.test(NB_FIREBASE_CONFIG.apiKey)) { firebase.initializeApp(NB_FIREBASE_CONFIG); db = firebase.database(); } } catch (e) { db = null; }
@@ -122,9 +136,9 @@
   }
   Promise.all([
     live().then(function (v) { return v && v.classes ? v : fetchJSON('/teacher/pacing-seed.json'); }).catch(function () { return null; }),
-    fetchJSON('/teacher/pacing-scales.json').catch(function () { return null; }),
+    fetchJSON('rubrics.json').catch(function () { return null; }),
     fetchJSON('/notebook-config.json').catch(function () { return null; })
-  ]).then(function (r) { D = r[0]; S = r[1]; CFG = r[2]; setClass(cls, true); });
+  ]).then(function (r) { D = r[0]; R = r[1]; CFG = r[2]; setClass(cls, true); });
 
   function classKeys() { return D && D.classes ? CLASSES[cls].keys.filter(function (k) { return D.classes[k]; }) : []; }
   function firstDay(k) { var rows = D.classes[k].rows || []; return rows.length ? rows[0].d : ''; }
@@ -134,7 +148,6 @@
     (D.classes[k].rows || []).forEach(function (r) { if (r.obj && !r.off && out.indexOf(r.obj) < 0) out.push(r.obj); });
     return out;
   }
-  function allObjs() { return Object.keys(S || {}).filter(function (k) { return /^\d+\.\d+$/.test(k); }); }
 
   /* ---------- pickers ---------- */
   function setClass(c, keepTerm) {
@@ -157,44 +170,57 @@
 
   /* ---------- list ---------- */
   var UC = { '1': 'u1', '2': 'u2', '3': 'u3', '4': 'u4', '5': 'u5', '6': 'u6' };
-  var LEVEL_BG = ['', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
   function unitOf(o) { return String(o).split('.')[0]; }
   function uvars(u) { var c = UC[u] || 'u1'; return '--uc:var(--' + c + ');--ubg:var(--' + c + 'bg)'; }
   function unitName(u) {
     var x = CFG && (CFG.units || []).filter(function (y) { return y.id === u; })[0];
     return x ? x.name.replace(/\s*-\s*/, ': ') : 'Unit ' + u;
   }
-  function objName(o) {
-    if (S[o] && S[o].name) return S[o].name;
-    var x = CFG && (CFG.objectives || []).filter(function (y) { return y.id === o; })[0];
-    return x ? x.name : '';
+  var LC = ['', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+  function mathHTML(tex) {
+    try { if (window.katex) return katex.renderToString(tex, { throwOnError: false, displayMode: false }); } catch (e) {}
+    return esc(tex);
+  }
+  function exHTML(e) {
+    if (e.m) return '<div class="m">' + mathHTML(e.m) + '</div>';
+    if (e.img) return '<img src="img/' + esc(e.img) + '" alt="' + esc(e.alt || '') + '" loading="lazy">';
+    return '<div>' + esc(e.t) + '</div>';
+  }
+  function levelHTML(l, i) {
+    var names = (R.levelNames || []);
+    return '<div class="lvl"><div class="lh" style="--lc:' + LC[i + 1] + '"><span class="chip">' + (i + 1) + '</span><span class="nm">' + esc(names[i] || ('Level ' + (i + 1))) + '</span></div>' +
+      (l.builds ? '<div class="builds">Everything in Level ' + i + ', plus:</div>' : '') +
+      '<p class="tx">' + esc(l.text) + '</p>' +
+      (l.exLabel && !l.ex ? '<div class="builds">Examples (' + esc(l.exLabel.toLowerCase()) + '):</div>' : '') +
+      (l.bullets ? '<ul>' + l.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
+      (l.ex ? '<div class="ex"><span class="el">' + esc(l.exLabel || 'Examples') + '</span>' + l.ex.map(exHTML).join('') + '</div>' : '') +
+      '</div>';
   }
 
   function render() {
     var box = $('#list');
-    if (!S) { box.innerHTML = '<p>The scales couldn\'t load. Refresh the page, or ask Ms. Goodwin.</p>'; return; }
+    if (!R) { box.innerHTML = '<p>The rubrics couldn\'t load. Refresh the page, or ask Ms. Goodwin.</p>'; return; }
     renderTerms();
-    var objs = term === 'all' ? allObjs() : objsIn(term);
-    objs = objs.filter(function (o) { return S[o]; });
+    var O = R.objectives;
+    var objs = (term === 'all' || !D) ? Object.keys(O) : objsIn(term);
+    objs = objs.filter(function (o) { return O[o]; });
     var units = {}, order = [];
     objs.forEach(function (o) { var u = unitOf(o); if (!units[u]) { units[u] = []; order.push(u); } units[u].push(o); });
     order.sort();
     box.innerHTML = order.map(function (u) {
-      return '<section class="unit" style="' + uvars(u) + '"><h2>' + esc(unitName(u)) + '</h2><div class="grid">' +
+      var U = R.units[u] || {};
+      return '<section class="unit" style="' + uvars(u) + '"><div class="uhead"><h2>' + esc(unitName(u)) + '</h2>' +
+        (U.standard ? '<p><strong>Essential standard:</strong> ' + esc(U.standard) + '</p>' : '') +
+        (U.prereq ? '<p class="pre"><strong>Skills you need first:</strong> ' + esc(U.prereq) + '</p>' : '') + '</div>' +
         units[u].map(function (o) {
-          var s = S[o];
-          return '<article class="obj" style="' + uvars(u) + '" id="obj-' + esc(o.replace('.', '-')) + '">' +
-            '<div class="top"><div class="num">' + esc(o) + '</div><div>' +
-            '<h3>' + esc(objName(o)) + '</h3>' +
-            (s.ican ? '<p class="ican">' + esc(s.ican) + '</p>' : '') +
-            (s.std ? '<span class="std">Standard ' + esc(s.std) + '</span>' : '') +
-            '</div></div><ol class="lv">' +
-            (s.levels || []).map(function (t, i) {
-              return '<li><span class="chip" style="background:' + LEVEL_BG[i + 1] + '" aria-hidden="true">' + (i + 1) + '</span><span class="t"><small>Level ' + (i + 1) + '</small>' + esc(t) + '</span></li>';
-            }).join('') + '</ol></article>';
-        }).join('') + '</div></section>';
+          var x = O[o];
+          return '<article class="obj" id="obj-' + esc(o.replace('.', '-')) + '"><div class="top"><div class="num">' + esc(o) + '</div>' +
+            '<h3>' + esc(x.ican) + '</h3>' + (x.std ? '<span class="std">' + esc(x.std) + '</span>' : '') + '</div>' +
+            '<div class="levels">' + x.levels.map(levelHTML).join('') + '</div></article>';
+        }).join('') + '</section>';
     }).join('') || '<p>No objectives for this term yet.</p>';
-    $('#foot').textContent = term === 'all' ? 'Showing every objective in the course scales, including ones your class may not cover this year.' : '';
+    $('#foot').textContent = (term === 'all' ? 'Showing every objective in the district rubrics, including ones your class may not cover this year. ' : '') + 'Source: ' + (R.source || 'YUHSD Essential Standards & Rubrics') + '.';
+    if (location.hash && !render.jumped) { render.jumped = true; var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }
 })();
 </script>

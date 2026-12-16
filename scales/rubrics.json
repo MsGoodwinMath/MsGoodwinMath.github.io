@@ -1,0 +1,1193 @@
+{
+ "source": "SY27 YUHSD Essential Standards & Rubrics, Algebra 3/4",
+ "levelNames": [
+  "Beginning",
+  "Developing",
+  "Proficient",
+  "Highly Proficient"
+ ],
+ "units": {
+  "1": {
+   "standard": "Solve equations and inequalities in one variable. (A1.REI.B)",
+   "prereq": "Inverse operations, integer operations, square roots and exponents, combining like terms, distributive property, calculator use."
+  },
+  "2": {
+   "standard": "I can graph linear equations and inequalities and solve systems of equations and inequalities. (A2.F-IF.C.7)",
+   "prereq": "Coordinate plane, slope graphically and numerically, rearranging equations in standard form."
+  },
+  "3": {
+   "standard": "The learner will simplify and factor polynomial expressions in order to solve quadratic equations.",
+   "prereq": "Rules of exponents (product, quotient, zero), add/subtract/multiply polynomials, solving linear equations."
+  },
+  "4": {
+   "standard": "The learner will identify, evaluate, interpret, and represent function relations.",
+   "prereq": "Knowledge of the coordinate plane, plotting coordinates, order of operations."
+  },
+  "5": {
+   "standard": "The learner will use trigonometry and special triangles to find missing side lengths and angles of right triangles.",
+   "prereq": "Solving proportions."
+  },
+  "6": {
+   "standard": "The learner will understand and use the properties of probability to solve permutation and combination problems as well as make inferences and justify conclusions.",
+   "prereq": "Rules of exponents (product, quotient, zero rules)."
+  }
+ },
+ "objectives": {
+  "1.1": {
+   "ican": "I can solve linear equations with one variable.",
+   "std": "A1.A-REI.B.3",
+   "levels": [
+    {
+     "text": "I can solve multi-step linear equations with at least two of the following skills separately:",
+     "bullets": [
+      "distributing",
+      "combining like terms on one side of the equation",
+      "variables on both sides of the equation"
+     ],
+     "ex": [
+      {
+       "m": "4(7x-5)=148"
+      },
+      {
+       "m": "-11x+12+13x+13=-3"
+      },
+      {
+       "m": "3x+4=2x-1"
+      }
+     ]
+    },
+    {
+     "text": "I can solve multi-step linear equations using all of the following separately:",
+     "bullets": [
+      "distributing",
+      "combining like terms on one side of the equation",
+      "variables on both sides"
+     ],
+     "ex": [
+      {
+       "m": "4(7x-5)=148"
+      },
+      {
+       "m": "-11x+12+13x+13=-3"
+      },
+      {
+       "m": "3x+4=2x-1"
+      }
+     ]
+    },
+    {
+     "text": "I can solve multi-step equations by using the distributive property and combining like terms on both sides of the equation.",
+     "bullets": [
+      "Special cases (infinite solutions and no solution)"
+     ],
+     "ex": [
+      {
+       "m": "4(-12-2x)+8x=3(x-8)"
+      },
+      {
+       "m": "5n+4=-2(4n-7)+3n"
+      }
+     ]
+    },
+    {
+     "text": "I can create equations and solve application problems.",
+     "bullets": [
+      "Translating",
+      "Consecutive integers",
+      "Perimeter",
+      "Missing quantities"
+     ],
+     "exLabel": "Select at least one"
+    }
+   ]
+  },
+  "1.2": {
+   "ican": "I can solve linear inequalities in one variable.",
+   "std": "A1.A-REI.B.3",
+   "levels": [
+    {
+     "text": "I can solve basic one-variable multi-step inequalities.",
+     "bullets": [
+      "Include reversing the inequality"
+     ],
+     "ex": [
+      {
+       "m": "5k-2\\ge 3(k+10)"
+      },
+      {
+       "m": "2(4p-1)>4(3p+10)"
+      }
+     ]
+    },
+    {
+     "text": "I can solve basic one-variable multi-step inequalities and represent the solutions on a number line and in interval notation.",
+     "ex": [
+      {
+       "m": "5k-2\\ge 3(k+10)"
+      },
+      {
+       "m": "2(4p-1)>4(3p+10)"
+      }
+     ]
+    },
+    {
+     "text": "I can solve compound inequalities and represent the solutions on a number line and in interval notation.",
+     "bullets": [
+      "Include “and” and “or” compound inequalities that have solutions."
+     ],
+     "ex": [
+      {
+       "m": "57\\ge 7n+1\\ge 43"
+      }
+     ]
+    },
+    {
+     "text": "I can detect compound linear inequalities with infinite and no solution, and represent the solutions on a number line and in interval notation.",
+     "ex": [
+      {
+       "m": "2x-5\\le 3\\ \\text{ OR }\\ 4x+7>15"
+      },
+      {
+       "t": "(infinite solutions)"
+      },
+      {
+       "m": "2x+4\\le 5\\ \\text{ AND }\\ 2x-1>6"
+      },
+      {
+       "t": "(no solution)"
+      }
+     ]
+    }
+   ]
+  },
+  "1.3": {
+   "ican": "I can solve absolute value equations.",
+   "std": "ACT.A.606",
+   "levels": [
+    {
+     "text": "I can solve absolute value equations requiring one inverse operation.",
+     "ex": [
+      {
+       "m": "|x+7|=15"
+      },
+      {
+       "m": "|5x|=35"
+      }
+     ]
+    },
+    {
+     "text": "I can solve absolute value equations that do not require isolating the absolute value and multiple inverse operations.",
+     "ex": [
+      {
+       "m": "|3x+1|=22"
+      },
+      {
+       "m": "24=|8-4x|"
+      }
+     ]
+    },
+    {
+     "text": "I can solve absolute value equations that require isolating the absolute value.",
+     "ex": [
+      {
+       "m": "2|3x-4|+6=16"
+      }
+     ]
+    },
+    {
+     "text": "I can detect absolute value equations with no solution.",
+     "ex": [
+      {
+       "m": "|6+4x|+16=4"
+      }
+     ]
+    }
+   ]
+  },
+  "1.4": {
+   "ican": "I can solve radical equations.",
+   "std": "A2.A-REI.A.2",
+   "levels": [
+    {
+     "text": "I can solve radical equations requiring one inverse operation.",
+     "ex": [
+      {
+       "m": "\\sqrt{7x}=3"
+      },
+      {
+       "m": "\\sqrt{x-4}=11"
+      }
+     ]
+    },
+    {
+     "text": "I can solve radical equations that do not require isolating the radical and multiple inverse operations.",
+     "ex": [
+      {
+       "m": "\\sqrt{8x+9}=5"
+      }
+     ]
+    },
+    {
+     "text": "I can solve radical equations that require isolating the radical.",
+     "ex": [
+      {
+       "m": "5\\sqrt{3x-2}+10=40"
+      }
+     ]
+    },
+    {
+     "text": "I can solve radical equations that yield an extraneous solution.",
+     "ex": [
+      {
+       "m": "45=30-3\\sqrt{x-7}"
+      }
+     ]
+    }
+   ]
+  },
+  "1.5": {
+   "ican": "I can solve fractional and rational equations.",
+   "std": "A2.A-REI.A.2",
+   "levels": [
+    {
+     "text": "I can solve basic rational equations with numerical denominators.",
+     "ex": [
+      {
+       "m": "\\frac{2x+3}{4}=5x-1"
+      },
+      {
+       "m": "3x=\\frac{4x+1}{5}"
+      }
+     ]
+    },
+    {
+     "text": "I can solve basic rational equations with variable expression denominators.",
+     "ex": [
+      {
+       "m": "\\frac{4x}{2x-1}=5"
+      },
+      {
+       "m": "3=\\frac{2x+4}{5x-1}"
+      }
+     ]
+    },
+    {
+     "text": "I can solve multi-step rational equations with common denominators.",
+     "ex": [
+      {
+       "m": "\\frac{3}{x+1}+\\frac{4}{x+1}=8"
+      },
+      {
+       "m": "\\frac{5}{x-4}-\\frac{6}{x-4}=3"
+      }
+     ]
+    },
+    {
+     "text": "I can solve multi-step rational equations including terms without common denominators.",
+     "ex": [
+      {
+       "m": "1=\\frac{1}{3}+\\frac{a-2}{a}"
+      },
+      {
+       "m": "\\frac{2}{x}=\\frac{5+x}{6x}+\\frac{x-2}{2x}"
+      }
+     ]
+    }
+   ]
+  },
+  "2.1": {
+   "ican": "I can graph linear equations.",
+   "std": "A2.F-IF.C.7",
+   "levels": [
+    {
+     "text": "I can graph two different lines given in slope-intercept form with positive or negative slopes as fractions or whole numbers.",
+     "ex": [
+      {
+       "t": "Sketch the graph of"
+      },
+      {
+       "m": "y=2x-3"
+      },
+      {
+       "m": "y=-\\tfrac{5}{2}x+3"
+      }
+     ]
+    },
+    {
+     "text": "I can graph more than two different lines given in slope-intercept form with positive or negative slopes as fractions or whole numbers.",
+     "ex": [
+      {
+       "t": "Sketch the graph of"
+      },
+      {
+       "m": "y=-4x+2"
+      },
+      {
+       "m": "y=\\tfrac{1}{2}x+5"
+      },
+      {
+       "m": "y=-x+4"
+      },
+      {
+       "m": "y=3x"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can graph a line when given the equation in standard form, including horizontal and vertical lines.",
+     "ex": [
+      {
+       "t": "Sketch the graph of"
+      },
+      {
+       "m": "5x-4y=12"
+      },
+      {
+       "m": "x=4\\ \\text{and}\\ y=-5"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve systems of equations by graphing.",
+     "ex": [
+      {
+       "m": "\\begin{cases}8x+7y=-4\\\\3x-3y=-24\\end{cases}"
+      },
+      {
+       "m": "\\begin{cases}4x-y=19\\\\y=-3\\end{cases}"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "2.2": {
+   "ican": "I can write the equation of a line.",
+   "std": "A2.F-BF.A.1",
+   "levels": [
+    {
+     "text": "I can write the equation of the line in point-slope form given a graph or given the slope and a point on a line, including both positive and negative values."
+    },
+    {
+     "text": "I can write the equation of two different lines in slope-intercept form, given a graph and given the slope and a point on a line.",
+     "ex": [
+      {
+       "img": "2-2-l2-graph.png",
+       "alt": "Graph of a line with positive slope crossing the y-axis at -3"
+      },
+      {
+       "t": "Write the equation of the line that has a slope of 4/3 and passes through the point (1, −3)."
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can write the equation of a line in slope-intercept form when given two points that are on the line.",
+     "ex": [
+      {
+       "t": "Write the equation of the line that passes through the points (−5, −4) and (−1, 2)."
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can write the equation of the line through a point that is parallel or perpendicular to a given equation.",
+     "ex": [
+      {
+       "t": "Write the equation of the line that passes through the point (−4, 5) and is parallel to"
+      },
+      {
+       "m": "-8x+4y=-16"
+      },
+      {
+       "t": "Write the equation of the line that passes through the point (3, 4) and is perpendicular to the line shown."
+      },
+      {
+       "img": "2-2-l4-graph.png",
+       "alt": "Graph of a line with a negative slope"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "2.3": {
+   "ican": "I can solve systems of linear equations algebraically.",
+   "std": "A2.A-REI.C.7",
+   "levels": [
+    {
+     "text": "I can determine if a point is a solution to a system graphically and by substituting the point into the system.",
+     "ex": [
+      {
+       "t": "Is (−4, −2) a solution to the given system of equations?"
+      },
+      {
+       "m": "\\begin{cases}-3x+2y=8\\\\x+2y=-8\\end{cases}"
+      },
+      {
+       "t": "Is the point (−1, 2) a solution to the system of equations?"
+      },
+      {
+       "img": "2-3-l1-graph.png",
+       "alt": "Graph of two intersecting lines"
+      }
+     ]
+    },
+    {
+     "text": "I can solve basic linear systems algebraically where the system is partially set up for solving.",
+     "ex": [
+      {
+       "t": "Solve by elimination."
+      },
+      {
+       "m": "\\begin{cases}-16x+5y=-28\\\\16x-y=16\\end{cases}"
+      },
+      {
+       "t": "Solve by substitution."
+      },
+      {
+       "m": "\\begin{cases}y=7x+9\\\\y=6x-7\\end{cases}"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve a system of linear equations algebraically where an algebraic manipulation is required. Include systems with infinite and no solutions.",
+     "bullets": [
+      "Substitution required",
+      "Elimination optional"
+     ],
+     "ex": [
+      {
+       "t": "Solve the given system of equations to find the solution."
+      },
+      {
+       "m": "\\begin{cases}2x+y=-6\\\\3x-5y=-35\\end{cases}"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve an application problem using a system of equations.",
+     "ex": [
+      {
+       "t": "Daniel went into a grocery store and bought $18 worth of apples and bananas. Each apple costs $2.25 and each banana costs $0.90. He bought a total of 14 apples and bananas altogether. Determine the number of apples and the number of bananas that Daniel bought."
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "2.4": {
+   "ican": "I can graph linear inequalities on the coordinate plane.",
+   "std": "A1.A-REI.D.12",
+   "levels": [
+    {
+     "text": "I can graph two different linear inequalities given in slope-intercept form with positive or negative slopes as fractions or whole numbers.",
+     "ex": [
+      {
+       "m": "y\\ge \\tfrac{4}{3}x+1"
+      },
+      {
+       "m": "y<2x-3"
+      }
+     ]
+    },
+    {
+     "text": "I can graph more than two different linear inequalities given in slope-intercept form with positive or negative slopes as fractions or whole numbers.",
+     "ex": [
+      {
+       "m": "y\\ge \\tfrac{3}{2}x-4"
+      },
+      {
+       "m": "y>3x+5"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can graph linear inequalities when given the inequality in standard form.",
+     "ex": [
+      {
+       "m": "8x-3y\\ge 9"
+      },
+      {
+       "m": "x<3"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can graph the solution to a system of linear inequalities.",
+     "ex": [
+      {
+       "m": "\\begin{cases}y<x+2\\\\3x+y\\le 1\\end{cases}"
+      },
+      {
+       "m": "\\begin{cases}x+y\\ge 1\\\\x<2\\end{cases}"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "3.1": {
+   "ican": "I can factor polynomial expressions.",
+   "std": "A2.A-SSE.A.2",
+   "levels": [
+    {
+     "text": "I can factor basic polynomials using at least 2 methods independently.",
+     "bullets": [
+      "GCF",
+      "Grouping",
+      "Trinomials",
+      "Difference of squares"
+     ],
+     "ex": [
+      {
+       "t": "See Level 2."
+      }
+     ]
+    },
+    {
+     "text": "I can factor basic polynomials using at least 3 methods independently.",
+     "bullets": [
+      "GCF",
+      "Grouping",
+      "Trinomials",
+      "Difference of squares"
+     ],
+     "ex": [
+      {
+       "m": "8x^4-20x^2"
+      },
+      {
+       "m": "x^2-2x-80"
+      },
+      {
+       "m": "3x^3+2x^2+15x+10"
+      },
+      {
+       "m": "x^2-49"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can factor more complex polynomials using all 4 methods independently.",
+     "bullets": [
+      "GCF",
+      "Grouping",
+      "Trinomials",
+      "Difference of squares"
+     ],
+     "ex": [
+      {
+       "m": "25m^2n^6+10m^5n^3"
+      },
+      {
+       "m": "7x^2-6x-16"
+      },
+      {
+       "m": "36x^3-27x^2-12x+9"
+      },
+      {
+       "m": "25x^2-144"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can factor higher-order polynomials requiring multiple factoring techniques.",
+     "ex": [
+      {
+       "m": "81x^4-16x^2"
+      },
+      {
+       "m": "x^4-19x^2+60"
+      },
+      {
+       "m": "3x^3+2x^2-27x-18"
+      },
+      {
+       "m": "12x^3-14x^2-10x"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "3.2": {
+   "ican": "I can solve quadratic equations by factoring and the square root property.",
+   "std": "A2.A-REI.B.4",
+   "levels": [
+    {
+     "text": "I can solve quadratic equations equal to zero using at least 1 method.",
+     "ex": [
+      {
+       "t": "See Level 2."
+      }
+     ]
+    },
+    {
+     "text": "I can solve quadratic equations equal to zero using both methods.",
+     "ex": [
+      {
+       "t": "Round your answer to one decimal place as needed."
+      },
+      {
+       "m": "v^2=16"
+      },
+      {
+       "m": "2x^2-12x=0"
+      },
+      {
+       "m": "x^2+9x-6=0"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve quadratic equations that require rearranging using both methods.",
+     "ex": [
+      {
+       "m": "5x^2+9x=18"
+      },
+      {
+       "m": "7x^2-21x+11=11"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve quadratic equations that require multiple factoring techniques.",
+     "ex": [
+      {
+       "m": "2x^3-4x^2=8x"
+      },
+      {
+       "m": "x^6-16x^2=0"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "3.3": {
+   "ican": "I can solve quadratic equations by completing the square and quadratic formula.",
+   "std": "A2.A-REI.B.4",
+   "levels": [
+    {
+     "text": "I can solve basic quadratic equations by completing the square or applying the quadratic formula.",
+     "bullets": [
+      "Equations do not require rearranging"
+     ],
+     "ex": [
+      {
+       "t": "Complete the square:"
+      },
+      {
+       "m": "x^2+4x-6=0"
+      },
+      {
+       "t": "Quadratic formula:"
+      },
+      {
+       "m": "4x^2+3x-2=0"
+      }
+     ]
+    },
+    {
+     "text": "I can solve level 3 quadratic equations by completing the square or applying the quadratic formula.",
+     "ex": [
+      {
+       "t": "Complete the square:"
+      },
+      {
+       "m": "4x^2-10x+12=6x"
+      },
+      {
+       "t": "Quadratic formula:"
+      },
+      {
+       "m": "3x^2-4=5x"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve quadratic equations by completing the square or applying the quadratic formula, and identify equations with no solution with either method.",
+     "ex": [
+      {
+       "m": "2x^2=-3x-5"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can solve quadratic equations by completing the square and applying the quadratic formula.",
+     "bullets": [
+      "Equations must require rearranging",
+      "Include leading coefficients ≠ 1"
+     ],
+     "ex": [
+      {
+       "t": "Complete the square:"
+      },
+      {
+       "m": "4x^2-10x+12=6x"
+      },
+      {
+       "t": "Quadratic formula:"
+      },
+      {
+       "m": "3x^2-4=5x"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "3.4": {
+   "ican": "I can graph quadratic equations and find key characteristics.",
+   "std": "A2.F-IF.B.4",
+   "levels": [
+    {
+     "text": "I can find key characteristics given the graph of a quadratic equation.",
+     "bullets": [
+      "Vertex (formula)",
+      "Axis of symmetry",
+      "x- and y-intercepts",
+      "Max and min"
+     ],
+     "ex": [
+      {
+       "img": "3-4-l1-graph.png",
+       "alt": "Graph of a downward-opening parabola"
+      }
+     ]
+    },
+    {
+     "text": "I can graph a quadratic equation and find at least 2 key characteristics.",
+     "bullets": [
+      "Vertex (formula)",
+      "Axis of symmetry",
+      "x- and y-intercepts",
+      "Max and min"
+     ],
+     "ex": [
+      {
+       "m": "y=x^2-2x-8"
+      }
+     ]
+    },
+    {
+     "text": "I can graph a quadratic equation and find key characteristics.",
+     "bullets": [
+      "Vertex (formula)",
+      "Axis of symmetry",
+      "x- and y-intercepts",
+      "Max and min"
+     ],
+     "ex": [
+      {
+       "m": "y=x^2-x-6"
+      },
+      {
+       "m": "y=-x^2+6x-10"
+      }
+     ]
+    },
+    {
+     "text": "I can solve application problems involving quadratic equations.",
+     "bullets": [
+      "Min/max problems",
+      "Zero problems",
+      "The use of technology is encouraged"
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "4.1": {
+   "ican": "I can determine if relations are functions and describe their domain and range.",
+   "std": "A1.F-IF.A.1",
+   "levels": [
+    {
+     "text": "I can identify if a relation is a function and state the domain and range in 2 representations of a relation.",
+     "ex": [
+      {
+       "t": "Determine if the relation is a function or not. Why or why not?"
+      }
+     ]
+    },
+    {
+     "text": "I can identify if a relation is a function and state the domain and range in 3 representations of a relation.",
+     "ex": [
+      {
+       "t": "State the domain and range of the given function."
+      },
+      {
+       "img": "4-1-l2-table.png",
+       "alt": "Table of x and y values"
+      },
+      {
+       "img": "4-1-l2-graph.png",
+       "alt": "Graph of a curve"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can identify if a relation is a function and state the domain and range of discrete and continuous functions.",
+     "ex": [
+      {
+       "t": "State the domain and range of the given function."
+      },
+      {
+       "m": "\\{(2,3),\\ (0,-1),\\ (2,-4),\\ (3,1)\\}"
+      },
+      {
+       "img": "4-1-l3-graph.png",
+       "alt": "Graph of a curve with a closed and an open endpoint"
+      },
+      {
+       "img": "4-1-l3-mapping.png",
+       "alt": "Mapping diagram"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can identify if a relation is a function and state the domain and range of a continuous function with infinite intervals.",
+     "ex": [
+      {
+       "t": "Sketch the graph of a function that satisfies the given domain and range."
+      },
+      {
+       "m": "D:\\ (-\\infty,5)"
+      },
+      {
+       "m": "R:\\ [0,\\infty)"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "4.2": {
+   "ican": "I can evaluate a function algebraically, numerically, and graphically.",
+   "std": "A1.F-IF.A.2",
+   "levels": [
+    {
+     "text": "I can use a graph, equation, or table to evaluate functions.",
+     "ex": [
+      {
+       "t": "Find f(2):"
+      },
+      {
+       "m": "\\{(-1,3),\\ (0,-1),\\ (2,-4),\\ (3,1)\\}"
+      },
+      {
+       "t": "Find f(−2). If f(x) = 3, find x."
+      },
+      {
+       "img": "4-2-l1-graph.png",
+       "alt": "Graph of five points"
+      },
+      {
+       "t": "If f(x) = −3x + 1, find f(2)."
+      }
+     ]
+    },
+    {
+     "text": "I can use a graph, equation, and table to evaluate and solve functions.",
+     "ex": [
+      {
+       "t": "Given the graph, find f(4). If f(x) = −3, then x = ?"
+      },
+      {
+       "t": "If f(x) = x² − x, find f(−4) and solve f(x) = 0."
+      },
+      {
+       "m": "\\begin{array}{c|c}x & f(x)\\\\\\hline -2 & 3\\\\ 0 & 8\\\\ 1 & -2\\\\ 3 & 1\\end{array}"
+      },
+      {
+       "t": "Use the table to evaluate f(3) and find x if f(x) = 3."
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can perform operations (+, −, ·, ÷) given a graph, equation, and table.",
+     "ex": [
+      {
+       "t": "Given the graphs, find"
+      },
+      {
+       "m": "2f(1)+\\sqrt{g(3)}"
+      },
+      {
+       "img": "4-2-l3-graph.png",
+       "alt": "Graph of a parabola, f(x)"
+      },
+      {
+       "m": "g(x)=x^2-5"
+      },
+      {
+       "m": "f(x)=x^2+3,\\ \\ g(x)=2x-3"
+      },
+      {
+       "t": "Find"
+      },
+      {
+       "m": "f(5)\\cdot|g(5)|"
+      }
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can evaluate composite functions given a graph, equation, and table.",
+     "ex": [
+      {
+       "img": "4-2-l4-graph.png",
+       "alt": "Graph of a parabola"
+      },
+      {
+       "m": "h(x)=x^2-5x"
+      },
+      {
+       "img": "4-2-l4-table.png",
+       "alt": "Table of x and g(x) values"
+      },
+      {
+       "m": "h(f(3))=\\ ?"
+      },
+      {
+       "m": "2\\cdot f(h(-3))=\\ ?"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "4.3": {
+   "ican": "I can graph functions with a table of values.",
+   "std": "A1.F-IF.C.7",
+   "levels": [
+    {
+     "text": "I can graph some basic functions using a table of values with preselected x-values.",
+     "bullets": [
+      "Linear",
+      "Quadratic",
+      "Absolute value",
+      "Square root"
+     ]
+    },
+    {
+     "text": "I can graph basic functions using a table of values with preselected x-values.",
+     "bullets": [
+      "Linear",
+      "Quadratic",
+      "Absolute value",
+      "Square root"
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can graph functions using a table of values.",
+     "bullets": [
+      "Linear",
+      "Quadratic",
+      "Absolute value",
+      "Square root"
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can describe key characteristics of the graph.",
+     "bullets": [
+      "x- and y-intercepts",
+      "Max and mins",
+      "Increasing/decreasing"
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "4.4": {
+   "ican": "I can graph functions using transformations.",
+   "std": "A2.F-BF.B.3",
+   "levels": [
+    {
+     "text": "I can graph parent functions and their translations, including f(x + c), f(x) + c, and −f(x) where c is an integer.",
+     "bullets": [
+      "Include linear, quadratic, cubic, square root (radical), and absolute value."
+     ]
+    },
+    {
+     "text": "I can determine the intervals for increasing and decreasing.",
+     "builds": true
+    },
+    {
+     "text": "I can describe the transformation made to a parent function.",
+     "bullets": [
+      "Horizontal/vertical shifts",
+      "Reflections across the x-axis"
+     ],
+     "builds": true
+    },
+    {
+     "text": "I can find the new location of a point on a transformed function given the point on a parent function.",
+     "ex": [
+      {
+       "t": "If point P(2, 3) is on f(x), where is P on f(x − 5) + 3?"
+      }
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "5.1": {
+   "ican": "I can use the Pythagorean Theorem and properties of special right triangles to find missing side lengths.",
+   "std": "ACT.G.602/603",
+   "levels": [
+    {
+     "text": "I can solve for missing sides of right triangles using the Pythagorean Theorem."
+    },
+    {
+     "text": "I can find missing sides of a 30-60-90 right triangle OR a 45-45-90 right triangle.",
+     "builds": true
+    },
+    {
+     "text": "I can find missing sides of a 30-60-90 right triangle AND a 45-45-90 right triangle.",
+     "builds": true
+    },
+    {
+     "text": "I can find missing parts of right triangles in real-world context.",
+     "bullets": [
+      "Pythagorean Theorem",
+      "Special right triangles"
+     ],
+     "builds": true
+    }
+   ]
+  },
+  "5.2": {
+   "ican": "I can find side lengths and angles using trigonometric ratios.",
+   "std": "ACT.G.604",
+   "levels": [
+    {
+     "text": "I can solve for missing side lengths using sine, cosine, and tangent OR find missing angles using inverse sine, cosine, and tangent."
+    },
+    {
+     "text": "I can solve for missing side lengths using sine, cosine, and tangent AND missing angles using inverse sine, cosine, and tangent.",
+     "builds": true
+    },
+    {
+     "text": "I can solve a right triangle for all sides and angles using sine, cosine, and tangent in a multi-step trig problem.",
+     "builds": true
+    },
+    {
+     "text": "I can find missing parts of right triangles in real-world context.",
+     "builds": true
+    }
+   ]
+  },
+  "5.3": {
+   "ican": "I can find side lengths and angles using Law of Sines and Law of Cosines.",
+   "std": "G.GSRT.D.11",
+   "levels": [
+    {
+     "text": "I can solve for missing sides or angles of non-right triangles using the law of sines or law of cosines."
+    },
+    {
+     "text": "I can solve for missing sides and angles of non-right triangles using the law of sines or law of cosines.",
+     "builds": true
+    },
+    {
+     "text": "I can solve non-right triangles for missing sides and angles requiring both the law of sines and law of cosines.",
+     "builds": true
+    },
+    {
+     "text": "I can find missing parts of non-right triangles in real-world context.",
+     "builds": true
+    }
+   ]
+  },
+  "6.1": {
+   "ican": "I can calculate and interpret measures of central tendency and measures of spread.",
+   "std": "A1.S-ID.A.2",
+   "levels": [
+    {
+     "text": "I can make observations about measures of central tendency and spread."
+    },
+    {
+     "text": "I can apply the formulas for measures of central tendency and spread."
+    },
+    {
+     "text": "I can calculate and interpret measures of central tendency and spread, demonstrating strategic thinking in selecting appropriate measures and analyzing results."
+    },
+    {
+     "text": "I can solve complex problems, applying advanced statistical techniques to measures of central tendency and spread using spreadsheet software."
+    }
+   ]
+  },
+  "6.2": {
+   "ican": "I can create and interpret two-way frequency tables, including joint, marginal, and conditional relative frequencies.",
+   "std": "A1.S-ID.B.5",
+   "levels": [
+    {
+     "text": "I can construct two-way frequency tables."
+    },
+    {
+     "text": "I can create and interpret two-way frequency tables with basic understanding of joint, marginal, and conditional relative frequencies."
+    },
+    {
+     "text": "I can create and interpret two-way frequency tables, including joint, marginal, and conditional relative frequencies."
+    },
+    {
+     "text": "I can apply advanced techniques to create and interpret complex two-way frequency tables using spreadsheet software."
+    }
+   ]
+  },
+  "6.3": {
+   "ican": "I can use permutations and combinations to find probabilities of simple events.",
+   "std": "P.S-CP.B.9",
+   "levels": [
+    {
+     "text": "I can find probabilities of simple events that do not require permutations or combinations."
+    },
+    {
+     "text": "I can use permutations or combinations to find probabilities of simple events."
+    },
+    {
+     "text": "I can use permutations and combinations to find probabilities of simple events."
+    },
+    {
+     "text": "I can solve real-world problems, applying advanced techniques to find simple probabilities."
+    }
+   ]
+  },
+  "6.4": {
+   "ican": "I can use permutations and combinations to find probabilities of compound events.",
+   "std": "P.S-CP.B.9",
+   "levels": [
+    {
+     "text": "I can find probabilities of compound events that do not require permutations or combinations."
+    },
+    {
+     "text": "I can use permutations or combinations to find probabilities of compound events."
+    },
+    {
+     "text": "I can use permutations and combinations to find probabilities of compound events."
+    },
+    {
+     "text": "I can solve real-world problems, applying advanced techniques to find compound probabilities."
+    }
+   ]
+  }
+ }
+}
