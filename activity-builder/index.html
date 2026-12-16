@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Activity Prompt Builder | Ms. Goodwin</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#2b2d42; --muted:#5c5f77; --line:#dcd8ec; --bg:#fbf8ff; --card:#ffffff;
+    --lav:#e9e3ff; --lav-d:#5a46c2; --mint:#dff6ec; --mint-d:#1f7a55;
+    --peach:#ffe9dc; --peach-d:#a4471c; --sky:#e0f0ff; --sky-d:#1d5f9e;
+    --butter:#fff6cf; --butter-d:#7a5c00; --rose:#ffe3ea; --rose-d:#a3264b;
+    --radius:16px; --focus:0 0 0 3px #fff, 0 0 0 6px #5a46c2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 "Quicksand",system-ui,sans-serif}
+  h1,h2,h3,h4{font-family:"League Spartan",system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+  a{color:var(--lav-d)}
+  :focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+  .skip:focus{left:8px;top:8px}
+
+  header.hero{background:linear-gradient(135deg,#efe9ff 0%,#e3f3ff 55%,#e6f8ef 100%);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .hero .wrap{padding-top:36px;padding-bottom:26px}
+  .hero h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:800;letter-spacing:-.01em}
+  .hero p{max-width:720px;color:var(--muted);margin:.2em 0 0;font-size:1.06rem}
+  .by{display:inline-block;margin-top:14px;font-size:.92rem;color:var(--muted)}
+
+  nav.tabs{position:sticky;top:0;z-index:5;background:rgba(251,248,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .tab{font:700 1rem "Quicksand",sans-serif;border:2px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--lav);border-color:var(--lav-d);color:var(--lav-d)}
+  .tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lav-d);color:#fff;font-size:.8rem;margin-right:6px}
+
+  main .panel{display:none;padding:26px 0 60px}
+  main .panel.active{display:block}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;margin-bottom:18px}
+  .card h2{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+  .badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;font:800 1rem "League Spartan",sans-serif}
+  .b1{background:var(--lav);color:var(--lav-d)} .b2{background:var(--sky);color:var(--sky-d)}
+  .b3{background:var(--mint);color:var(--mint-d)} .b4{background:var(--peach);color:var(--peach-d)}
+  .b5{background:var(--butter);color:var(--butter-d)} .b6{background:var(--rose);color:var(--rose-d)}
+  .sub{color:var(--muted);margin:-.2em 0 1em;font-size:.95rem}
+
+  .grid{display:grid;gap:14px 18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  label.f{display:block;font-weight:700;margin-bottom:4px}
+  .hint{font-size:.86rem;color:var(--muted);font-weight:600;margin-top:3px}
+  input[type=text],input[type=email],input[type=number],input[type=url],select,textarea{
+    width:100%;font:600 1rem "Quicksand",sans-serif;color:var(--ink);background:#fff;
+    border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lav-d);box-shadow:0 0 0 3px var(--lav)}
+
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend{font-weight:700;margin-bottom:6px;padding:0}
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px}
+  .chip span{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;user-select:none}
+  .chip input:checked + span{background:var(--lav);border-color:var(--lav-d);color:var(--lav-d)}
+  .chip input:focus-visible + span{box-shadow:var(--focus)}
+
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+  .opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--lav-d);flex:none}
+  .opt b{display:block}
+  .opt small{display:block;color:var(--muted);font-weight:600;font-size:.86rem;line-height:1.4}
+  .opt:has(input:checked){border-color:var(--lav-d);background:#f7f4ff}
+  .group-title{font:700 1.05rem "League Spartan",sans-serif;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+
+  .level{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .level:has(input:checked){border-color:var(--sky-d);background:#f4f9ff}
+  .level input[type=checkbox]{width:20px;height:20px;margin-top:8px;accent-color:var(--sky-d)}
+  .level textarea{min-height:58px}
+  .level .lname{font-weight:800;font-family:"League Spartan",sans-serif;margin-bottom:4px}
+
+  .mic-wrap{position:relative}
+  .mic-wrap textarea{padding-right:58px}
+  .mic{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+  .mic svg{width:20px;height:20px}
+  .mic.on{background:var(--rose);border-color:var(--rose-d);animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,38,75,.35)}50%{box-shadow:0 0 0 8px rgba(163,38,75,0)}}
+  @media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+
+  .btn{font:700 1rem "Quicksand",sans-serif;border:2px solid transparent;border-radius:12px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--lav-d);color:#fff}
+  .btn-primary:hover{background:#4a37a8}
+  .btn-soft{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-soft:hover{border-color:var(--lav-d)}
+  .btn-sm{padding:7px 12px;font-size:.92rem}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  .output{background:#fff;border:2px solid var(--lav-d);border-radius:var(--radius);padding:20px;margin-top:10px}
+  .output textarea{min-height:360px;font:500 .9rem/1.5 ui-monospace,Consolas,monospace;background:#fcfbff}
+  .status{font-weight:700;color:var(--mint-d);min-height:1.4em}
+  .note{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+  .note.tip{background:var(--mint);color:#174d37}
+  .note.warn{background:var(--butter);color:#5a4400}
+  .note.info{background:var(--sky);color:#174a7a}
+
+  /* Guide */
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+  .why div{background:#f7f4ff;border-radius:12px;padding:12px 14px}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+  ol.steps > li{counter-increment:s;position:relative;padding:0 0 26px 58px}
+  ol.steps > li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--sky-d);display:grid;place-items:center;font:800 1.15rem "League Spartan",sans-serif}
+  ol.steps > li::after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
+  ol.steps > li:last-child::after{display:none}
+  ol.steps h3{font-size:1.2rem;margin-bottom:.25em;padding-top:6px}
+  ol.steps p{margin:.3em 0}
+  kbd,code.k{font:700 .88rem ui-monospace,Consolas,monospace;background:#f1eefa;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .path{font-weight:700;color:var(--lav-d)}
+  figure.shot{margin:12px 0 4px}
+  figure.shot img{max-width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+  figure.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+  .ph{border:2px dashed #b9b2d8;border-radius:12px;background:repeating-linear-gradient(45deg,#faf8ff,#faf8ff 12px,#f3f0fc 12px,#f3f0fc 24px);padding:22px;color:var(--muted);text-align:center;font-size:.92rem}
+  .ph b{display:block;color:var(--ink)}
+  table.set{border-collapse:collapse;margin:8px 0;width:100%;max-width:560px}
+  table.set td{border:1px solid var(--line);padding:8px 10px;background:#fff}
+  table.set td:first-child{font-weight:700;background:#f7f4ff;width:42%}
+
+  details.fix{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  details.fix summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.fix summary::-webkit-details-marker{display:none}
+  details.fix summary::after{content:"+";font:800 1.3rem "League Spartan",sans-serif;color:var(--lav-d)}
+  details.fix[open] summary::after{content:"–"}
+  details.fix .body{padding:0 16px 14px}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Math Activity Prompt Builder</h1>
+    <p>Fill in your objective, choose levels and features, and describe what you want. This page writes a prompt you can paste into ChatGPT, Gemini, or Claude. The AI then writes Google Apps Script code for an activity with a student side and a teacher side, and the activity saves student work to your own Google Sheet.</p>
+    <span class="by">Made by Ms. Goodwin · Algebra 3/4 · Nothing you type here leaves your browser</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="t-build" aria-controls="p-build" aria-selected="true"><span class="n">1</span>Build your prompt</button>
+    <button class="tab" role="tab" id="t-setup" aria-controls="p-setup" aria-selected="false"><span class="n">2</span>Set up the Apps Script</button>
+    <button class="tab" role="tab" id="t-fix" aria-controls="p-fix" aria-selected="false"><span class="n">3</span>Changes &amp; fixes</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<!-- ============ PANEL 1: BUILD ============ -->
+<section class="panel active" id="p-build" role="tabpanel" aria-labelledby="t-build">
+
+  <div class="row" style="margin-bottom:16px">
+    <button class="btn btn-soft btn-sm" id="loadExample" type="button">Fill in an example</button>
+    <button class="btn btn-soft btn-sm" id="clearAll" type="button">Clear everything</button>
+    <span class="hint">Your answers save in this browser automatically.</span>
+  </div>
+
+  <!-- 1 About you -->
+  <div class="card">
+    <h2><span class="badge b1">1</span>About you and your classes</h2>
+    <p class="sub">Your email becomes the only account that can open the teacher view.</p>
+    <div class="grid g2">
+      <div><label class="f" for="tName">Your name (as students see it)</label><input type="text" id="tName" placeholder="Ms. Goodwin"></div>
+      <div><label class="f" for="tEmail">Your school email</label><input type="email" id="tEmail" placeholder="you@yourdistrict.org" autocomplete="email"><div class="hint" id="domainHint">Students need accounts in the same school domain.</div></div>
+      <div><label class="f" for="course">Course</label><input type="text" id="course" placeholder="Algebra 3/4"></div>
+      <div><label class="f" for="lms">Where will students open it?</label>
+        <select id="lms"><option>Canvas</option><option>Google Classroom</option><option>Schoology</option><option>A link I post or project</option></select></div>
+    </div>
+    <fieldset style="margin-top:16px">
+      <legend>Which class periods is this for?</legend>
+      <div class="checks" id="periodChecks"></div>
+      <div style="margin-top:10px;max-width:520px"><label class="f" for="periodOther">Other class names (optional, comma separated)</label><input type="text" id="periodOther" placeholder="e.g., Flex, A2, Zero Hour"></div>
+    </fieldset>
+  </div>
+
+  <!-- 2 Objective -->
+  <div class="card">
+    <h2><span class="badge b2">2</span>Your objective (SLO) and levels</h2>
+    <p class="sub">Paste your whole proficiency scale and press <b>Split into levels</b>, or type each level yourself. Check the levels this activity should cover.</p>
+    <div class="grid g2">
+      <div><label class="f" for="sloCode">SLO number</label><input type="text" id="sloCode" placeholder="3.1"></div>
+      <div><label class="f" for="sloTitle">SLO title</label><input type="text" id="sloTitle" placeholder="Factoring Polynomials"></div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f" for="scalePaste">Paste your scale (optional)</label>
+      <textarea id="scalePaste" placeholder="Level 1: ...&#10;Level 2: ...&#10;Level 3: ...&#10;Level 4: ..."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn btn-soft btn-sm" id="splitBtn" type="button">Split into levels</button><span class="status" id="splitStatus" aria-live="polite"></span></div>
+    </div>
+    <div class="grid" id="levels" style="margin-top:14px"></div>
+    <div style="margin-top:14px">
+      <label class="f" for="learned">What have students learned so far? What should the activity stay away from?</label>
+      <div class="mic-wrap"><textarea id="learned" placeholder="e.g., We've only done trinomials where a = 1. They haven't seen the ac method. Keep numbers under 50."></textarea><button class="mic" type="button" data-target="learned" aria-label="Speak instead of typing"></button></div>
+    </div>
+  </div>
+
+  <!-- 3 Activity -->
+  <div class="card">
+    <h2><span class="badge b3">3</span>The activity</h2>
+    <div class="grid g2">
+      <div><label class="f" for="actType">Kind of activity</label>
+        <select id="actType">
+          <option value="practice">Practice set (self-paced, gets harder)</option>
+          <option value="checkin">Check-in (quiz-like, low stakes, shows their level)</option>
+          <option value="studyguide">Study guide (student picks what to practice)</option>
+          <option value="guided">Guided practice (heavy scaffolds that fade)</option>
+          <option value="discovery">Discovery intro (notice the pattern first)</option>
+          <option value="escape">Escape room (codes unlock stages)</option>
+          <option value="competition">Group competition (projector + devices)</option>
+          <option value="game">Game (solving powers the game)</option>
+          <option value="mystery">Mystery or story (problems reveal clues)</option>
+          <option value="custom">Something else (I'll describe it)</option>
+        </select>
+        <div class="hint" id="typeHint"></div>
+      </div>
+      <div><label class="f" for="activityTitle">Activity name (optional)</label><input type="text" id="activityTitle" placeholder="Let the AI suggest one"></div>
+      <div><label class="f" for="grouping">Students work</label>
+        <select id="grouping"><option value="solo">On their own</option><option value="partners">With a partner</option><option value="groups">In small groups (3 to 5)</option><option value="whole">As a whole class</option><option value="choice">Student choice (solo, partner, or trio)</option></select></div>
+      <div><label class="f" for="minutes">About how long? (minutes)</label><input type="number" id="minutes" min="5" max="180" step="5" placeholder="30"></div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f" for="desc">Describe what you want</label>
+      <div class="mic-wrap"><textarea id="desc" style="min-height:150px" placeholder="Talk it through like you would to a coworker: the theme, how a round works, what students click, what you want them to notice, what happens when they get one wrong..."></textarea><button class="mic" type="button" data-target="desc" aria-label="Speak instead of typing"></button></div>
+      <div class="hint" id="micHint">Press the microphone to talk instead of typing (works in Chrome and Edge). Press it again to stop.</div>
+    </div>
+  </div>
+
+  <!-- 4 Student side -->
+  <div class="card">
+    <h2><span class="badge b4">4</span>Student side</h2>
+    <p class="sub">Pick what students get. Fewer features usually means code that works on the first try.</p>
+
+    <fieldset>
+      <legend class="sr">How students sign in</legend>
+      <div class="group-title">How students are identified</div>
+      <div class="grid g3">
+        <label class="opt"><input type="radio" name="signin" value="roster" checked><span><b>School Google account + roster</b><small>The app reads their email. It looks up their period on a Roster tab you paste, or asks once if they aren't listed.</small></span></label>
+        <label class="opt"><input type="radio" name="signin" value="google"><span><b>School Google account</b><small>The app reads their email and asks for their period once.</small></span></label>
+        <label class="opt"><input type="radio" name="signin" value="typed"><span><b>Type name + pick period</b><small>Simplest. Use it if your students aren't on Google accounts.</small></span></label>
+      </div>
+    </fieldset>
+
+    <div class="group-title">Practice</div>
+    <div class="grid g3" id="studentPractice"></div>
+    <div class="group-title">Supports</div>
+    <div class="grid g3" id="studentSupports"></div>
+    <div class="group-title">Tools</div>
+    <div class="grid g3" id="studentTools"></div>
+    <div class="group-title">Fun</div>
+    <div class="grid g3" id="studentFun"></div>
+    <div class="grid g2" style="margin-top:12px" id="extraFields">
+      <div id="mascotField" hidden><label class="f" for="mascotDesc">Describe your mascot</label><input type="text" id="mascotDesc" placeholder="e.g., a pixel-art frog named Hopper"></div>
+      <div id="videoField" hidden><label class="f" for="videoUrl">Help video link</label><input type="url" id="videoUrl" placeholder="https://youtube.com/..."></div>
+    </div>
+  </div>
+
+  <!-- 5 Teacher side -->
+  <div class="card">
+    <h2><span class="badge b5">5</span>Teacher side</h2>
+    <p class="sub">Opened with the same link plus <code class="k">?view=teacher</code>. Only your email can see it.</p>
+    <div class="grid g3" id="teacherOpts"></div>
+  </div>
+
+  <!-- 6 Reflection & look -->
+  <div class="card">
+    <h2><span class="badge b6">6</span>Reflection, look, and anything else</h2>
+    <label class="opt" style="max-width:560px"><input type="checkbox" id="reflectOn"><span><b>Add a reflection at the end</b><small>Students reflect using their own data from the activity before they finish.</small></span></label>
+    <div id="reflectBox" hidden style="margin-top:12px">
+      <div class="grid g2" id="reflectOpts"></div>
+      <div style="margin-top:10px"><label class="f" for="reflectCustom">Your own reflection questions (optional, one per line)</label>
+        <div class="mic-wrap"><textarea id="reflectCustom" placeholder="e.g., Which method would you use first on a new problem, and why?"></textarea><button class="mic" type="button" data-target="reflectCustom" aria-label="Speak instead of typing"></button></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div><label class="f" for="vibe">Look</label>
+        <select id="vibe">
+          <option value="pastel">Soft pastels, rounded, playful</option>
+          <option value="clean">Clean and simple</option>
+          <option value="pixel">Retro pixel-art game</option>
+          <option value="nature">Calm and outdoorsy</option>
+          <option value="theme">Match the theme I described</option>
+        </select></div>
+      <div><label class="f" for="fonts">Fonts (optional)</label><input type="text" id="fonts" placeholder="e.g., League Spartan for titles, Quicksand for text"></div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f" for="extra">Anything else the AI should know?</label>
+      <div class="mic-wrap"><textarea id="extra" placeholder="e.g., Students use Chromebooks. Answers should accept x+3 and 3+x as the same."></textarea><button class="mic" type="button" data-target="extra" aria-label="Speak instead of typing"></button></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary" id="genBtn" type="button">✨ Make my prompt</button>
+    <span class="status" id="genStatus" aria-live="polite"></span>
+  </div>
+
+  <div class="output" id="outBox" hidden>
+    <h2 style="font-size:1.4rem">Your prompt</h2>
+    <p class="sub" style="margin-bottom:10px">Copy this into a new chat in ChatGPT, Gemini, or Claude. You can edit it here first.</p>
+    <label class="sr" for="out">Generated prompt</label>
+    <textarea id="out"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-primary" id="copyBtn" type="button">Copy prompt</button>
+      <button class="btn btn-soft" id="dlBtn" type="button">Download as .txt</button>
+      <button class="btn btn-soft" id="toSetup" type="button">Next: set up the Apps Script →</button>
+      <span class="status" id="copyStatus" aria-live="polite"></span>
+    </div>
+    <div class="note tip"><b>If the AI stops partway through a file,</b> type: <i>Continue exactly where you stopped, inside the same code block.</i> Then paste the two parts together.</div>
+  </div>
+</section>
+
+<!-- ============ PANEL 2: SETUP ============ -->
+<section class="panel" id="p-setup" role="tabpanel" aria-labelledby="t-setup">
+  <div class="card">
+    <h2>Set up your activity in Google Apps Script</h2>
+    <p class="sub">About 10 minutes the first time. You need the code the AI gave you and your school Google account.</p>
+    <div class="why">
+      <div><b>Why start from a Google Sheet?</b><br>Student work saves to that sheet, and the code finds it automatically. You never need a sheet ID.</div>
+      <div><b>Easy to find later.</b><br>Open the sheet, then <span class="path">Extensions → Apps Script</span> takes you straight back to your code.</div>
+      <div><b>One activity = one sheet.</b><br>Make a new sheet for each new activity, so the data stays tidy.</div>
+    </div>
+    <div class="note warn" style="margin-top:14px"><b>Signed in to more than one Google account?</b> Apps Script often breaks when a personal account is signed in too. Use a Chrome profile with only your school account, or a guest/incognito window signed in to only your school account.</div>
+  </div>
+
+  <div class="card">
+    <ol class="steps">
+      <li>
+        <h3>Get the code from the AI</h3>
+        <p>Paste your prompt into a new chat. The AI should give you three files: <code class="k">Code.gs</code>, <code class="k">Index.html</code>, and <code class="k">Teacher.html</code> (plus a <code class="k">Projector.html</code> if you picked a projector view). Keep that chat open.</p>
+      </li>
+      <li>
+        <h3>Make a new Google Sheet</h3>
+        <p>Go to <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> and name it after your activity (click <b>Untitled spreadsheet</b> at the top left).</p>
+        <figure class="shot" data-img="01-new-sheet.png" data-label="A new, blank Google Sheet with the name box at the top left highlighted"></figure>
+      </li>
+      <li>
+        <h3>Open Apps Script</h3>
+        <p>In the menu, click <span class="path">Extensions → Apps Script</span>. A new tab opens with the code editor.</p>
+        <figure class="shot" data-img="02-extensions-menu.png" data-label="Extensions menu open, with Apps Script highlighted"></figure>
+      </li>
+      <li>
+        <h3>Paste in Code.gs</h3>
+        <p>Click <b>Untitled project</b> at the top and give it the same name as your sheet. You'll see a file called <code class="k">Code.gs</code> with a few starter lines. Select all of it (<kbd>Ctrl</kbd> + <kbd>A</kbd>), delete it, and paste the AI's <code class="k">Code.gs</code>.</p>
+        <figure class="shot" data-img="03-code-gs.png" data-label="Apps Script editor showing Code.gs selected in the Files list, with the project name at the top"></figure>
+      </li>
+      <li>
+        <h3>Check your email at the top of Code.gs</h3>
+        <p>Near the top, find <code class="k">TEACHER_EMAIL</code>. It must match your school email exactly, in lowercase. Also check the list of class periods.</p>
+        <figure class="shot" data-img="04-settings-constants.png" data-label="Top of Code.gs with the TEACHER_EMAIL and CLASS_PERIODS lines highlighted"></figure>
+      </li>
+      <li>
+        <h3>Add each HTML file</h3>
+        <p>Click the <b>+</b> next to <b>Files</b>, choose <b>HTML</b>, and type the name <b>without</b> ".html" (type <code class="k">Index</code>, not <code class="k">Index.html</code>). Delete the starter code in the new file and paste in the AI's version. Repeat for <code class="k">Teacher</code> (and <code class="k">Projector</code> if you have it). Names are case sensitive: <code class="k">Index</code> isn't the same as <code class="k">index</code>.</p>
+        <figure class="shot" data-img="05-add-html-menu.png" data-label="The + menu next to Files, open, with HTML highlighted"></figure>
+        <figure class="shot" data-img="06-name-html-file.png" data-label="A new HTML file being named Index in the Files list"></figure>
+      </li>
+      <li>
+        <h3>Save</h3>
+        <p>Click the save icon (or press <kbd>Ctrl</kbd> + <kbd>S</kbd>). If a red error appears, copy it and paste it into your AI chat.</p>
+      </li>
+      <li>
+        <h3>Run setup once</h3>
+        <p>Open <code class="k">Code.gs</code>. In the toolbar, use the function dropdown to choose <code class="k">setup</code>, then click <b>Run</b>. This creates the tabs in your sheet.</p>
+        <figure class="shot" data-img="07-run-setup.png" data-label="Toolbar with the function dropdown set to setup and the Run button highlighted"></figure>
+      </li>
+      <li>
+        <h3>Give permission</h3>
+        <p>The first time, Google asks you to approve the script. Click <b>Review permissions</b>, choose your school account, and click <b>Allow</b>. If you see "Google hasn't verified this app," click <b>Advanced</b>, then <b>Go to (your project) (unsafe)</b>. It's your own script, so this is expected.</p>
+        <figure class="shot" data-img="08-review-permissions.png" data-label="The Authorization required pop-up with Review permissions highlighted"></figure>
+        <figure class="shot" data-img="09-allow.png" data-label="Google's permission screen listing what the script can access, with Allow highlighted"></figure>
+      </li>
+      <li>
+        <h3>Check your sheet</h3>
+        <p>Go back to the sheet tab. You should see new tabs with headers. If you chose the roster option, paste your students into the <b>Roster</b> tab (email, name, period).</p>
+        <figure class="shot" data-img="10-sheet-tabs.png" data-label="The Google Sheet with new tabs at the bottom and a frozen header row"></figure>
+      </li>
+      <li>
+        <h3>Deploy it as a web app</h3>
+        <p>Back in Apps Script, click <span class="path">Deploy → New deployment</span>. Click the gear next to "Select type" and choose <b>Web app</b>.</p>
+        <figure class="shot" data-img="11-deploy-menu.png" data-label="Deploy button menu open, with New deployment highlighted"></figure>
+        <figure class="shot" data-img="12-select-web-app.png" data-label="New deployment window with the gear icon open and Web app highlighted"></figure>
+      </li>
+      <li>
+        <h3>Choose these settings and click Deploy</h3>
+        <table class="set">
+          <tr><td>Description</td><td>Anything, like "first version"</td></tr>
+          <tr><td>Execute as</td><td><b>Me</b> (your email)</td></tr>
+          <tr><td>Who has access</td><td><b>Anyone within (your district)</b></td></tr>
+        </table>
+        <p class="hint">"Execute as Me" lets the app save to your sheet without students getting access to the sheet itself. School accounts usually don't offer "Anyone," and that's fine.</p>
+        <figure class="shot" data-img="13-deploy-settings.png" data-label="Web app settings: Execute as Me, Who has access set to Anyone within the district, and the Deploy button"></figure>
+      </li>
+      <li>
+        <h3>Copy your links</h3>
+        <p>Copy the <b>Web app URL</b> (it ends in <code class="k">/exec</code>). That's the <b>student link</b>.<br>Your <b>teacher link</b> is the same URL with <code class="k">?view=teacher</code> added to the end. Bookmark it.</p>
+        <figure class="shot" data-img="14-web-app-url.png" data-label="Deployment finished window with the Web app URL and its Copy button highlighted"></figure>
+      </li>
+      <li>
+        <h3>Test it, then share it</h3>
+        <p>Open the student link yourself and try a few problems. Check your teacher link and the sheet to see your test show up. Then post the student link in your LMS. (Delete your test rows from the sheet before class.)</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card" id="update">
+    <h2>Changing it later (keep the same link)</h2>
+    <p>When you paste in new code, students won't see it until you publish a new version. <b>Don't</b> click "New deployment" again, because that makes a new link.</p>
+    <ol class="steps">
+      <li><h3>Paste the new code and save</h3><p>Replace the whole file the AI changed, then press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p></li>
+      <li><h3>Open Manage deployments</h3><p>Click <span class="path">Deploy → Manage deployments</span>, then the pencil icon (Edit).</p>
+        <figure class="shot" data-img="15-manage-deployments.png" data-label="Manage deployments window with the pencil (Edit) icon highlighted"></figure></li>
+      <li><h3>Pick "New version" and deploy</h3><p>In the <b>Version</b> dropdown, choose <b>New version</b>, then click <b>Deploy</b>. Your links stay the same.</p>
+        <figure class="shot" data-img="16-new-version.png" data-label="Version dropdown open with New version highlighted"></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PANEL 3: FIX ============ -->
+<section class="panel" id="p-fix" role="tabpanel" aria-labelledby="t-fix">
+  <div class="card">
+    <h2>Ask the AI for a change or a fix</h2>
+    <p class="sub">Use the same chat that wrote your code. This builds a message that gets you complete files back, not confusing snippets.</p>
+    <fieldset><legend class="sr">Type of request</legend>
+      <div class="checks" style="margin-bottom:12px">
+        <label class="chip"><input type="radio" name="fixType" value="fix" checked><span>Something's broken</span></label>
+        <label class="chip"><input type="radio" name="fixType" value="change"><span>I want a change</span></label>
+      </div>
+    </fieldset>
+    <div class="grid g2">
+      <div><label class="f" for="fixWhat">What happened, or what do you want?</label>
+        <div class="mic-wrap"><textarea id="fixWhat" placeholder="e.g., When a student clicks Check, nothing happens. / Add a button to skip a problem."></textarea><button class="mic" type="button" data-target="fixWhat" aria-label="Speak instead of typing"></button></div></div>
+      <div><label class="f" for="fixErr">Error message (paste it exactly, if there is one)</label><textarea id="fixErr" placeholder="e.g., TypeError: Cannot read properties of null (reading 'getRange')"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-primary" id="fixBtn" type="button">Make my message</button>
+      <span class="status" id="fixStatus" aria-live="polite"></span>
+    </div>
+    <div id="fixOutWrap" hidden style="margin-top:12px">
+      <label class="sr" for="fixOut">Message to paste</label>
+      <textarea id="fixOut" style="min-height:170px;font:500 .9rem/1.5 ui-monospace,Consolas,monospace"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn btn-soft" id="fixCopy" type="button">Copy message</button></div>
+    </div>
+    <div class="note info"><b>Where do I find error messages?</b> In Apps Script, click <b>Executions</b> (the list icon on the left) and open the failed run. On the student page, any error the app shows on screen works too.</div>
+  </div>
+
+  <div class="card">
+    <h2>Common problems</h2>
+    <details class="fix"><summary>My changes aren't showing up</summary><div class="body">You need to publish a new version: <span class="path">Deploy → Manage deployments → pencil → Version: New version → Deploy</span>. Saving alone doesn't update the live link. <a href="#update" data-goto="t-setup">See the steps.</a></div></details>
+    <details class="fix"><summary>"Sorry, unable to open the file at this time" or a blank page</summary><div class="body">This almost always means more than one Google account is signed in. Open the link in a window signed in to only your school account. Students on school Chromebooks rarely hit this.</div></details>
+    <details class="fix"><summary>The teacher link shows the student page or says I don't have access</summary><div class="body">Check that <code class="k">TEACHER_EMAIL</code> at the top of <code class="k">Code.gs</code> matches your school email exactly, in lowercase. Then save and publish a new version. Also check that you added <code class="k">?view=teacher</code> to the end of the <code class="k">/exec</code> link.</div></details>
+    <details class="fix"><summary>"Script function not found: doGet"</summary><div class="body"><code class="k">Code.gs</code> wasn't saved, or the paste was incomplete. Make sure the whole file is there, save, and publish a new version.</div></details>
+    <details class="fix"><summary>The page is blank inside Canvas (or another LMS)</summary><div class="body">Link to it so it opens in a new tab instead of embedding it. If you want it embedded, ask the AI to make sure <code class="k">doGet</code> uses <code class="k">setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code>.</div></details>
+    <details class="fix"><summary>It asks for permission again</summary><div class="body">That's normal after the AI adds something new (like email or Drive). Run <code class="k">setup</code> again from the editor and click Allow.</div></details>
+    <details class="fix"><summary>The AI's code got cut off</summary><div class="body">Type <i>Continue exactly where you stopped, inside the same code block.</i> Paste the rest right after the first part, with nothing in between. You can also ask: <i>Give me only Teacher.html, complete.</i></div></details>
+    <details class="fix"><summary>Students say "You need access"</summary><div class="body">Check that <b>Who has access</b> is set to <b>Anyone within your district</b> (not "Only myself") under <span class="path">Deploy → Manage deployments</span>. Students must be signed in with their school account.</div></details>
+    <details class="fix"><summary>Is it OK to store student data here?</summary><div class="body">The data stays in a Google Sheet in your own school Drive. Check with your district about what student data you can keep in Google Sheets, and about AI tools that need API keys.</div></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin. · Screenshots and steps reflect Google Apps Script as of December 2026.</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var IMG_BASE = "img/apps-script-guide/";
+  var STORE = "goodwin-activity-builder-v1";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Option lists ---------- */
+  var OPTS = {
+    studentPractice: [
+      ["randomized","Randomized problems","New numbers every time, picked so answers come out clean.",true],
+      ["feedback","Specific feedback","Says what they did right as well as what to fix.",true],
+      ["retry","Retry what they missed","Missed problem types come back with new numbers.",true],
+      ["showwork","Show their work","A box or whiteboard for work on each problem.",false],
+      ["levelup","Moves up by level","Starts at the lowest checked level, moves up as they succeed.",true],
+      ["resume","Pick up where they left off","Refreshing or closing doesn't lose progress.",true]
+    ],
+    studentSupports: [
+      ["hints","Hints","A hint button for each problem.",true],
+      ["scaffolds","Step-by-step scaffolds that fade","Steps are broken down at first and removed as they improve.",false],
+      ["example","Worked example","A short example they can open before trying.",false],
+      ["video","Help video link","A button that opens your video.",false],
+      ["spanish","Spanish option","A toggle to switch instructions to Spanish.",false],
+      ["modified","Modified version","Simpler numbers, fewer problems, more support (for IEP/504 students).",false],
+      ["shorttext","Short on-screen text","Only the directions students need. No pep talks or explanations of the design.",true]
+    ],
+    studentTools: [
+      ["toolbar","Tools bar at the top","Tools in one clearly labeled bar.",true],
+      ["whiteboard","Pop-up whiteboard","Optional, not always on. Saves a picture of their work.",false],
+      ["calculator","Calculator","Built in, with each problem's entries saved.",false],
+      ["pdf","Download my work (PDF)","A PDF of their work to upload to the LMS.",false],
+      ["aihints","AI hints (advanced)","Uses a Gemini API key. Hints only, never answers.",false]
+    ],
+    studentFun: [
+      ["mascot","Mascot","A character drawn in code that reacts to answers.",false],
+      ["points","Points, streaks, or progress bar","Visible progress while they work.",true],
+      ["sound","Sound effects","Short sounds with a mute button.",false],
+      ["celebrate","End celebration","Something fun when they finish.",true]
+    ],
+    teacherOpts: [
+      ["live","Live progress by period","Table that updates every 30 seconds, filtered by period.",true],
+      ["detail","Each student's attempts","Click a student to see every answer and attempt.",true],
+      ["levels","Level reached","Shows the highest level each student showed.",true],
+      ["reset","Reset a student","Clears one student's progress so they can start over.",true],
+      ["openclose","Open or close the activity","A switch to lock it outside class time.",false],
+      ["projector","Projector view","A big-screen view with names hidden (?view=projector).",false],
+      ["control","Teacher-run rounds","You start, pause, and move to the next round.",false],
+      ["preview","Try it as a student","Preview the student side without saving data.",true]
+    ],
+    reflectOpts: [
+      ["r_data","Their own data","Shows their first-try accuracy and which problems they missed.",true],
+      ["r_hard","Hardest part and why","Which step or problem was hardest and why.",true],
+      ["r_next","What they'll do differently","What they'll do differently next time.",true],
+      ["r_conf","Confidence rating","How confident they feel, 1 to 4, with a reason.",false],
+      ["r_pdf","Reflection on the PDF","Their answers print on the downloadable PDF.",true]
+    ]
+  };
+
+  var TYPE_TEXT = {
+    practice:"Self-paced practice set. Problems start at the lowest selected level and get harder as students succeed.",
+    checkin:"Low-stakes check-in that feels like a short quiz. Students see which level they showed, then get a personalized plan for what to practice. Do not mention grades or points toward a grade.",
+    studyguide:"Adaptive study guide. Students choose what to practice. Short mini-lessons and scaffolds appear for skills they miss.",
+    guided:"Guided, highly scaffolded practice. Each problem is broken into steps at first; scaffolds are removed one at a time as students show they can do the step on their own.",
+    discovery:"Discovery intro. Students work through examples and notice the pattern before the rule is named. Ungraded.",
+    escape:"Escape room. Stages are locked; each correct answer (or set of answers) gives a code or key that unlocks the next stage, ending in a final escape.",
+    competition:"Whole-class group competition. The teacher runs rounds from a projector view; groups submit from their own devices; a live scoreboard shows on the projector.",
+    game:"Game where solving problems powers the gameplay (for example, correct answers give moves, energy, or unlocks).",
+    mystery:"Mystery or story activity. Solving problems reveals clues that lead students to a final answer.",
+    custom:"See my description below."
+  };
+  var GROUP_TEXT = {
+    solo:"Students work on their own.",
+    partners:"Students work with a partner. Partners may be on separate devices; record both names on their work.",
+    groups:"Students work in small groups of 3 to 5. Record all group members on their work.",
+    whole:"The whole class works together, led from the projector.",
+    choice:"Students choose to work solo, with a partner, or in a trio, and enter their partners' names."
+  };
+  var VIBE_TEXT = {
+    pastel:"Bright and playful: soft pastel colors, rounded shapes and titles. Not dramatic: avoid heavy outlines, big shadows, or very saturated colors.",
+    clean:"Clean and simple: lots of white space, one or two calm accent colors.",
+    pixel:"Retro pixel-art game style, kept bright and readable. Draw any art with CSS, SVG, or canvas (no image files).",
+    nature:"Calm and outdoorsy: soft greens, sky blues, and warm neutrals.",
+    theme:"Match the theme in my description, kept bright and readable."
+  };
+
+  /* ---------- Build UI ---------- */
+  function makeOpt(key, label, small, checked){
+    var l = document.createElement("label"); l.className = "opt";
+    l.innerHTML = '<input type="checkbox" data-opt="'+key+'"'+(checked?' checked':'')+'><span><b></b><small></small></span>';
+    l.querySelector("b").textContent = label; l.querySelector("small").textContent = small;
+    return l;
+  }
+  Object.keys(OPTS).forEach(function(box){
+    var el = $(box);
+    OPTS[box].forEach(function(o){ el.appendChild(makeOpt(o[0],o[1],o[2],o[3])); });
+  });
+
+  var pc = $("periodChecks");
+  for (var p=0; p<=8; p++){
+    var c = document.createElement("label"); c.className="chip";
+    c.innerHTML = '<input type="checkbox" data-period="'+p+'"><span>Period '+p+'</span>';
+    pc.appendChild(c);
+  }
+
+  var lv = $("levels");
+  for (var i=1;i<=4;i++){
+    var d = document.createElement("div"); d.className="level";
+    d.innerHTML = '<input type="checkbox" id="lvOn'+i+'" aria-label="Include Level '+i+'">'+
+      '<div><label class="lname" for="lvTxt'+i+'">Level '+i+'</label><textarea id="lvTxt'+i+'" placeholder="What a student at Level '+i+' can do"></textarea></div>';
+    lv.appendChild(d);
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(id){
+    tabs.forEach(function(t){
+      var on = t.id === id;
+      t.setAttribute("aria-selected", on ? "true":"false");
+      $(t.getAttribute("aria-controls")).classList.toggle("active", on);
+    });
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.id); }); });
+  $("toSetup").addEventListener("click", function(){ showTab("t-setup"); });
+  document.querySelectorAll("[data-goto]").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); showTab(a.getAttribute("data-goto"));
+      setTimeout(function(){ var t=$(a.getAttribute("href").slice(1)); if(t) t.scrollIntoView(); },50); });
+  });
+
+  /* ---------- Screenshots (fall back to placeholders) ---------- */
+  document.querySelectorAll("figure.shot").forEach(function(f, idx){
+    var src = IMG_BASE + f.getAttribute("data-img");
+    var label = f.getAttribute("data-label");
+    var img = new Image();
+    img.alt = label;
+    img.onload = function(){ f.innerHTML=""; f.appendChild(img); };
+    img.onerror = function(){
+      f.innerHTML = '<div class="ph"><b>Screenshot coming soon</b></div><figcaption></figcaption>';
+      f.querySelector("figcaption").textContent = label;
+    };
+    img.src = src;
+  });
+
+  /* ---------- Show/hide dependent fields ---------- */
+  function opt(key){ var e=document.querySelector('[data-opt="'+key+'"]'); return !!(e && e.checked); }
+  function syncDeps(){
+    $("mascotField").hidden = !opt("mascot");
+    $("videoField").hidden = !opt("video");
+    $("reflectBox").hidden = !$("reflectOn").checked;
+    $("typeHint").textContent = TYPE_TEXT[$("actType").value] || "";
+    var em = $("tEmail").value.trim();
+    var dom = em.indexOf("@")>0 ? em.split("@")[1] : "";
+    $("domainHint").textContent = dom ? "Students need @"+dom+" accounts to open the activity." : "Students need accounts in the same school domain.";
+  }
+  document.addEventListener("change", function(){ syncDeps(); save(); });
+  document.addEventListener("input", function(e){ if(e.target.id==="tEmail") syncDeps(); saveSoon(); });
+  $("actType").addEventListener("change", function(){
+    var t = $("actType").value;
+    if (t==="competition"){ setOpt("projector",true); setOpt("control",true); if($("grouping").value==="solo") $("grouping").value="groups"; }
+    if (t==="escape" && $("grouping").value==="solo") $("grouping").value="partners";
+    syncDeps(); save();
+  });
+  function setOpt(k,v){ var e=document.querySelector('[data-opt="'+k+'"]'); if(e) e.checked=v; }
+
+  /* ---------- Split pasted scale ---------- */
+  $("splitBtn").addEventListener("click", function(){
+    var txt = $("scalePaste").value;
+    if(!txt.trim()){ $("splitStatus").textContent="Paste your scale first."; return; }
+    var re = /(?:^|\n|\s)(?:level|lvl)?\s*([1-4])(?:\.0)?\s*[:.)\-–—]\s*/gi;
+    var hits=[], m;
+    while((m=re.exec(txt))!==null){ hits.push({n:+m[1], start:m.index, end:re.lastIndex}); }
+    // keep the first occurrence of each level, in order
+    var seen={}, keep=[];
+    hits.forEach(function(h){ if(!seen[h.n]){ seen[h.n]=1; keep.push(h);} });
+    if(!keep.length){ $("splitStatus").textContent="I couldn't find \"Level 1\", \"Level 2\"... Type each level in its own box."; return; }
+    keep.forEach(function(h,k){
+      var stop = k+1<keep.length ? keep[k+1].start : txt.length;
+      $("lvTxt"+h.n).value = txt.slice(h.end, stop).trim();
+    });
+    $("splitStatus").textContent = "Found "+keep.length+" level"+(keep.length>1?"s":"")+". Check the ones this activity covers.";
+    save();
+  });
+
+  /* ---------- Voice input ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var micSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  var active=null, rec=null;
+  document.querySelectorAll(".mic").forEach(function(b){
+    b.innerHTML = micSvg;
+    if(!SR){ b.hidden = true; return; }
+    b.addEventListener("click", function(){
+      if(active===b){ rec.stop(); return; }
+      if(rec){ try{rec.stop();}catch(e){} }
+      var ta = $(b.getAttribute("data-target"));
+      var base = ta.value ? ta.value.replace(/\s*$/," ") : "";
+      rec = new SR(); rec.lang="en-US"; rec.continuous=true; rec.interimResults=true;
+      var finalTxt="";
+      rec.onresult = function(ev){
+        var interim="";
+        for(var k=ev.resultIndex;k<ev.results.length;k++){
+          if(ev.results[k].isFinal) finalTxt += ev.results[k][0].transcript+" ";
+          else interim += ev.results[k][0].transcript;
+        }
+        ta.value = base + finalTxt + interim;
+      };
+      rec.onend = function(){ b.classList.remove("on"); b.setAttribute("aria-label","Speak instead of typing"); active=null; ta.value = ta.value.replace(/\s+$/,""); save(); };
+      rec.onerror = function(ev){ if(ev.error==="not-allowed") $("micHint").textContent="Your browser blocked the microphone. Allow it in the address bar, then try again."; };
+      rec.start(); active=b; b.classList.add("on"); b.setAttribute("aria-label","Stop listening");
+    });
+  });
+  if(!SR) $("micHint").textContent = "Tip: talk-to-type works in Chrome and Edge. On other browsers, use your device's dictation key.";
+
+  /* ---------- Save / load ---------- */
+  var FIELDS = ["tName","tEmail","course","lms","periodOther","sloCode","sloTitle","scalePaste","learned","actType","activityTitle","grouping","minutes","desc","mascotDesc","videoUrl","reflectCustom","vibe","fonts","extra","fixWhat","fixErr"];
+  function collect(){
+    var s={f:{},o:{},p:[],lv:{},r:$("reflectOn").checked,signin:(document.querySelector('input[name=signin]:checked')||{}).value};
+    FIELDS.forEach(function(id){ s.f[id]=$(id).value; });
+    document.querySelectorAll("[data-opt]").forEach(function(e){ s.o[e.getAttribute("data-opt")]=e.checked; });
+    document.querySelectorAll("[data-period]").forEach(function(e){ if(e.checked) s.p.push(e.getAttribute("data-period")); });
+    for(var i=1;i<=4;i++) s.lv[i]={on:$("lvOn"+i).checked, t:$("lvTxt"+i).value};
+    return s;
+  }
+  function apply(s){
+    if(!s) return;
+    FIELDS.forEach(function(id){ if(s.f && s.f[id]!=null) $(id).value=s.f[id]; });
+    document.querySelectorAll("[data-opt]").forEach(function(e){ var k=e.getAttribute("data-opt"); if(s.o && k in s.o) e.checked=s.o[k]; });
+    document.querySelectorAll("[data-period]").forEach(function(e){ e.checked = !!(s.p && s.p.indexOf(e.getAttribute("data-period"))>-1); });
+    for(var i=1;i<=4;i++){ if(s.lv && s.lv[i]){ $("lvOn"+i).checked=s.lv[i].on; $("lvTxt"+i).value=s.lv[i].t; } }
+    $("reflectOn").checked=!!s.r;
+    if(s.signin){ var r=document.querySelector('input[name=signin][value="'+s.signin+'"]'); if(r) r.checked=true; }
+    syncDeps();
+  }
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(collect())); }catch(e){} }
+  var t=null; function saveSoon(){ clearTimeout(t); t=setTimeout(save,400); }
+  try{ apply(JSON.parse(localStorage.getItem(STORE)||"null")); }catch(e){}
+  syncDeps();
+
+  $("clearAll").addEventListener("click", function(){
+    if(!confirm("Clear everything on this page?")) return;
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    location.reload();
+  });
+
+  $("loadExample").addEventListener("click", function(){
+    apply({
+      f:{tName:"Ms. Rivera",tEmail:"jrivera@yourdistrict.org",course:"Algebra 3/4",lms:"Canvas",periodOther:"",
+        sloCode:"3.1",sloTitle:"Factoring Polynomials",scalePaste:"",
+        learned:"We've covered GCF, factoring by grouping, and trinomials where a = 1. Students have NOT learned the ac method or difference of squares yet. Keep coefficients under 50.",
+        actType:"guided",activityTitle:"",grouping:"choice",minutes:"35",
+        desc:"A frog has to hop across lily pads to get home. Each lily pad is a factoring problem. For trinomials, students first find two numbers that multiply to c and add to b, then write the factors. At first every step is its own box; after two correct in a row, the steps combine. If they miss a step, show what part was right and a hint for the part that wasn't.",
+        mascotDesc:"a small pixel-art frog",videoUrl:"",reflectCustom:"",vibe:"pastel",fonts:"",extra:"Students use Chromebooks. Accept factors in either order, like (x+2)(x+3) and (x+3)(x+2)."},
+      o:{scaffolds:true,mascot:true,whiteboard:true,pdf:true},
+      p:["1","3","4"],
+      lv:{1:{on:true,t:"Factor using two methods on their own: GCF and grouping."},2:{on:true,t:"Factor using three methods, including trinomials."},3:{on:false,t:"Factor using all four methods on more complex polynomials."},4:{on:false,t:"Factor higher-degree polynomials that need more than one method."}},
+      r:true, signin:"roster"
+    });
+    save();
+    $("genStatus").textContent = "Example filled in. Change anything you like.";
+  });
+
+  /* ---------- Prompt generator ---------- */
+  function val(id){ return $(id).value.trim(); }
+  function bullet(arr){ return arr.map(function(x){ return "- "+x; }).join("\n"); }
+
+  function buildPrompt(){
+    var name=val("tName")||"the teacher", email=(val("tEmail")||"teacher@school.org").toLowerCase();
+    var domain = email.indexOf("@")>0 ? email.split("@")[1] : "our school domain";
+    var course=val("course")||"a high school math course", lms=$("lms").value;
+    var periods=[]; document.querySelectorAll("[data-period]").forEach(function(e){ if(e.checked) periods.push("Period "+e.getAttribute("data-period")); });
+    val("periodOther").split(",").forEach(function(x){ x=x.trim(); if(x) periods.push(x); });
+    if(!periods.length) periods=["Period 1"];
+
+    var levels=[], skipped=[];
+    for(var i=1;i<=4;i++){
+      var txt=val("lvTxt"+i);
+      if($("lvOn"+i).checked) levels.push("Level "+i+": "+(txt||"(no description given)"));
+      else if(txt) skipped.push("Level "+i);
+    }
+    var type=$("actType").value, signin=(document.querySelector('input[name=signin]:checked')||{}).value||"roster";
+    var hasProjector = opt("projector") || type==="competition";
+    var files = ["Code.gs","Index.html (student page)","Teacher.html (teacher page)"];
+    if(hasProjector) files.push("Projector.html (projector page)");
+
+    var P=[];
+    P.push("You are an expert Google Apps Script developer and a math instructional designer. Build a complete, ready-to-paste Google Apps Script web app: a math activity with a student side and a teacher side. I am a teacher, not a programmer, so the code must work after I paste it in, with no editing except what you tell me.");
+
+    P.push("\n## Me and my classes\n"+bullet([
+      "Teacher name shown to students: "+name,
+      "Teacher email (the only account allowed into the teacher view): "+email,
+      "Course: "+course,
+      "Class periods (use exactly these labels): "+periods.join(", "),
+      "Students sign in with school Google accounts in the "+domain+" domain.",
+      "Students will open it from: "+lms
+    ]));
+
+    var obj = "\n## Learning objective\n";
+    obj += "SLO "+(val("sloCode")||"(number)")+": "+(val("sloTitle")||"(title)")+"\n";
+    obj += levels.length ? "This activity covers ONLY these levels:\n"+bullet(levels) : "Levels: use the objective above at an on-grade level.";
+    if(skipped.length) obj += "\nDo not include content from "+skipped.join(", ")+".";
+    if(val("learned")) obj += "\nWhat students have learned so far, and limits:\n"+val("learned");
+    obj += "\nKeep the math correct. Every generated problem must have a correct answer that the app checks. Choose random numbers so answers come out clean (integers or simple fractions unless I said otherwise).";
+    P.push(obj);
+
+    var act = "\n## The activity\n";
+    if(val("activityTitle")) act += "Name: "+val("activityTitle")+"\n"; else act += "Name: suggest a short, fun name.\n";
+    act += "Type: "+TYPE_TEXT[type]+"\n";
+    act += "Grouping: "+GROUP_TEXT[$("grouping").value]+"\n";
+    if(val("minutes")) act += "Length: about "+val("minutes")+" minutes of work.\n";
+    act += "My description, in my own words:\n\"\"\"\n"+(val("desc")||"(No description. Design a strong, engaging version of the activity type above.)")+"\n\"\"\"";
+    P.push(act);
+
+    var st=[];
+    if(signin==="roster") st.push("Identify students automatically with Session.getActiveUser().getEmail(). Look up their name and period on a Roster tab (columns: Email, Name, Period). If they are not on the roster, ask once for their name and period (dropdown of my class periods), then remember it.");
+    if(signin==="google") st.push("Identify students automatically with Session.getActiveUser().getEmail(). On their first visit, ask for their name and period (dropdown of my class periods), then remember it.");
+    if(signin==="typed") st.push("Students type their first and last name and pick their period from a dropdown of my class periods. Remember it in localStorage (wrapped in try/catch) so they don't retype it.");
+    if(opt("randomized")) st.push("Randomized problems: new numbers each time, generated in JavaScript.");
+    if(opt("levelup")) st.push("Start at the lowest selected level. Move students up after they show success (for example, 3 correct in a row), and back to support if they struggle. Track the highest level each student shows.");
+    if(opt("feedback")) st.push("Specific feedback on every check: name exactly what the student did right as well as what to fix (for example, \"Your GCF is right. Check the sign in your second factor.\"). Never just \"Wrong.\"");
+    if(opt("retry")) st.push("Problem types a student misses come back later with new numbers.");
+    if(opt("showwork")) st.push("A work area for each problem (text box or the whiteboard), saved with the answer.");
+    if(opt("resume")) st.push("Save progress to the sheet so refreshing or coming back later picks up where they left off.");
+    if(opt("hints")) st.push("A Hint button on each problem with up to 2 hints that get more specific. Hints never give the final answer. Record hint use.");
+    if(opt("scaffolds")) st.push("Scaffolds that fade: early problems break each step into its own input; after students get steps right, combine steps until they solve the whole problem on their own.");
+    if(opt("example")) st.push("A \"See an example\" button with one short worked example for the current problem type.");
+    if(opt("video")) st.push("A \"Watch a video\" button that opens "+(val("videoUrl")||"[my video link]")+" in a new tab.");
+    if(opt("spanish")) st.push("An English / Español toggle that switches all instructions, buttons, hints, and feedback. Math stays the same.");
+    if(opt("modified")) st.push("A modified version for students with IEPs or 504 plans: simpler numbers, fewer problems, extra scaffolds. The teacher can turn it on for specific students from the teacher view (save this on the sheet), and the student page doesn't call attention to it.");
+    if(opt("shorttext")) st.push("Keep on-screen text short: only the directions students need. No pep talks, no long explanations, and never describe the design to students (don't say things like \"hints will fade as you improve\").");
+    if(opt("toolbar")) st.push("Put tools (calculator, whiteboard, hints, and so on) in one clearly labeled tools bar at the top.");
+    if(opt("whiteboard")) st.push("An optional pop-up whiteboard (not always on, because many students prefer paper): pen, a few colors, eraser, undo, clear; works with mouse and touch. Save a PNG snapshot with each submitted answer (store it as a small data URL or in a Drive folder the script creates).");
+    if(opt("calculator")) st.push("A built-in scientific calculator (written in plain JavaScript; don't rely on outside calculator sites). Save each problem's calculator entries with that problem.");
+    if(opt("pdf")) st.push("A \"Download my work\" button that makes a PDF with the student's name, period, date, each problem, their answer, whether it was correct on the first try"+(opt("whiteboard")?", whiteboard snapshots":"")+($("reflectOn").checked && opt("r_pdf")?", and their reflection answers":"")+", so they can upload it to "+lms+". Use jsPDF from cdn.jsdelivr.net.");
+    if(opt("aihints")) st.push("An \"Ask for help\" button that uses the Gemini API through UrlFetchApp in Code.gs. Students choose a pre-written question or fill in a sentence starter. The AI must guide with questions and never give the final answer. Keep the API key in Script Properties (key name GEMINI_API_KEY), never in the HTML, and tell me how to add it. If no key is set, hide the button.");
+    if(opt("mascot")) st.push("A mascot: "+(val("mascotDesc")||"a friendly character")+", drawn with CSS, SVG, or canvas (no image files). It reacts to right and wrong answers with a short speech bubble that gives the specific feedback.");
+    if(opt("points")) st.push("Show progress while they work (points, streaks, or a progress bar).");
+    if(opt("sound")) st.push("Short sound effects made with the Web Audio API, with a mute button. Start muted.");
+    if(opt("celebrate")) st.push("A short celebration when they finish (respect prefers-reduced-motion).");
+    P.push("\n## Student side (Index.html)\n"+bullet(st));
+
+    var te=["Opens at the same web app URL with ?view=teacher. Only "+email+" can see it; anyone else gets the student page."];
+    if(opt("live")) te.push("A live progress table that refreshes every 30 seconds, with a period filter (All plus each of my periods), sorted by name. Columns: name, period, current level/stage, problems correct, first-try accuracy, hints used, last active.");
+    if(opt("detail")) te.push("Click a student to see every attempt: the problem, their answer, correct or not, time"+(opt("whiteboard")?", and whiteboard snapshot":"")+(opt("calculator")?", and calculator entries":"")+".");
+    if(opt("levels")) te.push("Show the highest level each student showed, color coded.");
+    if(opt("reset")) te.push("A Reset button per student (with a confirm step) that clears their progress.");
+    if(opt("openclose")) te.push("An Open / Closed switch. When closed, students see a short \"This activity is closed\" message.");
+    if(hasProjector) te.push("A projector page at ?view=projector (only the teacher can open it) with large text that shows class or group progress"+(type==="competition"?" and the live scoreboard":"")+". Hide student names or show first names only.");
+    if(opt("control") || type==="competition") te.push("Teacher controls for rounds: start, pause, next round, and show the answer. Student devices follow along by polling every 3 seconds.");
+    if(opt("preview")) te.push("A \"Try it as a student\" button that opens the student side in preview mode (?view=student&preview=1) and saves nothing.");
+    te.push("Show the student link and the teacher link at the top with Copy buttons.");
+    P.push("\n## Teacher side (Teacher.html)\n"+bullet(te));
+
+    if($("reflectOn").checked){
+      var rq=[];
+      if(opt("r_data")) rq.push("Show the student their own results first (first-try accuracy, which problems they missed, hints used) and ask what the data shows about their understanding.");
+      if(opt("r_hard")) rq.push("Which step or problem was hardest, and why?");
+      if(opt("r_next")) rq.push("What will you do differently next time?");
+      if(opt("r_conf")) rq.push("How confident are you with this objective, 1 to 4? Why?");
+      val("reflectCustom").split("\n").forEach(function(x){ x=x.trim(); if(x) rq.push(x); });
+      P.push("\n## Reflection (required before finishing)\nAfter the last problem, students complete a short reflection. Each written answer needs at least one full sentence. Save answers to a Reflections tab and show them in the teacher view.\n"+bullet(rq));
+    }
+
+    var look=[VIBE_TEXT[$("vibe").value],
+      "Always a light theme, even if the device is in dark mode (set color-scheme: light).",
+      "Accessible: high contrast text, everything works with a keyboard, visible focus outlines, labels on every input, at least 16px text, buttons large enough for touch.",
+      "Works well on Chromebooks and fits a laptop screen without scrolling sideways."];
+    if(val("fonts")) look.push("Fonts: "+val("fonts")+" (from Google Fonts).");
+    look.push("Show math nicely with KaTeX from cdn.jsdelivr.net. Let students type answers in plain text (like x^2+5x+6 or (x+2)(x+3)).");
+    P.push("\n## Look and feel\n"+bullet(look));
+
+    if(val("extra")) P.push("\n## Anything else\n"+val("extra"));
+
+    var tech=[
+      "The script is bound to a Google Sheet (I open it from Extensions > Apps Script). Use SpreadsheetApp.getActiveSpreadsheet(). Never ask me for a spreadsheet ID.",
+      "Use exactly these files: "+files.join(", ")+". Keep each page's CSS and JavaScript inside its HTML file. Serve pages with HtmlService.createHtmlOutputFromFile (or a template), add a viewport meta tag with .addMetaTag, and set .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL) so the page can be embedded in "+lms+".",
+      "At the top of Code.gs put clearly labeled settings: TEACHER_EMAIL = '"+email+"', CLASS_PERIODS = "+JSON.stringify(periods)+", ACTIVITY_TITLE.",
+      "doGet(e) routes by e.parameter.view. Compare Session.getActiveUser().getEmail() (lowercased) with TEACHER_EMAIL before serving any teacher-only page or returning teacher data. Check this again inside every teacher-only server function, not just in doGet.",
+      "A setup() function that creates and formats the tabs (frozen bold header row, sensible column widths): "+(signin==="roster"?"Roster, ":"")+"Progress, Attempts"+($("reflectOn").checked?", Reflections":"")+", Settings. Safe to run more than once: never delete existing data.",
+      "Every google.script.run call has withSuccessHandler and withFailureHandler. If a call fails, show a friendly message on screen with the error text, and never leave a button stuck on \"Loading...\".",
+      "Use LockService around sheet writes. Read and write in batches (getValues/setValues), not cell by cell. Save on each submitted answer, not on every keystroke.",
+      "Check answers in JavaScript with real math logic, not exact text matching: ignore spaces and letter case, accept factors and terms in any order, and accept equivalent forms that make sense for this objective.",
+      "Do not use outside services or API keys"+(opt("aihints")?" except the Gemini API described above":"")+". Only load libraries from cdn.jsdelivr.net.",
+      "No placeholder code: no \"// add logic here\" or \"...\". Everything must work."
+    ];
+    P.push("\n## Technical requirements (follow exactly)\n"+tech.map(function(x,n){ return (n+1)+". "+x; }).join("\n"));
+
+    P.push("\n## How to answer\n"+[
+      "1. In 3 to 5 bullets, sum up your plan for the activity (and any choices you made where my description was unclear). Don't ask me questions first; make a reasonable choice and tell me.",
+      "2. Give every file in full, each in its own code block with the file name as a heading. Never shorten a file or write \"rest unchanged\". If you're running out of room, stop at the end of a file and I'll say \"continue\".",
+      "3. Give short numbered setup steps for someone new to Apps Script: paste each file (HTML files are added with + > HTML and named without .html), save, choose setup in the function dropdown and click Run, approve permissions, then Deploy > New deployment > Web app with Execute as: Me and Who has access: Anyone within "+domain+". Tell me the student link and the teacher link (add ?view=teacher"+(hasProjector?", and ?view=projector for the projector":"")+").",
+      "4. List 3 changes I could ask you for next."
+    ].join("\n"));
+
+    return P.join("\n");
+  }
+
+  $("genBtn").addEventListener("click", function(){
+    var missing=[];
+    if(!val("tEmail")) missing.push("your email");
+    if(!val("sloTitle") && !val("sloCode")) missing.push("your SLO");
+    var anyLevel=false; for(var i=1;i<=4;i++) if($("lvOn"+i).checked) anyLevel=true;
+    if(!anyLevel) missing.push("at least one level");
+    $("out").value = buildPrompt();
+    $("outBox").hidden=false;
+    $("genStatus").textContent = missing.length ? "Prompt made. You may want to add: "+missing.join(", ")+"." : "Prompt made!";
+    $("genStatus").style.color = missing.length ? "#7a5c00" : "";
+    $("outBox").scrollIntoView({behavior:"smooth",block:"start"});
+    save();
+  });
+
+  function copyText(text, statusEl, msg){
+    function done(){ statusEl.textContent = msg; setTimeout(function(){ statusEl.textContent=""; },3000); }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); }
+    else fallback();
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ statusEl.textContent="Select the text and press Ctrl + C."; } ta.remove(); }
+  }
+  $("copyBtn").addEventListener("click", function(){ copyText($("out").value, $("copyStatus"), "Copied! Paste it into a new AI chat."); });
+  $("dlBtn").addEventListener("click", function(){
+    var name = (val("sloCode")||"activity").replace(/[^\w.-]+/g,"-")+"-activity-prompt.txt";
+    var blob = new Blob([$("out").value],{type:"text/plain"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+
+  /* ---------- Fix / change message ---------- */
+  $("fixBtn").addEventListener("click", function(){
+    var type=(document.querySelector('input[name=fixType]:checked')||{}).value;
+    var what=val("fixWhat"), err=val("fixErr"), lines=[];
+    if(type==="fix"){
+      lines.push("My Apps Script web app from earlier in this chat has a problem.");
+      if(what) lines.push("What happened: "+what);
+      if(err) lines.push("The exact error message:\n\"\"\"\n"+err+"\n\"\"\"");
+      lines.push("Please explain the cause in one or two plain sentences, then fix it.");
+    } else {
+      lines.push("Please make this change to my Apps Script web app from earlier in this chat:");
+      lines.push(what||"(describe the change)");
+      if(err) lines.push("Extra detail:\n"+err);
+      lines.push("Keep everything else working the same way.");
+    }
+    lines.push("Give me the COMPLETE updated version of each file you change (not snippets), and tell me which files did not change. Remind me whether I need to run setup again, and to publish a new version under Deploy > Manage deployments.");
+    $("fixOut").value = lines.join("\n\n");
+    $("fixOutWrap").hidden=false;
+    $("fixStatus").textContent="Message ready.";
+  });
+  $("fixCopy").addEventListener("click", function(){ copyText($("fixOut").value, $("fixStatus"), "Copied! Paste it into the same AI chat."); });
+})();
+</script>
+</body>
+</html>
