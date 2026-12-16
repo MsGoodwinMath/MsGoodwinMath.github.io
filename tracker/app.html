@@ -16,7 +16,7 @@
 --ok:#2f7a4f;--okB:#e3f4ea;--warn:#8a5a00;--warnB:#fff4d6;--unit:#f39a5b;
 --soft:#faf7f3;--tint:#fff3ea;--seg:#f6efe8;--sub:#fff7f0;--hover:#f3ebe3}
 /* Teacher side: pinks, purples, blues (student pages keep the warm palette) */
-body.tpal{--arrow:#b7acd0;--line2:#cfc5e6;--bg:#f6f4fa;--line:#e4dcf2;--ink:#2b2540;--mute:#625a7a;--unit:#d6559a;--soft:#f7f3fc;--tint:#fdeef6;--seg:#efe9fa;--sub:#f6f1fd;--hover:#ece5f8;
+body.tpal{--arrow:#9c8fbf;--line2:#bfb2db;--bg:#f4f1f9;--line:#d5cbe7;--ink:#1d1730;--mute:#4b4364;--unit:#d6559a;--soft:#f7f3fc;--tint:#fdeef6;--seg:#efe9fa;--sub:#f6f1fd;--hover:#e2d9f2;
 --learn:#8cb8f0;--learnT:#24508f;--learnB:#e8f0fd;--rev:#b9a6ec;--revT:#4a3592;--revB:#f1ecfd;--as:#f0a3c8;--asT:#8c2a5c;--asB:#fdeef6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;font-weight:500;overflow-x:clip}
@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--unit);outline-o
 .ringbox{background:#fff;border:2px solid var(--line);border-radius:24px;padding:20px;text-align:center;position:sticky;top:16px}
 .ringbox h2{font-size:28px}
 .ringbox .sub{color:var(--mute);font-size:14px;margin:4px 0 8px}
-.ring{width:100%;max-width:280px;aspect-ratio:1;display:block;margin:0 auto}
+.ring{width:100%;max-width:360px;aspect-ratio:1;display:block;margin:0 auto}
 .next{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--tint);color:var(--asT);font-weight:700;font-size:15px}
 .stage{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:16px}
 .stage header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -464,6 +464,20 @@ body.tpal .top .vsel select{border:0;height:32px;border-radius:6px}
 body.tpal .top button:focus-visible,body.tpal .top select:focus-visible{outline:2px solid #f08cc0;outline-offset:2px}
 body.tpal .chip[aria-pressed=true]{background:var(--tint)}
 body.tpal h2,body.tpal h3{text-wrap:pretty}
+
+/* Teacher side: use the whole screen, stronger contrast */
+body.tpal .band{max-width:none;padding:22px 28px 44px}
+body.tpal .sside{width:250px}
+body.tpal .sname{font-size:15px;padding:8px 12px}
+body.tpal .sgrid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px}
+body.tpal .ringbox{padding:22px 24px}
+body.tpal .chip{border-color:#c4b7dc;color:#3d3556}
+body.tpal .chip:hover{border-color:#8f7fb8;color:var(--ink)}
+body.tpal .chip[aria-pressed=true]{border-color:#c2397f;color:#1d1730;background:#fbe3ef}
+body.tpal input[type=checkbox]{border-color:#9c8fbf}
+body.tpal :is(input[type=text],input:not([type]),input[type=number],input[type=date],textarea,select){border-color:#c4b7dc}
+body.tpal .k{color:var(--mute)}
+body.tpal :is(.scard,.tw,.ringbox,.spanel,.rf,.rc,.rmain,.pace,.sside,.stage,.catch){border-color:#d5cbe7}
 </style>
 </head>
 <body>
@@ -736,15 +750,15 @@ if(isT){$("nav").hidden=false;$("perBar").hidden=false;}
 const RVM=[{n:"Summarize",d:"Summarize and annotate each notes spread.",w:"every spread has a summary in your own words, one worked example, and the mistake to watch out for."},{n:"Fix it",d:"Redo the problems you missed on the Skill Builder, Core or quiz.",w:"each missed problem is corrected, with a sentence on what went wrong."},{n:"Teach it",d:"Explain one problem to a classmate or tutor.",w:"they sign or initial it, and you write down the question they asked."}];
 function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
 function ring(fr,c,k){
-  const segs=[["Learn","var(--learn)","var(--learnT)",fr[0],0],["Revise","var(--rev)","var(--revT)",fr[1],120],["Assess","var(--as)","var(--asT)",fr[2],240]];
-  let s=`<svg class="ring" viewBox="0 0 280 280" role="img" aria-label="Learning cycle progress: Learn, Revise, Assess"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--arrow,#c9bcb0)"/></marker></defs>`;
-  for(const[n,col,tc,f,a]of segs){const a0=a+6,a1=a+114;
-    s+=`<path d="${arc(140,140,104,a0,a1)}" stroke="var(--hover)" stroke-width="26" fill="none" stroke-linecap="round"/>`;
-    if(f>0)s+=`<path d="${arc(140,140,104,a0,a0+(a1-a0)*Math.min(f,1))}" stroke="${col}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
-    s+=`<path d="${arc(140,140,132,a+108,a+128)}" stroke="var(--arrow,#c9bcb0)" stroke-width="3" fill="none" marker-end="url(#ah)"/>`;
-    const m=(a+60-90)*Math.PI/180,lx=140+62*Math.cos(m),ly=140+62*Math.sin(m);
-    s+=`<text x="${lx.toFixed(0)}" y="${(ly+5).toFixed(0)}" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="16" fill="${tc}">${n}</text>`;}
-  s+=`<text x="140" y="134" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="13" fill="var(--mute)">${esc(k)} score</text><text x="140" y="168" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="40" fill="var(--ink)">${show(c.slo)}</text></svg>`;
+  const C=180,R=116,segs=[["Learn","var(--learn)","var(--learnT)",fr[0],0],["Revise","var(--rev)","var(--revT)",fr[1],120],["Assess","var(--as)","var(--asT)",fr[2],240]];
+  let s=`<svg class="ring" viewBox="0 0 360 360" role="img" aria-label="Learning cycle progress: Learn, Revise, Assess"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--arrow,#c9bcb0)"/></marker></defs>`;
+  for(const[n,col,tc,f,a]of segs){const a0=a+7,a1=a+113;
+    s+=`<path d="${arc(C,C,R,a0,a1)}" stroke="var(--hover)" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+    if(f>0)s+=`<path d="${arc(C,C,R,a0,a0+(a1-a0)*Math.min(f,1))}" stroke="${col}" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="${arc(C,C,R+30,a+110,a+130)}" stroke="var(--arrow,#c9bcb0)" stroke-width="3" fill="none" marker-end="url(#ah)"/>`;
+    const m=(a+60-90)*Math.PI/180,lx=C+(R+44)*Math.cos(m),ly=C+(R+44)*Math.sin(m);
+    s+=`<text x="${lx.toFixed(0)}" y="${(ly+6).toFixed(0)}" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="18" fill="${tc}">${n}</text>`;}
+  s+=`<text x="${C}" y="${C-22}" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="14" fill="var(--mute)">${esc(k)} score</text><text x="${C}" y="${C+26}" text-anchor="middle" font-family="League Spartan" font-weight="700" font-size="54" fill="var(--ink)">${show(c.slo)}</text></svg>`;
   return s;}
 function nextStep(k,t,c,g){
   if(!c.done){const left=learnOf(k).filter(i=>t.m[i.id]!=1).length+actsOf(k).filter(a=>a.counts&&!actOk(t.m[a.id])).length;return`Finish Learn: ${left} item${left===1?"":"s"} not recorded yet.`;}
