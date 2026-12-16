@@ -27,7 +27,7 @@
   p { margin: 0 0 10px; }
 
   /* header */
-  .head { border-radius: 22px; padding: 20px 22px; border-left: 10px solid var(--u1); background: var(--u1bg); display: flex; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .head { border-radius: 22px; padding: 20px 22px; border-left: 10px solid var(--u1); background: var(--u1bg); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
   .head h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; }
   .head .sub { margin-top: 6px; font-size: 16px; color: var(--muted); }
   .head .sub a { color: var(--ink); }
@@ -175,7 +175,7 @@
         </div>
       </div>
       <div id="termPick" hidden>
-        <div class="lbl">Term</div>
+        <div class="lbl" id="termLbl">Term</div>
         <div class="seg" role="group" aria-label="Term" id="termSeg"></div>
       </div>
       <a class="btn tracker" href="#" target="_blank" rel="noopener">My tracker ↗</a>
@@ -552,7 +552,8 @@
   function renderTermPicker() {
     var keys = classKeys(), box = $('#termPick');
     if (!term || keys.indexOf(term) < 0) term = currentTerm();
-    box.hidden = keys.length < 2;
+    box.hidden = false;
+    $('#termLbl').textContent = cls === 'p1' ? 'Semester' : 'Term';
     $('#termSeg').innerHTML = keys.map(function (k) {
       return '<button type="button" data-term="' + esc(k) + '" aria-pressed="' + (k === term) + '">' + esc(termInfo(k).name) + '</button>';
     }).join('');
