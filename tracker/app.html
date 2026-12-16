@@ -427,11 +427,12 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
 .tbar .chip small{font-weight:600;opacity:.75;margin-left:4px}
 .tnote{background:var(--learnB);color:var(--learnT);border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 .vsel{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-weight:700}.vsel select{height:34px;border:2px solid var(--line);border-radius:10px;font:inherit;font-weight:600;padding:0 6px;background:#fff}
+.top .pbar2{flex-wrap:wrap;gap:6px}.top .pbar2[hidden]{display:none}.top .vsel{margin-left:8px}.subl{color:var(--mute);font-weight:600}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><div class="dot" aria-hidden="true"></div><div><h1>Learning Cycle</h1><p>Algebra 3/4 · <span id="tname">Ms. Goodwin</span></p></div></div>
+  <div class="brand"><div class="dot" aria-hidden="true"></div><div><h1>Learning Cycle</h1><p>Algebra 3/4 · <span id="tname">Ms. Goodwin</span> <span id="subl" class="subl"></span></p></div></div>
   <div class="seg" role="group" aria-label="View" id="nav" hidden>
     <button data-v="teacher" aria-pressed="false">Teacher</button>
     <button data-v="student" aria-pressed="false">Student</button>
@@ -442,9 +443,9 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
     <button data-v="roster" aria-pressed="false">Roster</button>
     <button data-v="board" aria-pressed="false">Board</button>
   </div>
+  <span class="pbar2" id="perBar" hidden></span>
   <div class="right"><span class="whoami" id="whoami"></span><span class="save" id="save" aria-live="polite"></span></div>
 </header>
-<div class="sample" id="subbar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap" hidden><span id="subl"></span><span class="pbar2" id="perBar"></span></div>
 
 <main class="band" id="vNone" hidden><div class="empty" id="noneMsg"></div></main>
 
@@ -688,7 +689,7 @@ let showGrade=false,openStu=null,flex=false,holes=true;
 const openNd=new Set();
 if(boardOnly)document.body.classList.add("boardonly");
 $("whoami").textContent=isS?D.me.name:"";
-if(isT){$("nav").hidden=false;$("subbar").hidden=false;}
+if(isT){$("nav").hidden=false;$("perBar").hidden=false;}
 
 /* ───────── student view ───────── */
 const RVM=[{n:"Summarize",d:"Summarize and annotate each notes spread.",w:"every spread has a summary in your own words, one worked example, and the mistake to watch out for."},{n:"Fix it",d:"Redo the problems you missed on the Skill Builder, Core or quiz.",w:"each missed problem is corrected, with a sentence on what went wrong."},{n:"Teach it",d:"Explain one problem to a classmate or tutor.",w:"they sign or initial it, and you write down the question they asked."}];
@@ -1062,16 +1063,14 @@ vS.addEventListener("input",e=>{const x=e.target;if(x.dataset.f===undefined||x.d
 let showAllPace=false,pg=groupOf(curP),pt=curTerm(pg).id;
 function closeCell(k,tm){const q=quizDate(k,pg);if(!q)return`<span style="color:var(--mute)">set a quiz date</span>`;const c=addSchoolDays(q,RETAKE),late=tm.end&&c>tm.end;
   return`<b>${esc(fmtD(c))}</b>${late?`<div class="lt">after ${esc(tm.name)} ends</div>`:""}`;}
-function renderPace(){const G=GROUPS[pg]||{label:pg,terms:[]};if(!G.terms.length){$("pace").innerHTML=`<p class="k">No terms set up for this class. Add them on the Terms tab of the data Sheet.</p>`;return;}
+function renderPace(){pg=groupOf(curP);pt=curTerm(pg).id;const G=GROUPS[pg]||{label:pg,terms:[]};if(!G.terms.length){$("pace").innerHTML=`<p class="k">No terms set up for this class. Add them on the Terms tab of the data Sheet.</p>`;return;}
   const tm=G.terms.find(t=>t.id===pt)||G.terms[0],sel=assessList(pg,tm.id),tsem=tm.sem||1;
   const list=SCALES.filter(x=>showAllPace||x.sem===tsem);const semLab=v=>v===1?"Semester 1":v===2?"Semester 2":"Not planned";
   let rows="",u=0;
   for(const x of list){if(x.unit!==u){u=x.unit;rows+=`<tr class="urow"><td colspan="7">Unit ${u}${UNITS[u]?" · "+esc(UNITS[u]):""}</td></tr>`;}
     const n=itemsOf(x.k).filter(i=>i.type!=="quiz").length;
     rows+=`<tr><td><input type="checkbox" class="inc" data-k="${x.k}" ${sel.includes(x.k)?"checked":""} aria-label="Count ${x.k} in ${esc(tm.name)}"></td><td class="pk">${x.k}</td><td><details class="lvd"><summary><b>${esc(x.n)}</b><span>${esc(x.std)}</span></summary>${x.ican?`<p class="ican">${esc(x.ican)}</p>`:""}<ol class="lvl">${x.lv.filter(Boolean).map((l,i)=>`<li><b>${i+1}</b> ${esc(l)}</li>`).join("")}</ol></details></td><td><input type="date" class="qdate" data-k="${x.k}" value="${esc(quizDate(x.k,pg))}" aria-label="Estimated quiz date for ${x.k}"></td><td class="pk2">${closeCell(x.k,tm)}</td><td><button class="chip semb" data-k="${x.k}">${semLab(x.sem)}</button></td><td class="pk2">${n?`${n} assignment${n===1?"":"s"}`:`<span style="color:var(--mute)">none yet</span>`}</td></tr>`;}
-  $("pace").innerHTML=`<div class="pace"><h3>Pacing</h3><p class="k">Pick the class and term, then check the objectives that count in that term's final grade.</p>
-  <div class="prow2"><span>Class</span>${Object.keys(GROUPS).map(g=>`<button class="chip pgb" data-g="${g}" aria-pressed="${g===pg}">${esc(GROUPS[g].label)}</button>`).join("")}</div>
-  <div class="prow2"><span>${pg==="sfs"?"Semester":"Term"}</span>${G.terms.map(t=>`<button class="chip ptb" data-t="${t.id}" aria-pressed="${t.id===tm.id}">${esc(t.name)}${t.id===curTerm(pg).id?" · now":""}</button>`).join("")}</div>
+  $("pace").innerHTML=`<div class="pace"><h3>Pacing · ${esc(GROUPS[pg].label)} · ${esc(tm.name)}</h3><p class="k">Check the objectives that count in this term's final grade. Switch the class or term with Period and Term at the top.</p>
   <div class="pinfo"><span>${esc(tm.covers)}</span><span>${esc(fmtD(tm.start))} – ${esc(fmtD(tm.end))}</span>${tm.gps.map(g=>`<span>${esc(g[0])} progress grades ${esc(fmtD(g[1]))}</span>`).join("")}<span><b>Final grades post ${esc(fmtD(tm.post))}</b></span></div>
   <div class="ptools"><b>${sel.length} counting in ${esc(tm.name)}</b><button class="chip" id="checkPlanned">Check all ${semLab(tsem)} objectives</button><button class="chip" id="clearAll">Uncheck all</button><label class="up" style="margin-left:auto"><input type="checkbox" id="showAllP" ${showAllPace?"checked":""}> Show all objectives</label></div>
   <table class="ptab"><thead><tr><th>Counts</th><th></th><th>Objective <span style="font-weight:500">(click for the scale)</span></th><th>Quiz date (est.)</th><th>Retakes close</th><th>Planned for</th><th>Setup</th></tr></thead><tbody>${rows}</tbody></table></div>`;}
@@ -1199,7 +1198,7 @@ function renderPerBar(){const g=groupOf(curP),tm=curTerm(g),now=nowTerm(g),gps=g
   $("perBar").innerHTML=`<b>Period</b>${PERIODS.map(p=>`<button class="chip perb" data-p="${p}" aria-pressed="${p===curP}">${p}</button>`).join("")}`+
    `<label class="vsel"><span>${g==="sfs"?"Semester":"Term"}</span><select id="vTerm" aria-label="Term">${termsOf(g).map(t=>`<option value="${esc(t.id)}" ${t.id===tm.id?"selected":""}>${esc(t.name)}${t.id===now.id?" (now)":""}</option>`).join("")}</select></label>`+
    `<label class="vsel"><span>Grading period</span><select id="vGP" aria-label="Grading period"><option value="">Whole ${g==="sfs"?"semester":"term"}</option>${gps.map(x=>`<option value="${esc(x[0])}" ${x[0]===VIEW_GP?"selected":""}>${esc(x[0])} · posts ${esc(fmtS(x[1]))}</option>`).join("")}</select></label>`;
-  $("subl").textContent=`${fmtD(TODAY)}${curTerm(groupOf(curP)).id!==nowTerm(groupOf(curP)).id?` · viewing ${curTerm(groupOf(curP)).name}`:""}${VIEW_GP?` · ${VIEW_GP} only`:""}`;}
+  $("subl").textContent=`· ${fmtD(TODAY)}${curTerm(groupOf(curP)).id!==nowTerm(groupOf(curP)).id?` · viewing ${curTerm(groupOf(curP)).name}`:""}${VIEW_GP?` · ${VIEW_GP} only`:""}`;}
 $("perBar").addEventListener("change",e=>{
   if(e.target.id==="vTerm"){const g=groupOf(curP),t=termsOf(g).find(x=>x.id===e.target.value);VIEW_TID={};VIEW_GP="";
     if(t&&t.id!==nowTerm(g).id){Object.keys(GROUPS).forEach(g2=>{const t2=g2===g?t:termAt(g2,t.start);if(t2&&t2.id!==nowTerm(g2).id)VIEW_TID[g2]=t2.id;});}
