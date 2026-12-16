@@ -428,6 +428,12 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
 .tnote{background:var(--learnB);color:var(--learnT);border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 .vsel{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-weight:700}.vsel select{height:34px;border:2px solid var(--line);border-radius:10px;font:inherit;font-weight:600;padding:0 6px;background:#fff}
 .top .pbar2{flex-wrap:wrap;gap:6px}.top .pbar2[hidden]{display:none}.top .vsel{margin-left:8px}.subl{color:var(--mute);font-weight:600}
+.slay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}.slay>.sside[hidden]+.smain{grid-column:1/-1}
+.sside{position:sticky;top:12px;width:190px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.ssh{display:flex;justify-content:space-between;font-weight:800;font-size:14px;padding:4px 8px 8px;border-bottom:1.5px solid var(--line);margin-bottom:4px}.ssh span{color:var(--mute)}
+.sname{font:inherit;font-size:14px;font-weight:600;text-align:left;border:0;background:none;border-radius:9px;padding:7px 10px;cursor:pointer;color:var(--ink)}
+.sname:hover{background:#f6efe8}.sname[aria-pressed=true]{background:var(--learnB);color:var(--learnT);font-weight:800}
+@media(max-width:760px){.slay{grid-template-columns:1fr}.sside{position:static;width:auto;max-height:none;flex-direction:row;flex-wrap:wrap}.ssh{width:100%}}
 </style>
 </head>
 <body>
@@ -450,6 +456,9 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
 <main class="band" id="vNone" hidden><div class="empty" id="noneMsg"></div></main>
 
 <main class="band" id="vStudent" hidden>
+<div class="slay">
+<nav class="sside" id="stuSide" aria-label="Students" hidden></nav>
+<div class="smain">
   <div id="previewNote"></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px"><div class="pick" id="stuPick" style="margin:0"></div><button class="go" id="gradeBtn" aria-pressed="false" style="min-width:160px">Show my grade</button></div>
   <div class="objrow" id="sObjPick"></div>
@@ -459,6 +468,8 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
     <aside class="ringbox" id="ringBox"></aside>
     <div id="stages"></div>
   </div>
+</div>
+</div>
 </main>
 
 <main class="band" id="vTeacher" hidden>
@@ -726,7 +737,8 @@ function renderStudent(){
   const preview=isT;
   $("previewNote").innerHTML=preview?`<p class="banner">Preview of a student's page. Students check their own boxes, so checkboxes don't save here.</p>`:"";
   $("gradeBtn").setAttribute("aria-pressed",showGrade);$("gradeBtn").textContent=showGrade?"Hide my grade":"Show my grade";
-  $("stuPick").innerHTML=preview?'<span>Viewing as</span>'+(STU.length?STU.map(s=>`<button class="chip" data-s="${s.pid}" aria-pressed="${s.pid===who}">${esc(stuName(s.pid))}</button>`).join(""):`<span>No students in Period ${curP} yet.</span>`):`<span></span>`;
+  $("stuSide").hidden=!preview;$("stuPick").innerHTML="";
+  if(preview)$("stuSide").innerHTML=`<div class="ssh">Period ${curP}<span>${STU.length}</span></div>`+(STU.length?STU.map(s=>`<button class="sname" data-s="${s.pid}" aria-pressed="${s.pid===who}">${esc(stuName(s.pid))}</button>`).join(""):`<p class="k" style="margin:6px 0">No students in Period ${curP} yet.</p>`);
   if(!who){$("gradeBox").innerHTML="";$("sGrid").hidden=true;$("sObjPick").innerHTML="";$("sEmpty").innerHTML=`<div class="empty"><h2>No students yet</h2><p>Import your roster on the Roster tab.</p></div>`;return;}
   const g=groupOf(stuOf(who).period||curP);
   $("gradeBox").innerHTML=showGrade?gradePanel(who,g):"";
