@@ -426,6 +426,7 @@ input[type=checkbox]:disabled{opacity:.6;cursor:default}
 .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.tbar>span{font-weight:700;margin-right:4px}
 .tbar .chip small{font-weight:600;opacity:.75;margin-left:4px}
 .tnote{background:var(--learnB);color:var(--learnT);border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.vsel{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-weight:700}.vsel select{height:34px;border:2px solid var(--line);border-radius:10px;font:inherit;font-weight:600;padding:0 6px;background:#fff}
 </style>
 </head>
 <body>
@@ -612,7 +613,13 @@ const PERIODS=(D.periods||[]).filter(p=>p.active).map(p=>p.p).sort((a,b)=>a-b);
 const groupOf=p=>((D.periods||[]).find(x=>x.p===p)||{}).g||"vista";
 const GROUPS=D.groups||{};
 const termsOf=g=>(GROUPS[g]||{terms:[]}).terms;
-const curTerm=g=>{const ts=termsOf(g);return ts.find(t=>t.start<=TODAY&&TODAY<=t.end)||ts.find(t=>t.start>TODAY)||ts[ts.length-1]||{id:"",name:"",covers:"",start:"",end:"",post:"",gps:[],sem:1};};
+const nowTerm=g=>{const ts=termsOf(g);return ts.find(t=>t.start<=TODAY&&TODAY<=t.end)||ts.find(t=>t.start>TODAY)||ts[ts.length-1]||{id:"",name:"",covers:"",start:"",end:"",post:"",gps:[],sem:1};};
+let VIEW_TID={},VIEW_GP="";
+const curTerm=g=>{const id=VIEW_TID[g];if(id){const t=termsOf(g).find(x=>x.id===id);if(t)return t;}return nowTerm(g);};
+const gpList=tm=>{const gps=(tm.gps||[]).slice().sort((a,b)=>a[1].localeCompare(b[1]));const last=gps.length?gps[gps.length-1][1]:"";const end=tm.post||tm.end;if(end&&end>last)gps.push([tm.name+" grade",end]);return gps;};
+const gpWindow=g=>{if(!VIEW_GP)return null;const tm=curTerm(g),gps=gpList(tm),i=gps.findIndex(x=>x[0]===VIEW_GP);if(i<0)return null;return{from:i?gps[i-1][1]:"",to:gps[i][1],name:gps[i][0]};};
+const inGP=(k,g)=>{const w=gpWindow(g);if(!w)return true;const q=quizDate(k,g);return!!q&&q>w.from&&q<=w.to;};
+const visObjs=(ks,g)=>VIEW_GP?ks.filter(k=>inGP(k,g)):ks;
 const cmpK=(a,b)=>{const[x1,y1]=a.split(".").map(Number),[x2,y2]=b.split(".").map(Number);return x1-x2||y1-y2;};
 let SCALES=(D.objectives||[]).slice().sort((a,b)=>cmpK(a.k,b.k));
 let SC={};const reSC=()=>{SC={};SCALES.forEach(x=>SC[x.k]=x);};reSC();
@@ -789,11 +796,11 @@ const actStyle=v=>v==="D"?"background:#7a7068;color:#fff;border-color:#7a7068":v
 const rvLab=r=>r==="P"?"Done":r==="R"?"Not yet":"–";
 const rvStyle=r=>r==="P"?"background:var(--okB);color:var(--ok);border-color:var(--okB)":r==="R"?"background:var(--warnB);color:var(--warn);border-color:var(--warnB)":"";
 const short=n=>String(n).replace(/^\d+\.\d+ /,"");
-const objPickHtml=(cur,extra)=>'<span>Objective</span>'+objWithItems().map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===cur}">${k} ${esc(nameOf(k))}</button>`).join("")+(extra||"");
+const objPickHtml=(cur,extra)=>'<span>Objective</span>'+visObjs(objWithItems(),groupOf(curP)).map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===cur}">${k} ${esc(nameOf(k))}</button>`).join("")+(extra||"");
 function renderTeacher(){
-  const ks=objWithItems();if(obj&&!ks.includes(obj))obj=ks[0]||null;
+  const ks=visObjs(objWithItems(),groupOf(curP));if(obj&&!ks.includes(obj))obj=ks[ks.length-1]||null;
   $("objPick").innerHTML=objPickHtml(obj);
-  if(!obj){$("tWrap").hidden=true;$("mis").innerHTML="";$("stuPanel").innerHTML="";$("tEmpty").innerHTML=`<div class="empty"><h2>No assignments yet</h2><p>Add an objective's assignments on the Setup tab, and they'll show up here as gradebook columns.</p></div>`;return;}
+  if(!obj){$("tWrap").hidden=true;$("mis").innerHTML="";$("stuPanel").innerHTML="";$("tEmpty").innerHTML=VIEW_GP?`<div class="empty"><h2>Nothing quizzed in ${esc(VIEW_GP)}</h2><p>No objective has a quiz date in ${esc(VIEW_GP)} for this period. Pick "Whole term" at the top to see everything.</p></div>`:`<div class="empty"><h2>No assignments yet</h2><p>Add an objective's assignments on the Setup tab, and they'll show up here as gradebook columns.</p></div>`;return;}
   $("tEmpty").innerHTML="";$("tWrap").hidden=false;
   const g=groupOf(curP),L=learnOf(obj),A=actsOf(obj),X=extsOf(obj),cl=closesOf(obj,g);
   $("tTitle").textContent=`${obj} ${nameOf(obj)} · Period ${curP}`;
@@ -876,7 +883,7 @@ spEl.addEventListener("input",e=>{const x=e.target;if(x.id==="cNote")convDraft.n
 
 /* ───────── stats ───────── */
 function renderStats(){
-  const ks=objWithItems();if(obj&&!ks.includes(obj))obj=ks[0]||null;
+  const ks=visObjs(objWithItems(),groupOf(curP));if(obj&&!ks.includes(obj))obj=ks[ks.length-1]||null;
   $("statPick").innerHTML=objPickHtml(obj);
   if(!obj){$("sTitle").textContent="";$("sSub").textContent="";$("sBody").innerHTML=`<div class="empty"><h2>Nothing to count yet</h2><p>Add assignments on the Setup tab first.</p></div>`;return;}
   const g=groupOf(curP),n=STU.length,rows=STU.map(s=>{const t=recT(obj,s.pid);return{s,t,c:calc(obj,t)};});
@@ -1106,22 +1113,22 @@ function parsePaste(text){const lines=splitRows(text);
   return{rows,hasPeriod:peri>=0&&rows.some(r=>r.period),mode:hi>=0?"header":"columns I and J"+(peri===3?", period from column D":"")};}
 let impPlan=null,rEdit=null,rTermId=null;
 const rG=()=>groupOf(curP);
-function rTerm(){const ts=termsOf(rG()),cur=curTerm(rG());let t=ts.find(x=>x.id===rTermId);if(!t||t.end<cur.start)t=cur;rTermId=t.id;return t;}
-const isNow=tm=>tm.id===curTerm(rG()).id;
-const termAt=(g,date)=>{const ts=termsOf(g);return ts.find(t=>t.start<=date&&date<=t.end)||ts.find(t=>t.start>=date)||curTerm(g);};
+function rTerm(){return curTerm(rG());}
+const isNow=tm=>tm.id===nowTerm(rG()).id;
+const termAt=(g,date)=>{const ts=termsOf(g);return ts.find(t=>t.start<=date&&date<=t.end)||ts.find(t=>t.start>=date)||nowTerm(g);};
 const termFor=(p,tm)=>groupOf(p)===rG()?tm:termAt(groupOf(p),tm.start);
 function renderRoster(){
-  const tm=TERMS_OK?rTerm():curTerm(rG()),now=isNow(tm),cur=curTerm(rG());
-  $("rTerms").hidden=!TERMS_OK;$("rTerms").innerHTML=`<span>Term</span>`+termsOf(rG()).filter(t=>t.end>=cur.start).map(t=>`<button class="chip rtb" data-t="${esc(t.id)}" aria-pressed="${t.id===tm.id}">${esc(t.name)}${t.id===cur.id?"<small>now</small>":`<small>starts ${esc(fmtD(t.start))}</small>`}</button>`).join("");
+  const tm=TERMS_OK?rTerm():nowTerm(rG()),now=isNow(tm),cur=nowTerm(rG());
+  $("rTerms").hidden=true;$("rTerms").innerHTML=`<span>Term</span>`+termsOf(rG()).filter(t=>t.end>=cur.start).map(t=>`<button class="chip rtb" data-t="${esc(t.id)}" aria-pressed="${t.id===tm.id}">${esc(t.name)}${t.id===cur.id?"<small>now</small>":`<small>starts ${esc(fmtD(t.start))}</small>`}</button>`).join("");
   $("rPer").innerHTML=PERIODS.map(p=>`<option value="${p}" ${p===curP?"selected":""}>Period ${p}</option>`).join("");
   const all=sortStu(D.students.filter(s=>s.period===curP&&inTerm(s,tm))),act=all.filter(s=>!now||s.status!=="Left"),left=now?all.filter(s=>s.status==="Left"):[];
-  $("rTitle").textContent=`Period ${curP} · ${tm.name}`;$("rSub").textContent=`${act.length} ${now?"active":"signed up so far"}${left.length?` · ${left.length} left the class`:""}`;
+  $("rTitle").textContent=`Period ${curP} · ${tm.name}`;$("rSub").textContent=`${act.length} ${now?"active":tm.start>TODAY?"signed up so far":"in this term"}${left.length?` · ${left.length} left the class`:""}`;
   const tr=s=>s.pid===rEdit?`<tr class="redit"><td colspan="4"><div class="addst"><label class="fld">Last name<input id="eLast" value="${esc(s.last||"")}"></label><label class="fld">First name<input id="eFirst" value="${esc(s.first||"")}"></label><label class="fld">Email<input id="eEmail" value="${esc(s.email||"")}" style="width:240px"></label><label class="fld">Period<select id="ePer" class="rsel" style="margin:0">${PERIODS.map(p=>`<option value="${p}" ${p===s.period?"selected":""}>Period ${p}</option>`).join("")}</select></label><button class="go" id="eSave" data-pid="${s.pid}">Save</button><button class="chip" id="eCancel">Cancel</button></div><p class="k" style="margin:4px 0 0">Perm ID ${esc(s.pid)} · leave Email blank to rebuild it from the first name and perm ID.</p><p class="msg" id="eMsg"></p></td></tr>`
     :`<tr><td><b>${esc(s.last?s.last+", "+s.first:s.name)}</b><div class="em">${esc(s.email)}</div></td><td>${esc(s.pid)}</td><td><button class="chip edb" data-pid="${s.pid}">Edit</button> <button class="chip xtb" data-pid="${s.pid}" aria-pressed="${!!s.ext}" title="Adds ${EXT} school days to their window">Extended time</button></td><td>${now?`<button class="chip stb" data-pid="${s.pid}" data-st="${s.status==="Left"?"Active":"Left"}">${s.status==="Left"?"Bring back":"Mark left"}</button>`:`<button class="chip ttb" data-pid="${s.pid}">Take out of ${esc(tm.name)}</button>`}</td></tr>`;
-  $("rList2").innerHTML=(now?"":`<p class="tnote">${esc(tm.name)} starts ${esc(fmtD(tm.start))}. These students show up in your class lists that day. Until then you keep seeing your ${esc(cur.name)} class.</p>`)+(act.length?`<table class="rost"><thead><tr><th>Student</th><th>Perm ID</th><th></th><th></th></tr></thead><tbody>${act.map(tr).join("")}</tbody></table>`:`<p class="k">No students in ${esc(tm.name)} yet. Import the roster on the left.</p>`);
+  $("rList2").innerHTML=(now||tm.start<=TODAY?"":`<p class="tnote">${esc(tm.name)} starts ${esc(fmtD(tm.start))}. These students show up in your class lists that day. Until then you keep seeing your ${esc(cur.name)} class.</p>`)+(act.length?`<table class="rost"><thead><tr><th>Student</th><th>Perm ID</th><th></th><th></th></tr></thead><tbody>${act.map(tr).join("")}</tbody></table>`:`<p class="k">No students in ${esc(tm.name)} yet. Import the roster on the left.</p>`);
   if(left.length)$("rList2").innerHTML+=`<details style="margin-top:12px"><summary class="k" style="cursor:pointer">Left the class (${left.length})</summary><table class="rost"><tbody>${left.map(tr).join("")}</tbody></table></details>`;
   $("sheetLink").innerHTML=D.sheetUrl?`All data lives in your Google Sheet: <a class="lnk" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">open the data Sheet</a>. Fix a student's email on its Roster tab if their sign-in doesn't match.`:"";}
-function fillFor(periods){const f={};periods.forEach(p=>{f[p]=curTerm(groupOf(p)).id;});return f;}
+function fillFor(periods){const f={};periods.forEach(p=>{f[p]=nowTerm(groupOf(p)).id;});return f;}
 function previewImport(){const box=$("rPreview"),res=parsePaste($("rPaste").value);
   if(res.error){box.innerHTML=`<p class="msg" style="color:#a33">${esc(res.error)}</p>`;impPlan=null;return;}
   const tm=rTerm(),now=isNow(tm);
@@ -1136,13 +1143,13 @@ function previewImport(){const box=$("rPreview"),res=parsePaste($("rPaste").valu
     if(now&&s.status==="Left")back.push(r);if(s.period!==r.period)mov.push({...r,from:s.period});if(s.first!==r.first||s.last!==r.last)ren.push({...r,old:s.last+", "+s.first});});
   const inT=s=>inTerm(s,termFor(s.period,tm));
   const miss=D.students.filter(s=>periods.includes(s.period)&&(!now||s.status!=="Left")&&inT(s)&&!seen.has(s.pid));
-  const notNext=now?[]:D.students.filter(s=>periods.includes(s.period)&&s.status!=="Left"&&inTerm(s,curTerm(groupOf(s.period)))&&!seen.has(s.pid)&&!inT(s));
+  const notNext=now?[]:D.students.filter(s=>periods.includes(s.period)&&s.status!=="Left"&&inTerm(s,nowTerm(groupOf(s.period)))&&!seen.has(s.pid)&&!inT(s));
   impPlan={list,periods,now};
   const col=(t,arr,f)=>`<div class="pv"><b>${t} · ${arr.length}</b>${arr.length?`<ul>${arr.slice(0,60).map(f).join("")}</ul>`:""}</div>`;
   const tn=p=>termFor(p,tm).name;
   box.innerHTML=`<p class="k" style="margin-top:12px">Read ${res.rows.length} students (${esc(res.mode)})${res.hasPeriod?`, using the Period column: ${periods.map(p=>"Period "+p).join(", ")}`:` into Period ${target}`}, for <b>${esc([...new Set(periods.map(tn))].join(" / "))}</b>.${skipped.size?` Skipped period ${[...skipped].join(", ")} (not set up here).`:""}</p>
   <div class="prev">${now?col("New",add,r=>`<li>${esc(r.last)}, ${esc(r.first)} · P${r.period}</li>`):col("Joining "+tm.name,add,r=>`<li>${esc(r.last)}, ${esc(r.first)} · P${r.period}${r.carry?" · continuing":""}</li>`)}${now?"":col("Already in "+tm.name,already,r=>`<li>${esc(r.last)}, ${esc(r.first)}</li>`)}${col("Name updates",ren,r=>`<li>${esc(r.old)} → ${esc(r.last)}, ${esc(r.first)}</li>`)}${col(now?"Period changes":"Period changes (apply now)",mov,r=>`<li>${esc(r.last)}, ${esc(r.first)} · P${r.from} → P${r.period}</li>`)}${now?col("Coming back",back,r=>`<li>${esc(r.last)}, ${esc(r.first)}</li>`):""}${now?col("Not in this file",miss,s=>`<li>${esc(s.last)}, ${esc(s.first)} · P${s.period}</li>`):col("Not continuing",notNext,s=>`<li>${esc(s.last)}, ${esc(s.first)} · P${s.period}</li>`)}</div>
-  ${!now&&notNext.length?`<p class="k">Students not in this file stay in your ${esc(curTerm(rG()).name)} class until it ends, then drop off your lists. Their scores stay.</p>`:""}
+  ${!now&&notNext.length?`<p class="k">Students not in this file stay in your ${esc(nowTerm(rG()).name)} class until it ends, then drop off your lists. Their scores stay.</p>`:""}
   ${now&&miss.length?(()=>{const base=D.students.filter(s=>periods.includes(s.period)&&s.status!=="Left"&&inT(s)).length,many=miss.length>Math.max(3,base*0.3);
     return`${many?`<p class="note">${miss.length} of your ${base} current students aren't in this file. If this isn't your whole roster, leave the box below unchecked.</p>`:""}<label class="up"><input type="checkbox" id="rLeft" ${many?"":"checked"}> Mark the ${miss.length} not in this file as "left the class" (their scores stay)</label>`;})():""}
   <button class="go" id="rDo" style="margin-top:8px">Import ${list.length} students into ${esc([...new Set(periods.map(tn))].join(" / "))}</button>`;}
@@ -1152,7 +1159,7 @@ $("vRoster").addEventListener("click",e=>{const b=e.target.closest("button");if(
     busy(call("apiImportRoster",impPlan.list,{markLeft:impPlan.now&&!!(lb&&lb.checked),periods:impPlan.periods,fill:fillFor(impPlan.periods)})).then(r=>{D.students=r.students;setPeriod(curP);if(!who&&STU[0])who=STU[0].pid;impPlan=null;$("rPaste").value="";
       $("rPreview").innerHTML=`<p class="msg" style="color:var(--ok)">Done: ${r.added} added, ${r.updated} updated${r.left?`, ${r.left} marked left`:""}.</p>`;renderRoster();}).catch(()=>{b.disabled=false;b.textContent="Try again";});return;}
   if(b.classList.contains("rtb")){rTermId=b.dataset.t;rEdit=null;impPlan=null;$("rPreview").innerHTML="";renderRoster();return;}
-  if(b.classList.contains("ttb")){const tm=rTerm(),s=stuOf(b.dataset.pid);b.disabled=true;busy(call("apiSetTerm",b.dataset.pid,tm.id,false,curTerm(groupOf(s.period)).id)).then(v=>{D.students=v;setPeriod(curP);renderRoster();}).catch(()=>{b.disabled=false;});return;}
+  if(b.classList.contains("ttb")){const tm=rTerm(),s=stuOf(b.dataset.pid);b.disabled=true;busy(call("apiSetTerm",b.dataset.pid,tm.id,false,nowTerm(groupOf(s.period)).id)).then(v=>{D.students=v;setPeriod(curP);renderRoster();}).catch(()=>{b.disabled=false;});return;}
   if(b.classList.contains("edb")){rEdit=b.dataset.pid;renderRoster();const f=$("eLast");if(f)f.focus();return;}
   if(b.id==="eCancel"){rEdit=null;renderRoster();return;}
   if(b.id==="eSave"){const m=$("eMsg"),f={last:$("eLast").value.trim(),first:$("eFirst").value.trim(),email:$("eEmail").value.trim(),period:+$("ePer").value};
@@ -1188,8 +1195,16 @@ function renderBoard(){
 $("flexBtn").addEventListener("click",()=>{flex=!flex;renderBoard();});
 
 /* ───────── shell ───────── */
-function renderPerBar(){$("perBar").innerHTML=`<b>Period</b>${PERIODS.map(p=>`<button class="chip perb" data-p="${p}" aria-pressed="${p===curP}">${p}</button>`).join("")}`;
-  $("subl").textContent=`${curTerm(groupOf(curP)).name||""}${curTerm(groupOf(curP)).name?" · ":""}${fmtD(TODAY)}`;}
+function renderPerBar(){const g=groupOf(curP),tm=curTerm(g),now=nowTerm(g),gps=gpList(tm);
+  $("perBar").innerHTML=`<b>Period</b>${PERIODS.map(p=>`<button class="chip perb" data-p="${p}" aria-pressed="${p===curP}">${p}</button>`).join("")}`+
+   `<label class="vsel"><span>${g==="sfs"?"Semester":"Term"}</span><select id="vTerm" aria-label="Term">${termsOf(g).map(t=>`<option value="${esc(t.id)}" ${t.id===tm.id?"selected":""}>${esc(t.name)}${t.id===now.id?" (now)":""}</option>`).join("")}</select></label>`+
+   `<label class="vsel"><span>Grading period</span><select id="vGP" aria-label="Grading period"><option value="">Whole ${g==="sfs"?"semester":"term"}</option>${gps.map(x=>`<option value="${esc(x[0])}" ${x[0]===VIEW_GP?"selected":""}>${esc(x[0])} · posts ${esc(fmtS(x[1]))}</option>`).join("")}</select></label>`;
+  $("subl").textContent=`${fmtD(TODAY)}${curTerm(groupOf(curP)).id!==nowTerm(groupOf(curP)).id?` · viewing ${curTerm(groupOf(curP)).name}`:""}${VIEW_GP?` · ${VIEW_GP} only`:""}`;}
+$("perBar").addEventListener("change",e=>{
+  if(e.target.id==="vTerm"){const g=groupOf(curP),t=termsOf(g).find(x=>x.id===e.target.value);VIEW_TID={};VIEW_GP="";
+    if(t&&t.id!==nowTerm(g).id){Object.keys(GROUPS).forEach(g2=>{const t2=g2===g?t:termAt(g2,t.start);if(t2&&t2.id!==nowTerm(g2).id)VIEW_TID[g2]=t2.id;});}
+    setPeriod(curP);who=STU[0]&&STU[0].pid;openStu=null;selStu=null;sObj=null;render();}
+  else if(e.target.id==="vGP"){VIEW_GP=e.target.value;render();}});
 $("perBar").addEventListener("click",e=>{const b=e.target.closest(".perb");if(!b)return;setPeriod(+b.dataset.p);who=STU[0]&&STU[0].pid;openStu=null;selStu=null;sObj=null;pg=groupOf(curP);pt=curTerm(pg).id;render();});
 const VIEWS={student:"vStudent",teacher:"vTeacher",stats:"vStats",refl:"vRefl",pace:"vPace",setup:"vSetup",roster:"vRoster",board:"vBoard",print:"vPrint"};
 function render(){if(isT)renderPerBar();
