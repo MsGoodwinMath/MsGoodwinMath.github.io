@@ -10,7 +10,7 @@
   var PAGES = [
     { group: 'Class', label: 'Notebook',        href: '/',                    note: 'Interactive notebook' },
     { group: 'Class', label: 'Lessons',         href: '/lessons/',            note: 'Lesson videos' },
-    { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Apps Script checklist' },
+    { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Learning Cycle tracker' },
     { group: 'Class', label: 'Syllabus',        href: '/syllabus/',           note: 'Course syllabus with live dates' },
     { group: 'Class', label: 'Learning outcomes', href: '/scales/',          note: 'Proficiency scales for every objective' },
     { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Add lessons and notebook pages' },
