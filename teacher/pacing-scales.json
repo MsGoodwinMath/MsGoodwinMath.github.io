@@ -275,8 +275,8 @@
   "inb": [
    {
     "n": 21,
-    "en": "Radical",
-    "es": "radical",
+    "en": "Radical / radical equation",
+    "es": "radical / ecuación radical",
     "pp": 30
    },
    {
@@ -403,42 +403,48 @@
   "inb": [
    {
     "n": 1,
+    "en": "Linear equation",
+    "es": "ecuación lineal",
+    "pp": 40
+   },
+   {
+    "n": 2,
     "en": "Slope",
     "es": "pendiente",
     "pp": 40
    },
    {
-    "n": 2,
+    "n": 3,
     "en": "x-intercept",
     "es": "intersección con el eje x",
     "pp": 40
    },
    {
-    "n": 3,
+    "n": 4,
     "en": "y-intercept",
     "es": "intersección con el eje y",
     "pp": 40
    },
    {
-    "n": 4,
+    "n": 5,
     "en": "Slope-intercept form",
     "es": "forma pendiente-intersección",
     "pp": 40
    },
    {
-    "n": 5,
+    "n": 6,
     "en": "Standard form",
     "es": "forma estándar",
     "pp": 40
    },
    {
-    "n": 6,
+    "n": 7,
     "en": "Horizontal line",
     "es": "recta horizontal",
     "pp": 40
    },
    {
-    "n": 7,
+    "n": 8,
     "en": "Vertical line",
     "es": "recta vertical",
     "pp": 40
@@ -483,19 +489,19 @@
   ],
   "inb": [
    {
-    "n": 8,
+    "n": 9,
     "en": "Point-slope form",
     "es": "forma punto-pendiente",
     "pp": 42
    },
    {
-    "n": 9,
+    "n": 10,
     "en": "Parallel lines",
     "es": "rectas paralelas",
     "pp": 46
    },
    {
-    "n": 10,
+    "n": 11,
     "en": "Perpendicular lines",
     "es": "rectas perpendiculares",
     "pp": 46
@@ -540,25 +546,25 @@
   ],
   "inb": [
    {
-    "n": 11,
+    "n": 12,
     "en": "System of equations",
     "es": "sistema de ecuaciones",
     "pp": 48
    },
    {
-    "n": 12,
+    "n": 13,
     "en": "Solution of a system",
     "es": "solución de un sistema",
     "pp": 48
    },
    {
-    "n": 13,
+    "n": 14,
     "en": "Substitution",
     "es": "sustitución",
     "pp": 50
    },
    {
-    "n": 14,
+    "n": 15,
     "en": "Elimination",
     "es": "eliminación",
     "pp": 50
@@ -599,12 +605,12 @@
   ],
   "inb": [
    {
-    "n": 15,
+    "n": 16,
     "en": "Linear inequality",
     "es": "desigualdad lineal"
    },
    {
-    "n": 16,
+    "n": 17,
     "en": "Boundary line",
     "es": "recta frontera"
    }
