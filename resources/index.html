@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Resources | Ms. Goodwin</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/resources/builder.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <h1>Teacher Resources</h1>
+    <p>Free tools for building your own math activities and Canvas pages with AI. You describe what you want, the tool writes a strong prompt, and the AI writes the code. You don't need to know how to code.</p>
+    <span class="by">Made by Ms. Goodwin · Algebra 3/4 · Vista High School</span>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="padding:28px 20px 60px">
+  <div class="hub">
+    <a class="tool" href="/activity-builder/">
+      <span class="badge b1">1</span>
+      <h2>Activity Prompt Builder</h2>
+      <p>Interactive math activities on Google Apps Script, with a student side, a teacher dashboard, and work saved to your own Google Sheet. Pick levels, features, and reflections.</p>
+      <span class="go">Build an activity →</span>
+    </a>
+    <a class="tool" href="/canvas-builder/">
+      <span class="badge b2">2</span>
+      <h2>Canvas Page Prompt Builder</h2>
+      <p>Clean, accessible Canvas pages in one of four styles. Describe what students do, add your links, and paste the result into the Canvas HTML editor.</p>
+      <span class="go">Build a Canvas page →</span>
+    </a>
+    <a class="tool" href="/prompt-guide/">
+      <span class="badge b3">3</span>
+      <h2>Write Your Own Prompt</h2>
+      <p>For anything else. A step-by-step guide to saying exactly what you need, who it's for, which tools and limits you have, and what you want back. Your prompt builds as you go.</p>
+      <span class="go">Start writing →</span>
+    </a>
+  </div>
+
+  <div class="card" id="which-ai" style="margin-top:26px">
+    <h2>Which AI should I use?</h2>
+    <p><b>I recommend <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (claude.ai) (opens in a new tab).</b> In my experience it follows long, detailed prompts like these most closely, writes complete code files, and can show you a preview of an HTML page right in the chat. The prompts also work in ChatGPT and Gemini. If your district provides one of those, use it.</p>
+    <h3 style="margin-top:18px">Know the limits first</h3>
+    <ul class="limits">
+      <li><b>Check your district's rules.</b> Your district may not approve Claude, or any AI tool, for school work. Use the tool your district allows.</li>
+      <li><b>Never paste student information.</b> No names, emails, ID numbers, or grades in any AI chat. The prompts here don't need them.</li>
+      <li><b>Free accounts have usage limits.</b> A big Apps Script activity is a lot of code and can use up a free account's messages for a few hours. Start the chat when you have time to finish it, and keep fixes in the same chat.</li>
+      <li><b>Long code can get cut off.</b> If a file stops partway, type <i>"Continue exactly where you stopped, inside the same code block."</i></li>
+      <li><b>It can't do the setup for you.</b> The AI doesn't paste code into Apps Script or Canvas or log in to your accounts. You paste, deploy, and test. The setup guides walk you through it.</li>
+      <li><b>The chat preview isn't the real test.</b> Claude's preview can show what an HTML page looks like, but it can't run the Google parts (saving to your sheet, the teacher view). Test the deployed link yourself before students use it.</li>
+      <li><b>AI makes math mistakes.</b> Work a few problems and check the answer key yourself, especially for randomized problems.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>How these tools work</h2>
+    <ol style="padding-left:22px;margin:0">
+      <li>Fill in the builder. Your answers stay in your browser and nothing is sent anywhere.</li>
+      <li>Copy the prompt into a new AI chat.</li>
+      <li>Follow the setup steps on the builder's second tab to paste the AI's code into Apps Script or Canvas.</li>
+      <li>Ask for changes in the same chat, and ask for complete files back, not pieces.</li>
+    </ol>
+  </div>
+</main>
+<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin.</div></footer>
+</body>
+</html>

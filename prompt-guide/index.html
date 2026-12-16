@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Your Own Prompt | Ms. Goodwin</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/resources/builder.css">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 60px}
+  @media (min-width:1080px){ .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} .side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto} }
+  .wrap.wide{max-width:1240px}
+  .why{font-size:.95rem;color:var(--muted);margin:-.2em 0 10px}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+  @media (max-width:640px){ .ex{grid-template-columns:1fr} }
+  .ex div{border-radius:12px;padding:10px 12px;font-size:.92rem}
+  .ex .weak{background:var(--rose);color:#5c1c2f}
+  .ex .strong{background:var(--mint);color:#174d37}
+  .ex b{display:block;font-family:"League Spartan",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+  .side .output{margin-top:0}
+  .side textarea{min-height:420px}
+  .checklist{list-style:none;padding:0;margin:8px 0 0}
+  .checklist li{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:.95rem}
+  .checklist .dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
+  .checklist .ok .dot{background:var(--mint-d);color:#fff}
+  .checklist .no .dot{background:#fff;border:2px solid #b9b2d8;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap wide">
+    <a class="back" href="/resources/">← Teacher resources</a>
+    <h1>Write Your Own Prompt</h1>
+    <p>For anything the builders don't cover. Work through each step and your prompt builds itself on the right. The more exactly you say what you need, what tools you have, and what you want back, the less back-and-forth you'll have with the AI.</p>
+    <span class="by">Made by Ms. Goodwin · Nothing you type here leaves your browser</span>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+<div class="layout">
+<div>
+  <div class="row" style="margin:0 0 16px">
+    <button class="btn btn-soft btn-sm" id="loadExample" type="button">Fill in an example</button>
+    <button class="btn btn-soft btn-sm" id="clearAll" type="button">Clear everything</button>
+    <span class="hint" id="micHint">Every big box has a microphone so you can talk instead of type (Chrome and Edge).</span>
+  </div>
+
+  <!-- 1 Role -->
+  <div class="card">
+    <h2><span class="badge b1">1</span>Who should the AI be?</h2>
+    <p class="why">Giving the AI a role tells it what kind of expertise and judgment to bring.</p>
+    <div class="grid g2">
+      <div><label class="f" for="role">Role</label>
+        <select id="role">
+          <option value="An expert Google Apps Script developer and math instructional designer">Apps Script developer + math designer</option>
+          <option value="An instructional designer who builds accessible Canvas LMS pages">Canvas page designer</option>
+          <option value="An experienced high school math teacher and curriculum writer">Math teacher + curriculum writer</option>
+          <option value="A special education and English-learner support specialist">SPED / ELL support specialist</option>
+          <option value="A friendly, clear writer who communicates with families">Family communication writer</option>
+          <option value="custom">Someone else (type below)</option>
+        </select></div>
+      <div id="roleCustomWrap" hidden><label class="f" for="roleCustom">Describe the role</label><input type="text" id="roleCustom" placeholder="e.g., an assessment designer who writes standards-based rubrics"></div>
+    </div>
+  </div>
+
+  <!-- 2 Need -->
+  <div class="card">
+    <h2><span class="badge b2">2</span>What exactly do you need?</h2>
+    <p class="why">This is the most important step. Name the thing, how long or big it is, and what it's for.</p>
+    <div class="ex"><div class="weak"><b>Too vague</b>Make a factoring game.</div><div class="strong"><b>Clear</b>A 20-minute partner game where students factor trinomials with a = 1, and I can see who's stuck.</div></div>
+    <label class="f" for="need">The need, in one or two sentences</label>
+    <div class="mic-wrap"><textarea id="need" placeholder="I need a..."></textarea><button class="mic" type="button" data-target="need" aria-label="Speak instead of typing"></button></div>
+    <div style="margin-top:12px"><label class="f" for="why">Why? What should it accomplish? (optional)</label>
+      <div class="mic-wrap"><textarea id="why" style="min-height:70px" placeholder="e.g., Students keep mixing up signs. I want them to notice why c being negative changes the signs."></textarea><button class="mic" type="button" data-target="why" aria-label="Speak instead of typing"></button></div></div>
+  </div>
+
+  <!-- 3 Audience -->
+  <div class="card">
+    <h2><span class="badge b3">3</span>Who is it for?</h2>
+    <p class="why">The AI can't see your class. Tell it who'll use this and what they need.</p>
+    <div class="grid g2">
+      <div><label class="f" for="who">Who uses it</label><input type="text" id="who" placeholder="e.g., 10th–12th graders in Algebra 3/4"></div>
+      <div><label class="f" for="known">What they already know</label><input type="text" id="known" placeholder="e.g., GCF and grouping, not the ac method"></div>
+    </div>
+    <fieldset style="margin-top:12px"><legend>Needs to plan for</legend>
+      <div class="checks" id="needsChecks"></div></fieldset>
+  </div>
+
+  <!-- 4 Content -->
+  <div class="card">
+    <h2><span class="badge b4">4</span>What content does it cover?</h2>
+    <p class="why">Paste the standard, objective, or levels. Say what to leave out so the AI doesn't jump ahead.</p>
+    <label class="f" for="content">Standard, objective, levels, or vocabulary</label>
+    <div class="mic-wrap"><textarea id="content" placeholder="e.g., SLO 3.1 Factoring Polynomials, Level 2: factor using three methods including trinomials."></textarea><button class="mic" type="button" data-target="content" aria-label="Speak instead of typing"></button></div>
+    <div style="margin-top:12px"><label class="f" for="avoid">Leave out</label><input type="text" id="avoid" placeholder="e.g., difference of squares, a ≠ 1 trinomials"></div>
+  </div>
+
+  <!-- 5 Tools -->
+  <div class="card">
+    <h2><span class="badge b5">5</span>What tools do you have, and where will it run?</h2>
+    <p class="why">This is where most AI answers go wrong. If you don't name your tools and limits, the AI may build for software you can't use.</p>
+    <fieldset><legend>Tools you use</legend><div class="checks" id="toolChecks"></div></fieldset>
+    <div style="margin-top:10px"><label class="f" for="toolsOther">Other tools</label><input type="text" id="toolsOther" placeholder="e.g., Delta Math, Pear Deck, Quizizz"></div>
+    <fieldset style="margin-top:14px"><legend>Devices</legend><div class="checks" id="deviceChecks"></div></fieldset>
+    <fieldset style="margin-top:14px"><legend>Limits to tell the AI about</legend><div class="grid g2" id="limitChecks"></div></fieldset>
+    <div style="margin-top:10px"><label class="f" for="limitsOther">Other limits</label>
+      <div class="mic-wrap"><textarea id="limitsOther" style="min-height:70px" placeholder="e.g., Our web app deployments can only be shared within the district."></textarea><button class="mic" type="button" data-target="limitsOther" aria-label="Speak instead of typing"></button></div></div>
+  </div>
+
+  <!-- 6 What it does -->
+  <div class="card">
+    <h2><span class="badge b6">6</span>What should it do, step by step?</h2>
+    <p class="why">Walk through it like you would for a coworker: what students see first, what they do, what happens when they're right or wrong, and what you see.</p>
+    <div class="mic-wrap"><textarea id="details" style="min-height:150px" placeholder="First students... Then... If they get one wrong... I want to see..."></textarea><button class="mic" type="button" data-target="details" aria-label="Speak instead of typing"></button></div>
+    <div style="margin-top:12px"><label class="f" for="musts">Must have (one per line)</label><textarea id="musts" style="min-height:80px" placeholder="e.g., Feedback says what they did right, not just what's wrong"></textarea></div>
+    <div style="margin-top:12px"><label class="f" for="mustnots">Must NOT do (one per line)</label><textarea id="mustnots" style="min-height:70px" placeholder="e.g., Don't mention grades"></textarea></div>
+  </div>
+
+  <!-- 7 Look -->
+  <div class="card">
+    <h2><span class="badge b1">7</span>Look and tone</h2>
+    <p class="why">Skip this for text-only requests. For anything visual, CRAP design and accessibility are good defaults.</p>
+    <div class="grid g2">
+      <label class="opt"><input type="checkbox" id="crap" checked><span><b>CRAP design</b><small>Contrast, Repetition, Alignment, Proximity.</small></span></label>
+      <label class="opt"><input type="checkbox" id="a11y" checked><span><b>Accessible</b><small>High contrast, keyboard friendly, not color alone, clear labels.</small></span></label>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div><label class="f" for="lookTxt">Look</label><input type="text" id="lookTxt" placeholder="e.g., light, soft pastels, rounded, not distracting"></div>
+      <div><label class="f" for="tone">Tone of the words</label><input type="text" id="tone" placeholder="e.g., short and direct, written to students as 'you'"></div>
+    </div>
+  </div>
+
+  <!-- 8 Output -->
+  <div class="card">
+    <h2><span class="badge b2">8</span>What should the AI hand back?</h2>
+    <p class="why">Say exactly what you want back, so you don't get an essay when you wanted a file.</p>
+    <div class="grid g2">
+      <div><label class="f" for="outFormat">Format</label>
+        <select id="outFormat">
+          <option value="code">Complete code files, each in its own code block</option>
+          <option value="html">One block of HTML I can paste (inline styles only)</option>
+          <option value="doc">A document I can copy into Google Docs</option>
+          <option value="table">A table I can paste into Google Sheets</option>
+          <option value="list">A short list of ideas to choose from</option>
+          <option value="other">Something else (describe below)</option>
+        </select></div>
+      <div><label class="f" for="outOther">Anything else about the format?</label><input type="text" id="outOther" placeholder="e.g., include an answer key at the end"></div>
+    </div>
+    <fieldset style="margin-top:14px"><legend>Before it starts, should the AI...</legend>
+      <div class="grid g2">
+        <label class="opt"><input type="radio" name="ask" value="decide" checked><span><b>Make choices and tell me</b><small>Faster. It picks where something's unclear and lists what it picked.</small></span></label>
+        <label class="opt"><input type="radio" name="ask" value="ask"><span><b>Ask me questions first</b><small>Better for big projects. Up to 5 questions, then it builds.</small></span></label>
+      </div></fieldset>
+    <div style="margin-top:12px"><label class="f" for="example">Example of something you like (optional)</label>
+      <textarea id="example" style="min-height:70px" placeholder="Paste a sample question, a paragraph in the tone you want, or describe an app you like."></textarea></div>
+  </div>
+</div>
+
+<aside class="side" aria-label="Your prompt">
+  <div class="output">
+    <h2 style="font-size:1.4rem">Your prompt</h2>
+    <p class="sub" style="margin-bottom:8px">Updates as you type. You can edit it here too.</p>
+    <label class="sr" for="out">Your prompt</label>
+    <textarea id="out"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-primary" id="copyBtn" type="button">Copy prompt</button>
+      <span class="status" id="copyStatus" aria-live="polite"></span>
+    </div>
+    <h3 style="margin-top:16px;font-size:1.05rem">Before you send</h3>
+    <ul class="checklist" id="checks"></ul>
+    <div class="note ai"><b>Which AI?</b> I recommend <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (claude.ai) for long, detailed prompts. ChatGPT and Gemini work too. <a href="/resources/#which-ai">See the limits.</a></div>
+    <h3 style="margin-top:6px;font-size:1.05rem">After you send</h3>
+    <ul style="padding-left:20px;margin:6px 0 0;font-size:.95rem">
+      <li>Ask for one change at a time, in the same chat.</li>
+      <li>Ask for complete files back, not pieces.</li>
+      <li>Paste error messages exactly.</li>
+      <li>If the chat gets confused or very long, start a new one with your updated prompt and current files.</li>
+    </ul>
+  </div>
+</aside>
+</div>
+</main>
+<footer><div class="wrap wide">Questions or ideas? Ask Ms. Goodwin. · <a href="/resources/">More teacher resources</a></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE="goodwin-prompt-guide-v1", $=function(id){return document.getElementById(id);};
+  function chips(boxId, attr, list){
+    list.forEach(function(t){ var l=document.createElement("label"); l.className="chip"; l.innerHTML='<input type="checkbox" data-'+attr+'><span></span>'; l.querySelector("input").setAttribute("data-"+attr,t); l.querySelector("span").textContent=t; $(boxId).appendChild(l); });
+  }
+  chips("needsChecks","need",["English learners","IEP / 504 supports","Below grade-level reading","Students who finish early","Students who were absent","Students who prefer paper"]);
+  chips("toolChecks","tool",["Canvas","Google Classroom","Google Sheets","Google Apps Script","Google Docs","Google Slides","Google Forms","Desmos","MyOpenMath","Kami","Canva","YouTube"]);
+  chips("deviceChecks","device",["Chromebooks","Windows laptops","Phones","Projector / smartboard","Paper"]);
+  [["l_install","Can't install software","No Node.js, no command line, no app installs."],
+   ["l_free","Free tools only","No paid services or subscriptions."],
+   ["l_paste","I paste code into an editor","I can't run build tools; give files I can copy and paste."],
+   ["l_keys","No API keys or outside services","Everything runs on our school accounts."],
+   ["l_data","No student data in the AI","I won't share names or grades; use placeholders."],
+   ["l_blocked","Some sites are blocked","Don't depend on sites our filter may block."]
+  ].forEach(function(o){ var l=document.createElement("label"); l.className="opt"; l.innerHTML='<input type="checkbox" data-limit="'+o[0]+'"><span><b></b><small></small></span>'; l.querySelector("b").textContent=o[1]; l.querySelector("small").textContent=o[2]; l.querySelector("input").dataset.text=o[1]+": "+o[2]; $("limitChecks").appendChild(l); });
+
+  function v(id){ return $(id).value.trim(); }
+  function picked(attr){ return Array.prototype.filter.call(document.querySelectorAll("[data-"+attr+"]"),function(e){return e.checked;}).map(function(e){return e.getAttribute("data-"+attr);}); }
+  function lines(id){ return v(id).split("\n").map(function(x){return x.trim();}).filter(Boolean); }
+  function bl(a){ return a.map(function(x){return "- "+x;}).join("\n"); }
+  var FORMAT={code:"Give every file in full, each in its own code block with the file name as a heading. Never shorten a file or write \"rest unchanged\". Then give short numbered setup steps for a beginner.",
+    html:"Give ONE block of HTML with inline styles only (no <style> tags, classes, or scripts), ready to paste.",
+    doc:"Give a clean document with headings and short paragraphs that I can copy into Google Docs. No code blocks.",
+    table:"Give a table with a header row that I can paste into Google Sheets.",
+    list:"Give a short numbered list of options, each with one sentence on why it fits.",
+    other:""};
+
+  var userEdited=false;
+  function build(){
+    var role=$("role").value==="custom"?(v("roleCustom")||"An expert"):$("role").value, P=[];
+    P.push("You are "+role.charAt(0).toLowerCase()+role.slice(1)+".");
+    P.push("\n## What I need\n"+(v("need")||"(Describe what you need.)")+(v("why")?"\nWhy: "+v("why"):""));
+    var aud=[]; if(v("who")) aud.push("Who uses it: "+v("who")); if(v("known")) aud.push("What they already know: "+v("known"));
+    var nd=picked("need"); if(nd.length) aud.push("Plan for: "+nd.join(", ")+".");
+    if(aud.length) P.push("\n## Who it's for\n"+bl(aud));
+    if(v("content")||v("avoid")) P.push("\n## Content\n"+(v("content")||"")+(v("avoid")?"\nLeave out: "+v("avoid")+". Don't go beyond what I listed.":""));
+    var tl=[], tools=picked("tool"); if(v("toolsOther")) tools.push(v("toolsOther"));
+    if(tools.length) tl.push("Tools I use: "+tools.join(", ")+". Build for these.");
+    var dv=picked("device"); if(dv.length) tl.push("Devices: "+dv.join(", ")+". It must work on all of them.");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-limit]"),function(e){ if(e.checked) tl.push(e.dataset.text); });
+    lines("limitsOther").forEach(function(x){ tl.push(x); });
+    if(tl.length) P.push("\n## My tools and limits\n"+bl(tl)+"\nIf something I asked for won't work with these tools, tell me and suggest the closest option that does.");
+    if(v("details")) P.push("\n## How it should work\n"+v("details"));
+    if(lines("musts").length) P.push("\n## Must have\n"+bl(lines("musts")));
+    if(lines("mustnots").length) P.push("\n## Must NOT\n"+bl(lines("mustnots")));
+    var lk=[]; if(v("lookTxt")) lk.push("Look: "+v("lookTxt")); if(v("tone")) lk.push("Tone: "+v("tone"));
+    if($("crap").checked) lk.push("Use CRAP design: Contrast (the most important thing stands out clearly), Repetition (same styles for the same kinds of things), Alignment (a clean, left-aligned grid), Proximity (related things grouped, more space between groups than within them).");
+    if($("a11y").checked) lk.push("Accessible: text contrast at least 4.5:1, works with a keyboard, visible focus, labels on every input, and never color alone to show meaning.");
+    if(lk.length) P.push("\n## Look and tone\n"+bl(lk));
+    if(v("example")) P.push("\n## Example of what I like\n\"\"\"\n"+v("example")+"\n\"\"\"");
+    var out=FORMAT[$("outFormat").value]; if(v("outOther")) out+=(out?" ":"")+v("outOther");
+    var ask=(document.querySelector('input[name=ask]:checked')||{}).value==="ask"
+      ? "Before you start, ask me up to 5 short questions about anything unclear. Wait for my answers, then build it."
+      : "Don't ask me questions first. Where something is unclear, make a reasonable choice and list your choices at the top in a few bullets.";
+    P.push("\n## What to give me\n"+ask+(out?"\n"+out:""));
+    return P.join("\n");
+  }
+  function checks(){
+    var items=[
+      [v("need").length>25,"The need is specific (what, how long, what for)"],
+      [!!(v("who")||picked("need").length),"You said who it's for"],
+      [picked("tool").length>0||!!v("toolsOther"),"You named your tools"],
+      [document.querySelectorAll("[data-limit]:checked").length>0||!!v("limitsOther"),"You named your limits"],
+      [!!v("details"),"You described how it should work"],
+      [true,"You said what to hand back"],
+      [!/\S+@\S+\.\S+|\b\d{6,}\b/.test(FIELDS.map(function(id){return $(id).value;}).join(" ")),"No emails, ID numbers, or student names in the prompt"]
+    ];
+    $("checks").innerHTML=items.map(function(i){ return '<li class="'+(i[0]?"ok":"no")+'"><span class="dot" aria-hidden="true">'+(i[0]?"✓":"")+'</span><span>'+i[1]+'<span class="sr">'+(i[0]?" (done)":" (not yet)")+'</span></span></li>'; }).join("");
+  }
+  function refresh(){ $("roleCustomWrap").hidden=$("role").value!=="custom"; if(!userEdited) $("out").value=build(); checks(); }
+  $("out").addEventListener("input",function(){ userEdited=true; });
+
+  var FIELDS=["role","roleCustom","need","why","who","known","content","avoid","toolsOther","limitsOther","details","musts","mustnots","lookTxt","tone","outFormat","outOther","example"];
+  function collect(){ var s={f:{},c:{}}; FIELDS.forEach(function(id){s.f[id]=$(id).value;}); document.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(function(e,i){ s.c[i]=e.checked; }); return s; }
+  function apply(s){ if(!s) return; FIELDS.forEach(function(id){ if(s.f&&s.f[id]!=null) $(id).value=s.f[id]; }); if(s.c) document.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(function(e,i){ if(i in s.c) e.checked=s.c[i]; }); }
+  function save(){ try{ localStorage.setItem(STORE,JSON.stringify(collect())); }catch(e){} }
+  var tm=null;
+  document.addEventListener("input",function(e){ if(e.target.id!=="out"){ userEdited=false; refresh(); clearTimeout(tm); tm=setTimeout(save,400);} });
+  document.addEventListener("change",function(e){ if(e.target.id!=="out"){ userEdited=false; refresh(); save(); } });
+  try{ apply(JSON.parse(localStorage.getItem(STORE)||"null")); }catch(e){}
+  refresh();
+
+  $("clearAll").addEventListener("click",function(){ if(!confirm("Clear everything on this page?")) return; try{localStorage.removeItem(STORE);}catch(e){} location.reload(); });
+  $("loadExample").addEventListener("click",function(){
+    var set=function(id,x){ $(id).value=x; };
+    set("role","An experienced high school math teacher and curriculum writer");
+    set("need","A one-page bell work warm-up with 4 problems on simplifying radicals, for the start of a 90-minute class.");
+    set("why","Students forget to look for the largest perfect square. I want the problems to build toward noticing that.");
+    set("who","10th–12th graders in Algebra 3/4"); set("known","Perfect squares to 144, multiplying radicals. Not rationalizing denominators.");
+    set("content","Simplifying square roots of whole numbers and variables with even exponents."); set("avoid","cube roots, rationalizing denominators");
+    set("details","Problem 1 is quick and easy. Problems 2 and 3 have two possible perfect squares, so students who pick the smaller one get a different first step. Problem 4 is a 'find the mistake' problem.");
+    set("musts","An answer key with short explanations at the end\nA Spanish version of the directions"); set("mustnots","No word problems");
+    set("outFormat","doc"); set("tone","short and direct, written to students as 'you'");
+    ["English learners","Students who prefer paper"].forEach(function(t){ var e=document.querySelector('[data-need="'+t+'"]'); if(e) e.checked=true; });
+    ["Canvas","Google Docs"].forEach(function(t){ var e=document.querySelector('[data-tool="'+t+'"]'); if(e) e.checked=true; });
+    var p=document.querySelector('[data-device="Paper"]'); if(p) p.checked=true;
+    var d=document.querySelector('[data-limit="l_data"]'); if(d) d.checked=true;
+    $("crap").checked=false; $("a11y").checked=true;
+    userEdited=false; refresh(); save();
+  });
+
+  $("copyBtn").addEventListener("click",function(){
+    var t=$("out").value, el=$("copyStatus");
+    function done(){ el.textContent="Copied!"; setTimeout(function(){el.textContent="";},3000); }
+    function fb(){ $("out").select(); try{ document.execCommand("copy"); done(); }catch(e){ el.textContent="Press Ctrl + C to copy."; } }
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fb); else fb();
+  });
+
+  /* Voice */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition, active=null, rec=null;
+  var micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  document.querySelectorAll(".mic").forEach(function(b){
+    b.innerHTML=micSvg; if(!SR){ b.hidden=true; return; }
+    b.addEventListener("click",function(){
+      if(active===b){ rec.stop(); return; }
+      if(rec){ try{rec.stop();}catch(e){} }
+      var ta=$(b.getAttribute("data-target")), base=ta.value?ta.value.replace(/\s*$/," "):"", fin="";
+      rec=new SR(); rec.lang="en-US"; rec.continuous=true; rec.interimResults=true;
+      rec.onresult=function(ev){ var it=""; for(var k=ev.resultIndex;k<ev.results.length;k++){ if(ev.results[k].isFinal) fin+=ev.results[k][0].transcript+" "; else it+=ev.results[k][0].transcript; } ta.value=base+fin+it; userEdited=false; refresh(); };
+      rec.onend=function(){ b.classList.remove("on"); b.setAttribute("aria-label","Speak instead of typing"); active=null; ta.value=ta.value.replace(/\s+$/,""); refresh(); save(); };
+      rec.onerror=function(ev){ if(ev.error==="not-allowed") $("micHint").textContent="Your browser blocked the microphone. Allow it in the address bar, then try again."; };
+      rec.start(); active=b; b.classList.add("on"); b.setAttribute("aria-label","Stop listening");
+    });
+  });
+  if(!SR) $("micHint").textContent="Tip: talk-to-type works in Chrome and Edge. On other browsers, use your device's dictation key.";
+})();
+</script>
+</body>
+</html>

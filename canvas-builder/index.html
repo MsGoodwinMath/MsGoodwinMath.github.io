@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas Page Prompt Builder | Ms. Goodwin</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/resources/builder.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="/resources/">← Teacher resources</a>
+    <h1>Canvas Page Prompt Builder</h1>
+    <p>Describe what students need to do, add your links, and pick a style. This page writes a prompt for Claude, ChatGPT, or Gemini. The AI gives back HTML you paste straight into a Canvas page: accessible, consistent, and built on CRAP design (Contrast, Repetition, Alignment, Proximity).</p>
+    <span class="by">Made by Ms. Goodwin · Nothing you type here leaves your browser</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="t-build" aria-controls="p-build" aria-selected="true"><span class="n">1</span>Build your prompt</button>
+    <button class="tab" role="tab" id="t-paste" aria-controls="p-paste" aria-selected="false"><span class="n">2</span>Put it in Canvas</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<section class="panel active" id="p-build" role="tabpanel" aria-labelledby="t-build">
+  <div class="row" style="margin-bottom:16px">
+    <button class="btn btn-soft btn-sm" id="loadExample" type="button">Fill in an example</button>
+    <button class="btn btn-soft btn-sm" id="clearAll" type="button">Clear everything</button>
+    <span class="hint">Your answers save in this browser automatically.</span>
+  </div>
+
+  <!-- 1 Basics -->
+  <div class="card">
+    <h2><span class="badge b1">1</span>Page basics</h2>
+    <div class="grid g2">
+      <div><label class="f" for="pageType">Kind of page</label>
+        <select id="pageType">
+          <option value="activity">Activity or assignment</option>
+          <option value="overview">Unit or week overview</option>
+          <option value="lesson">Lesson or notes page</option>
+          <option value="review">Study guide or test review</option>
+          <option value="info">Course info or resources</option>
+          <option value="other">Something else</option>
+        </select></div>
+      <div><label class="f" for="course">Course</label><input type="text" id="course" placeholder="Algebra 3/4"></div>
+      <div><label class="f" for="title">Page title</label><input type="text" id="title" placeholder="3.1 Factoring Check-In"></div>
+      <div><label class="f" for="label">Small label above the title (optional)</label><input type="text" id="label" placeholder="Unit 3 · Factoring"></div>
+      <div><label class="f" for="summary">One-line description</label><input type="text" id="summary" placeholder="See where you're at with factoring before the quiz."></div>
+      <div><label class="f" for="target">Learning target (optional)</label><input type="text" id="target" placeholder="I can factor polynomials using GCF and grouping."></div>
+    </div>
+  </div>
+
+  <!-- 2 Style -->
+  <div class="card">
+    <h2><span class="badge b2">2</span>Style and color</h2>
+    <p class="sub">All four styles meet contrast guidelines and paste cleanly into Canvas. The preview updates as you pick.</p>
+    <fieldset><legend class="sr">Style</legend>
+      <div class="styles">
+        <label class="opt"><input type="radio" name="style" value="banner" checked><span><b>Banner &amp; bold border</b><small>Ms. Goodwin's style: tinted title banner, bold left border, thin rules between sections, gold turn-in box.</small></span></label>
+        <label class="opt"><input type="radio" name="style" value="clean"><span><b>Clean &amp; simple</b><small>Mostly white with color only on the title line, buttons, and turn-in box.</small></span></label>
+        <label class="opt"><input type="radio" name="style" value="cards"><span><b>Soft step cards</b><small>Each section in its own light box with a numbered step. Good for multi-step activities.</small></span></label>
+        <label class="opt"><input type="radio" name="style" value="contrast"><span><b>High contrast</b><small>Near-black text, larger type, thick dark markers. Easiest to read and print.</small></span></label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-top:16px"><legend>Color</legend>
+      <div class="swatches" id="swatches"></div>
+      <div class="hint">One color per page. Gold is saved for what students turn in, and red only for warnings.</div>
+    </fieldset>
+    <div class="preview-frame" id="preview" aria-label="Style preview"></div>
+  </div>
+
+  <!-- 3 Students -->
+  <div class="card">
+    <h2><span class="badge b3">3</span>What students do</h2>
+    <label class="f" for="desc">Describe what's expected of students</label>
+    <div class="mic-wrap"><textarea id="desc" style="min-height:140px" placeholder="Talk it through: what they open first, what they do there, what they need to finish, how they know they're done..."></textarea><button class="mic" type="button" data-target="desc" aria-label="Speak instead of typing"></button></div>
+    <div class="hint" id="micHint">Press the microphone to talk instead of typing (Chrome and Edge). Press it again to stop.</div>
+
+    <div class="group-title">Steps, in order (optional)</div>
+    <div id="steps"></div>
+    <button class="btn btn-soft btn-sm" id="addStep" type="button">+ Add a step</button>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div><label class="f" for="time">About how long will it take?</label><input type="text" id="time" placeholder="30 to 40 minutes"></div>
+      <div><label class="f" for="materials">What do they need?</label><input type="text" id="materials" placeholder="Notebook, pencil, calculator"></div>
+    </div>
+  </div>
+
+  <!-- 4 Links -->
+  <div class="card">
+    <h2><span class="badge b4">4</span>Links and embeds</h2>
+    <p class="sub">Use one <b>main button</b> for the thing students should click first. The AI uses your exact links and never makes them up.</p>
+    <div id="links"></div>
+    <button class="btn btn-soft btn-sm" id="addLink" type="button">+ Add a link</button>
+  </div>
+
+  <!-- 5 Turn in & extras -->
+  <div class="card">
+    <h2><span class="badge b5">5</span>Turning it in and extras</h2>
+    <label class="opt" style="max-width:600px"><input type="checkbox" id="turnOn" checked><span><b>Turn-in box</b><small>A gold box that tells students exactly what to submit and when.</small></span></label>
+    <div id="turnBox" style="margin-top:10px">
+      <div class="grid g2">
+        <div><label class="f" for="turnWhat">What do they turn in, and how?</label><input type="text" id="turnWhat" placeholder="Download your PDF and upload it to this assignment."></div>
+        <div><label class="f" for="due">Due (optional)</label><input type="text" id="due" placeholder="Friday, Dec. 19, end of class"></div>
+      </div>
+    </div>
+    <div class="group-title">Extras</div>
+    <div class="grid g3" id="extras"></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div id="warnField" hidden><label class="f" for="warnText">Warning box text</label><input type="text" id="warnText" placeholder="Don't refresh the page during the check-in or you'll lose your place."></div>
+      <div id="rubricField" hidden><label class="f" for="rubricText">Rubric or checklist details</label><textarea id="rubricText" placeholder="Paste your rubric rows or checklist items"></textarea></div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f" for="extra">Anything else the AI should know?</label>
+      <div class="mic-wrap"><textarea id="extra" placeholder="e.g., Keep it short enough to fit on one screen. Mention they can retake it."></textarea><button class="mic" type="button" data-target="extra" aria-label="Speak instead of typing"></button></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary" id="genBtn" type="button">✨ Make my prompt</button>
+    <span class="status" id="genStatus" aria-live="polite"></span>
+  </div>
+
+  <div class="output" id="outBox" hidden>
+    <h2 style="font-size:1.4rem">Your prompt</h2>
+    <p class="sub" style="margin-bottom:10px">Copy this into a new chat. You can edit it here first.</p>
+    <label class="sr" for="out">Generated prompt</label>
+    <textarea id="out"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-primary" id="copyBtn" type="button">Copy prompt</button>
+      <button class="btn btn-soft" id="dlBtn" type="button">Download as .txt</button>
+      <button class="btn btn-soft" id="toPaste" type="button">Next: put it in Canvas →</button>
+      <span class="status" id="copyStatus" aria-live="polite"></span>
+    </div>
+    <div class="note ai"><b>Which AI?</b> These prompts work best in <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (claude.ai), which can also show you a preview of the page right in the chat. They work in ChatGPT and Gemini too. <a href="/resources/#which-ai">Read about the limits before you start.</a></div>
+  </div>
+</section>
+
+<section class="panel" id="p-paste" role="tabpanel" aria-labelledby="t-paste">
+  <div class="card">
+    <h2>Paste the page into Canvas</h2>
+    <p class="sub">About 2 minutes. You need the HTML code block the AI gave you.</p>
+    <ol class="steps">
+      <li><h3>Copy only the code</h3><p>In the AI chat, use the <b>Copy</b> button on the code block. Don't copy the AI's notes above or below it.</p></li>
+      <li><h3>Open your Canvas page in edit mode</h3><p>Go to <span class="path">Pages</span>, open the page (or click <b>+ Page</b>), and click <b>Edit</b>.</p>
+        <figure class="shot" data-img="01-edit-page.png" data-label="A Canvas page with the Edit button highlighted"></figure></li>
+      <li><h3>Switch to the HTML editor</h3><p>At the bottom right of the editor, click the <b>&lt;/&gt;</b> button. You'll see code instead of formatted text.</p>
+        <figure class="shot" data-img="02-html-button.png" data-label="Bottom right of the Canvas editor with the HTML editor button highlighted"></figure></li>
+      <li><h3>Replace everything with your code</h3><p>Click in the code box, select all (<kbd>Ctrl</kbd> + <kbd>A</kbd>), delete, and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>). Click <b>&lt;/&gt;</b> again to see how it looks.</p>
+        <figure class="shot" data-img="03-pasted-html.png" data-label="The Canvas HTML editor with the pasted code"></figure></li>
+      <li><h3>Fill in anything marked [ADD LINK]</h3><p>If you left a link blank, the AI marks the spot. Select the text, click the link button, and add your link.</p></li>
+      <li><h3>Run the Accessibility Checker</h3><p>Click the checker icon at the bottom of the editor. It should find nothing. If it does, copy what it says into the same AI chat.</p>
+        <figure class="shot" data-img="04-accessibility-checker.png" data-label="The Canvas Accessibility Checker panel open, showing no issues"></figure></li>
+      <li><h3>Save and check it as a student</h3><p>Click <b>Save</b> (or <b>Save &amp; publish</b>). Use <b>Student View</b> to make sure links and embeds open, and look at it on a phone if you can.</p>
+        <figure class="shot" data-img="05-student-view.png" data-label="The finished page in Student View"></figure></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Want to change something?</h2>
+    <p>Stay in the same chat and ask in plain words, like <i>"Make the due date stand out more"</i> or <i>"Add a section for students who were absent."</i> End with: <i>"Give me the complete updated HTML, using only inline styles."</i></p>
+    <details class="fix"><summary>Canvas changed or removed my styling</summary><div class="body">Canvas removes <code class="k">&lt;style&gt;</code> blocks, classes, and scripts. Tell the AI: <i>"Canvas stripped the styling. Rewrite it with inline styles only, no style tags, classes, or scripts."</i></div></details>
+    <details class="fix"><summary>The embedded activity is blank</summary><div class="body">Some sites don't allow embedding. The backup link under the embed still works. For Google Apps Script activities, the script needs <code class="k">setXFrameOptionsMode(ALLOWALL)</code>.</div></details>
+    <details class="fix"><summary>The page looks different in the Canvas app</summary><div class="body">The phone app sometimes ignores gradients and spacing. Everything important still shows, because the styles never rely on color alone.</div></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin. · <a href="/resources/">More teacher resources</a></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var IMG_BASE = "img/";
+  var STORE = "goodwin-canvas-builder-v1";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  /* All palettes: primary for borders/rules, light + lighter for tints, dark for text, labels and button fills (4.5:1+ on white and on the tints). */
+  var PAL = [
+    {id:"teal",  name:"Teal",   p:"#287D8E", l:"#E8F4F5", ll:"#DFEFF0", d:"#185563"},
+    {id:"blue",  name:"Blue",   p:"#356FA8", l:"#EAF2F9", ll:"#E2ECF5", d:"#234C76"},
+    {id:"purple",name:"Purple", p:"#65408F", l:"#F4EFFA", ll:"#EEE5F8", d:"#422861"},
+    {id:"copper",name:"Copper", p:"#B5653B", l:"#FAF0EB", ll:"#F7EAE3", d:"#783D28"},
+    {id:"green", name:"Green",  p:"#47845C", l:"#EDF6EF", ll:"#E6F1E8", d:"#2E5B3D"},
+    {id:"slate", name:"Slate",  p:"#536A9C", l:"#EEF1F8", ll:"#E7EBF4", d:"#37486D"},
+    {id:"gray",  name:"Gray",   p:"#5F6870", l:"#F1F3F4", ll:"#EAEDEE", d:"#3D454B"}
+  ];
+  var GOLD = {b:"#C28B19", bg:"#FFF8E6", bg2:"#FFF4D6", t:"#5B4307"};
+  var RED  = {b:"#A94A4A", bg:"#FBEFEF", t:"#632D2D"};
+
+  var sw = $("swatches");
+  PAL.forEach(function(c,i){
+    var l=document.createElement("label"); l.className="sw";
+    l.innerHTML='<input type="radio" name="pal" value="'+c.id+'"'+(c.id==="purple"?" checked":"")+'><span><i style="background:'+c.p+'"></i>'+c.name+'</span>';
+    sw.appendChild(l);
+  });
+
+  var EXTRAS = [
+    ["help","Help section","What to do if something doesn't load or they're stuck.",true],
+    ["checklist","\"Before you submit\" checklist","A short list they can check themselves against.",false],
+    ["rubric","Rubric table","A short, accessible table of how it's scored.",false],
+    ["warning","Warning box","One important caution, in red.",false],
+    ["spanish","Spanish version","Instructions repeated in Spanish for multilingual learners.",false],
+    ["absent","If you were absent","What to do if they missed class.",false],
+    ["contact","How to get help from me","How to reach the teacher.",false]
+  ];
+  EXTRAS.forEach(function(o){
+    var l=document.createElement("label"); l.className="opt";
+    l.innerHTML='<input type="checkbox" data-opt="'+o[0]+'"'+(o[3]?" checked":"")+'><span><b></b><small></small></span>';
+    l.querySelector("b").textContent=o[1]; l.querySelector("small").textContent=o[2];
+    $("extras").appendChild(l);
+  });
+  function opt(k){ var e=document.querySelector('[data-opt="'+k+'"]'); return !!(e&&e.checked); }
+
+  /* ---------- Repeating rows ---------- */
+  function addStep(val){
+    var d=document.createElement("div"); d.className="steprow";
+    var n=$("steps").children.length+1;
+    d.innerHTML='<div><label class="f">Step '+n+'</label><input type="text" class="stepTxt" placeholder="e.g., Open the check-in and choose your period."></div><button class="iconbtn" type="button" aria-label="Remove step '+n+'">×</button>';
+    d.querySelector("input").value=val||"";
+    d.querySelector("button").addEventListener("click",function(){ d.remove(); renumber(); save(); });
+    $("steps").appendChild(d);
+  }
+  function renumber(){ Array.prototype.forEach.call($("steps").children,function(r,i){ r.querySelector("label").textContent="Step "+(i+1); r.querySelector("button").setAttribute("aria-label","Remove step "+(i+1)); }); }
+  function addLink(v){
+    v=v||{};
+    var d=document.createElement("div"); d.className="linkrow";
+    d.innerHTML='<div><label class="f">Link text</label><input type="text" class="lkText" placeholder="Open the Factoring Check-In"></div>'+
+      '<div><label class="f">URL</label><input type="url" class="lkUrl" placeholder="https://..."></div>'+
+      '<div><label class="f">Show as</label><select class="lkType"><option value="main">Main button</option><option value="link">Link</option><option value="embed">Embed on page</option><option value="video">Video embed</option></select></div>'+
+      '<button class="iconbtn" type="button" aria-label="Remove this link">×</button>';
+    d.querySelector(".lkText").value=v.t||""; d.querySelector(".lkUrl").value=v.u||""; d.querySelector(".lkType").value=v.k||"link";
+    d.querySelector("button").addEventListener("click",function(){ d.remove(); save(); });
+    $("links").appendChild(d);
+  }
+  $("addStep").addEventListener("click",function(){ addStep(); save(); });
+  $("addLink").addEventListener("click",function(){ addLink(); save(); });
+
+  /* ---------- Style specs (used for the preview AND the prompt) ---------- */
+  function pal(){ var v=(document.querySelector('input[name=pal]:checked')||{}).value; return PAL.filter(function(c){return c.id===v;})[0]||PAL[2]; }
+  function style(){ return (document.querySelector('input[name=style]:checked')||{}).value||"banner"; }
+
+  function sample(st,c,d){
+    var lab=esc(d.label||"Unit 3 · Factoring"), ttl=esc(d.title||"Page title"), sum=esc(d.summary||"One line that says what this page is for.");
+    var btn=esc(d.btn||"Open the activity");
+    var wrap='<div style="max-width: 900px; margin: 0 auto; font-family: inherit; color: #263238; line-height: 1.55;">';
+    var turn, out;
+    if(st==="banner"){
+      out=wrap+
+      '<div style="background: linear-gradient(135deg, '+c.l+' 0%, '+c.ll+' 100%); border-left: 10px solid '+c.p+'; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px;">'+
+        '<p style="margin: 0 0 4px; font-size: 0.9em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: '+c.d+';">'+lab+'</p>'+
+        '<h2 style="margin: 0 0 6px; font-size: 1.8em; color: #30213f;">'+ttl+'</h2>'+
+        '<p style="margin: 0; color: #40344c;">'+sum+'</p></div>'+
+      '<p style="margin: 0 0 24px;"><a href="#" style="display: inline-block; background: '+c.d+'; color: #ffffff; padding: 12px 22px; border-radius: 6px; font-weight: bold; text-decoration: none;">'+btn+'</a></p>'+
+      '<div style="border-top: 3px solid '+c.p+'; padding-top: 12px; margin-bottom: 24px;"><h3 style="margin: 0 0 8px; color: #30213f;">What to do</h3><ol style="margin: 0; padding-left: 22px;"><li>First step goes here.</li><li>Second step goes here.</li></ol></div>';
+      turn='<div style="background: linear-gradient(135deg, '+GOLD.bg+' 0%, '+GOLD.bg2+' 100%); border-left: 10px solid '+GOLD.b+'; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;"><h3 style="margin: 0 0 6px; color: '+GOLD.t+';">Turn it in</h3><p style="margin: 0;">What to submit, where, and when.</p></div>';
+    } else if(st==="clean"){
+      out=wrap+
+      '<p style="margin: 0 0 2px; font-size: 0.9em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: '+c.d+';">'+lab+'</p>'+
+      '<h2 style="margin: 0 0 8px; font-size: 1.8em; color: #263238; padding-bottom: 8px; border-bottom: 4px solid '+c.p+';">'+ttl+'</h2>'+
+      '<p style="margin: 0 0 20px; color: #40344c;">'+sum+'</p>'+
+      '<p style="margin: 0 0 28px;"><a href="#" style="display: inline-block; background: '+c.d+'; color: #ffffff; padding: 12px 22px; border-radius: 6px; font-weight: bold; text-decoration: none;">'+btn+'</a></p>'+
+      '<h3 style="margin: 0 0 8px; color: '+c.d+';">What to do</h3><ol style="margin: 0 0 28px; padding-left: 22px;"><li>First step goes here.</li><li>Second step goes here.</li></ol>';
+      turn='<div style="border: 2px solid '+GOLD.b+'; background: '+GOLD.bg+'; border-radius: 8px; padding: 16px 20px; margin-bottom: 28px;"><h3 style="margin: 0 0 6px; color: '+GOLD.t+';">Turn it in</h3><p style="margin: 0;">What to submit, where, and when.</p></div>';
+    } else if(st==="cards"){
+      var num=function(n){ return '<span style="display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: '+c.d+'; color: #ffffff; font-weight: bold; margin-right: 10px;">'+n+'</span>'; };
+      out=wrap+
+      '<div style="background: '+c.l+'; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px;">'+
+        '<p style="margin: 0 0 4px; font-size: 0.9em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: '+c.d+';">'+lab+'</p>'+
+        '<h2 style="margin: 0 0 6px; font-size: 1.8em; color: #263238;">'+ttl+'</h2><p style="margin: 0 0 14px; color: #40344c;">'+sum+'</p>'+
+        '<a href="#" style="display: inline-block; background: '+c.d+'; color: #ffffff; padding: 12px 22px; border-radius: 6px; font-weight: bold; text-decoration: none;">'+btn+'</a></div>'+
+      '<div style="border: 1px solid #d5dbe1; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px;"><h3 style="margin: 0 0 6px; color: #263238;">'+num(1)+'First step heading</h3><p style="margin: 0;">One or two sentences about this step.</p></div>'+
+      '<div style="border: 1px solid #d5dbe1; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;"><h3 style="margin: 0 0 6px; color: #263238;">'+num(2)+'Second step heading</h3><p style="margin: 0;">One or two sentences about this step.</p></div>';
+      turn='<div style="border: 2px solid '+GOLD.b+'; background: '+GOLD.bg+'; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;"><h3 style="margin: 0 0 6px; color: '+GOLD.t+';">Turn it in</h3><p style="margin: 0;">What to submit, where, and when.</p></div>';
+    } else {
+      out='<div style="max-width: 900px; margin: 0 auto; font-family: inherit; color: #111111; line-height: 1.6; font-size: 1.1em;">'+
+      '<div style="border-top: 8px solid '+c.d+'; padding-top: 14px; margin-bottom: 24px;">'+
+        '<p style="margin: 0 0 4px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.06em; color: '+c.d+';">'+lab+'</p>'+
+        '<h2 style="margin: 0 0 6px; font-size: 2em; color: #111111;">'+ttl+'</h2><p style="margin: 0;">'+sum+'</p></div>'+
+      '<p style="margin: 0 0 28px;"><a href="#" style="display: inline-block; background: #111111; color: #ffffff; padding: 14px 24px; border-radius: 6px; font-weight: bold; text-decoration: underline;">'+btn+'</a></p>'+
+      '<h3 style="margin: 0 0 8px; color: #111111; border-left: 6px solid '+c.d+'; padding-left: 10px;">What to do</h3><ol style="margin: 0 0 28px; padding-left: 24px;"><li>First step goes here.</li><li>Second step goes here.</li></ol>';
+      turn='<div style="border: 3px solid '+GOLD.t+'; background: '+GOLD.bg+'; border-radius: 8px; padding: 16px 20px; margin-bottom: 28px;"><h3 style="margin: 0 0 6px; color: #111111;">Turn it in</h3><p style="margin: 0;">What to submit, where, and when.</p></div>';
+    }
+    return out + turn + '</div>';
+  }
+
+  var STYLE_TEXT = {
+    banner:"Banner and bold border. Title banner with a soft 135deg gradient from the light tint to the lighter tint and a 10px left border in the main color, 10px rounded corners. Sections are NOT boxes: each starts with a 3px top rule in the main color. Gradients only on the title banner and the turn-in box. Rounded corners 10px on boxes, 6px on buttons; never pill shapes.",
+    clean:"Clean and simple. Mostly white. Color appears only in the small label, a 4px underline under the title, section headings (dark shade), the main button, and the turn-in box. No gradients, no shadows, no section boxes. Space separates sections.",
+    cards:"Soft step cards. A light-tinted title panel holds the title, description, and main button. Each step or section sits in its own white box with a 1px #d5dbe1 border and 12px rounded corners, with a round numbered badge (dark shade, white number) in the heading. Don't nest boxes inside boxes.",
+    contrast:"High contrast. Near-black text (#111111) at 1.1em, line height 1.6. An 8px top bar in the dark shade above the title. Section headings have a 6px left bar in the dark shade. Buttons are near-black with white underlined text. Links always underlined. Minimal tint; color only as bars and labels. Prints well in black and white."
+  };
+
+  function renderPreview(){
+    var links=getLinks(), main=links.filter(function(l){return l.k==="main";})[0];
+    $("preview").innerHTML = sample(style(), pal(), {label:$("label").value, title:$("title").value, summary:$("summary").value, btn: main && main.t});
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(id){ tabs.forEach(function(t){ var on=t.id===id; t.setAttribute("aria-selected",on?"true":"false"); $(t.getAttribute("aria-controls")).classList.toggle("active",on); }); window.scrollTo({top:0,behavior:"instant"}); }
+  tabs.forEach(function(t){ t.addEventListener("click",function(){ showTab(t.id); }); });
+  $("toPaste").addEventListener("click",function(){ showTab("t-paste"); });
+
+  /* ---------- Screenshots ---------- */
+  document.querySelectorAll("figure.shot").forEach(function(f){
+    var label=f.getAttribute("data-label"), img=new Image(); img.alt=label;
+    img.onload=function(){ f.innerHTML=""; f.appendChild(img); };
+    img.onerror=function(){ f.innerHTML='<div class="ph"><b>Screenshot coming soon</b></div><figcaption></figcaption>'; f.querySelector("figcaption").textContent=label; };
+    img.src=IMG_BASE+f.getAttribute("data-img");
+  });
+
+  /* ---------- Voice ---------- */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition, active=null, rec=null;
+  var micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  document.querySelectorAll(".mic").forEach(function(b){
+    b.innerHTML=micSvg; if(!SR){ b.hidden=true; return; }
+    b.addEventListener("click",function(){
+      if(active===b){ rec.stop(); return; }
+      if(rec){ try{rec.stop();}catch(e){} }
+      var ta=$(b.getAttribute("data-target")), base=ta.value?ta.value.replace(/\s*$/," "):"", fin="";
+      rec=new SR(); rec.lang="en-US"; rec.continuous=true; rec.interimResults=true;
+      rec.onresult=function(ev){ var interim=""; for(var k=ev.resultIndex;k<ev.results.length;k++){ if(ev.results[k].isFinal) fin+=ev.results[k][0].transcript+" "; else interim+=ev.results[k][0].transcript; } ta.value=base+fin+interim; };
+      rec.onend=function(){ b.classList.remove("on"); b.setAttribute("aria-label","Speak instead of typing"); active=null; ta.value=ta.value.replace(/\s+$/,""); save(); };
+      rec.onerror=function(ev){ if(ev.error==="not-allowed") $("micHint").textContent="Your browser blocked the microphone. Allow it in the address bar, then try again."; };
+      rec.start(); active=b; b.classList.add("on"); b.setAttribute("aria-label","Stop listening");
+    });
+  });
+  if(!SR) $("micHint").textContent="Tip: talk-to-type works in Chrome and Edge. On other browsers, use your device's dictation key.";
+
+  /* ---------- Save / load ---------- */
+  var FIELDS=["pageType","course","title","label","summary","target","desc","time","materials","turnWhat","due","warnText","rubricText","extra"];
+  function getSteps(){ return Array.prototype.map.call(document.querySelectorAll(".stepTxt"),function(e){return e.value.trim();}).filter(Boolean); }
+  function getLinks(){ return Array.prototype.map.call(document.querySelectorAll(".linkrow"),function(r){ return {t:r.querySelector(".lkText").value.trim(),u:r.querySelector(".lkUrl").value.trim(),k:r.querySelector(".lkType").value}; }).filter(function(l){return l.t||l.u;}); }
+  function collect(){
+    var s={f:{},o:{},style:style(),pal:pal().id,turn:$("turnOn").checked,steps:Array.prototype.map.call(document.querySelectorAll(".stepTxt"),function(e){return e.value;}),links:Array.prototype.map.call(document.querySelectorAll(".linkrow"),function(r){return {t:r.querySelector(".lkText").value,u:r.querySelector(".lkUrl").value,k:r.querySelector(".lkType").value};})};
+    FIELDS.forEach(function(id){ s.f[id]=$(id).value; });
+    document.querySelectorAll("[data-opt]").forEach(function(e){ s.o[e.getAttribute("data-opt")]=e.checked; });
+    return s;
+  }
+  function apply(s){
+    if(!s) return;
+    FIELDS.forEach(function(id){ if(s.f&&s.f[id]!=null) $(id).value=s.f[id]; });
+    document.querySelectorAll("[data-opt]").forEach(function(e){ var k=e.getAttribute("data-opt"); if(s.o&&k in s.o) e.checked=s.o[k]; });
+    if(s.style){ var r=document.querySelector('input[name=style][value="'+s.style+'"]'); if(r) r.checked=true; }
+    if(s.pal){ var q=document.querySelector('input[name=pal][value="'+s.pal+'"]'); if(q) q.checked=true; }
+    if("turn" in s) $("turnOn").checked=s.turn;
+    $("steps").innerHTML=""; (s.steps&&s.steps.length?s.steps:["",""]).forEach(addStep);
+    $("links").innerHTML=""; (s.links&&s.links.length?s.links:[{k:"main"}]).forEach(addLink);
+    sync();
+  }
+  function sync(){ $("turnBox").hidden=!$("turnOn").checked; $("warnField").hidden=!opt("warning"); $("rubricField").hidden=!(opt("rubric")||opt("checklist")); renderPreview(); }
+  function save(){ try{ localStorage.setItem(STORE,JSON.stringify(collect())); }catch(e){} }
+  var tm=null;
+  document.addEventListener("input",function(){ renderPreview(); clearTimeout(tm); tm=setTimeout(save,400); });
+  document.addEventListener("change",function(){ sync(); save(); });
+  var loaded=null; try{ loaded=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(e){}
+  if(loaded) apply(loaded); else { addStep(); addStep(); addLink({k:"main"}); sync(); }
+
+  $("clearAll").addEventListener("click",function(){ if(!confirm("Clear everything on this page?")) return; try{ localStorage.removeItem(STORE); }catch(e){} location.reload(); });
+  $("loadExample").addEventListener("click",function(){
+    apply({f:{pageType:"activity",course:"Algebra 3/4",title:"3.1 Factoring Check-In",label:"Unit 3 · Factoring",summary:"A low-stakes check-in to see where you're at with factoring before the quiz.",target:"I can factor polynomials using GCF, grouping, and trinomials.",
+      desc:"Students open the check-in, pick their period, and solve problems on paper or the whiteboard. When they finish, they see which level they reached and get a study plan. They download the PDF with their reflection and upload it here. It's not graded for points, it's to help them see what to practice.",
+      time:"30 to 40 minutes",materials:"Paper and pencil, calculator",turnWhat:"Download your results PDF and upload it to this assignment.",due:"Friday, end of class",warnText:"",rubricText:"",extra:"Mention they can do it again after practicing."},
+      o:{help:true,spanish:true}, style:"banner", pal:"purple", turn:true,
+      steps:["Open the Factoring Check-In and pick your period.","Solve each problem. Show your work on paper.","Read your level and study plan.","Answer the reflection, then download your PDF."],
+      links:[{t:"Open the Factoring Check-In",u:"https://script.google.com/a/macros/yourdistrict.org/s/EXAMPLE/exec",k:"main"},{t:"Factoring notes video",u:"https://www.youtube.com/watch?v=EXAMPLE",k:"link"}]});
+    save(); $("genStatus").textContent="Example filled in. Change anything you like.";
+  });
+
+  /* ---------- Prompt ---------- */
+  function v(id){ return $(id).value.trim(); }
+  function bl(a){ return a.map(function(x){return "- "+x;}).join("\n"); }
+  var TYPE={activity:"an activity or assignment page",overview:"a unit or week overview page",lesson:"a lesson or notes page",review:"a study guide or test review page",info:"a course information or resources page",other:"a page (see my description)"};
+
+  function build(){
+    var c=pal(), st=style(), links=getLinks(), steps=getSteps();
+    var main=links.filter(function(l){return l.k==="main";});
+    var P=[];
+    P.push("You are an instructional designer who builds accessible Canvas LMS pages. Write the HTML for "+TYPE[$("pageType").value]+" that I will paste into the Canvas HTML editor. Students should be able to tell in five seconds what the page is and what to do first.");
+
+    var basics=["Course: "+(v("course")||"(not given)"),"Page title: "+(v("title")||"(suggest one)")];
+    if(v("label")) basics.push("Small label above the title: "+v("label"));
+    if(v("summary")) basics.push("One-line description: "+v("summary"));
+    if(v("target")) basics.push("Learning target: "+v("target"));
+    if(v("time")) basics.push("Time needed: "+v("time"));
+    if(v("materials")) basics.push("What students need: "+v("materials"));
+    P.push("\n## The page\n"+bl(basics));
+
+    var s="\n## What students do\n";
+    s+=(v("desc")?"In my words:\n\"\"\"\n"+v("desc")+"\n\"\"\"\n":"");
+    if(steps.length) s+="Steps, in this order:\n"+steps.map(function(x,i){return (i+1)+". "+x;}).join("\n")+"\n";
+    s+="Write directions in the order students need them. Turn my description into short steps if I didn't list them.";
+    P.push(s);
+
+    var L=["Use these exact URLs. Never invent a link. Where a URL is blank, write the link text and put [ADD LINK] as the href so I can find it."];
+    links.forEach(function(l){
+      var kind={main:"MAIN BUTTON (the one primary button, near the top)",link:"text link, placed next to the step it belongs to",embed:"embed on the page in an iframe, with a backup text link right under it",video:"video embed in an iframe (use the embed URL form), with a backup text link right under it"}[l.k];
+      L.push("\""+(l.t||"(write good link text)")+"\" → "+(l.u||"[ADD LINK]")+" — "+kind);
+    });
+    if(main.length>1) L.push("I marked more than one main button. Make the first one the main button and show the rest as plain links.");
+    if(!links.length) L.push("(No links given.)");
+    P.push("\n## Links\n"+bl(L));
+
+    var ex=[];
+    if($("turnOn").checked) ex.push("Turn-in box (gold): "+(v("turnWhat")||"what to submit and how")+(v("due")?" Due: "+v("due")+".":"")+" Make the due date bold.");
+    if(opt("warning")) ex.push("One warning box (red, only for this): "+(v("warnText")||"(write a short caution)"));
+    if(opt("checklist")) ex.push("A short \"Before you submit\" checklist as a real bulleted list"+(v("rubricText")?". Items: "+v("rubricText"):"")+".");
+    if(opt("rubric")) ex.push("A short scoring table with a caption and header cells"+(v("rubricText")?". Use: "+v("rubricText"):"")+".");
+    if(opt("absent")) ex.push("A short \"If you were absent\" section.");
+    if(opt("contact")) ex.push("One line on how to get help from me (Canvas Inbox or in class).");
+    if(opt("help")) ex.push("A \"Need help?\" section near the bottom: what to try if a link or embed doesn't load (refresh, open in a new tab, use the backup link) and who to ask.");
+    if(opt("spanish")) ex.push("After the English directions, a section titled \"En español\" with the same directions in clear Spanish, wrapped in an element with lang=\"es\". Keep link text in both languages where links repeat.");
+    if(ex.length) P.push("\n## Also include\n"+bl(ex));
+    if(v("extra")) P.push("\n## Anything else\n"+v("extra"));
+
+    P.push("\n## Look: "+STYLE_TEXT[st]+"\nColors (use only these):\n"+bl([
+      "Main color "+c.p+": borders, rules, and accents only (not small text).",
+      "Light tint "+c.l+" and lighter tint "+c.ll+": backgrounds.",
+      "Dark shade "+c.d+": small labels, colored headings, and button fills (white text on it).",
+      "Body text #263238"+(st==="contrast"?" (this style uses #111111)":"")+"; headings #30213f or the dark shade, the same on every section.",
+      "Turn-in only: border "+GOLD.b+", background "+GOLD.bg+", text "+GOLD.t+". Gold is never a text color on white.",
+      "Warnings only: border "+RED.b+", background "+RED.bg+", text "+RED.t+"."
+    ])+"\nMatch this sample markup exactly in structure and inline styles, swapping in my content:\n```html\n"+sample(st,c,{label:v("label"),title:v("title"),summary:v("summary"),btn:main[0]&&main[0].t})+"\n```");
+
+    P.push("\n## Design with CRAP principles\n"+bl([
+      "Contrast: the title, the one main button, and the turn-in box must stand out clearly from everything else (size, weight, color). Make differences obvious, not subtle. Everything else stays quiet.",
+      "Repetition: every section heading, box, button, and link looks the same each time it appears. One color family plus gold for turn-in. No new styles partway down the page.",
+      "Alignment: everything lines up on one left edge. No centered paragraphs or headings. Boxes share the same padding and width.",
+      "Proximity: keep each link right beside the step it goes with, and keep turn-in details together. Put more space between sections (24px or more) than inside them."
+    ]));
+
+    P.push("\n## Canvas and accessibility rules (follow exactly)\n"+[
+      "Output ONE block of HTML wrapped in a single outer div with max-width 900px. Inline styles only: no <style> tags, classes, IDs for styling, <script>, external CSS, or web fonts. Use font-family: inherit so Canvas's font shows.",
+      "Headings: start at h2 (Canvas uses h1 for the page title), sections are h3, h4 only inside a section. Never skip a level. Keep headings short.",
+      "Contrast at least 4.5:1 for all text (3:1 for text 24px and up). Never light gray, light colored, or gold text on white.",
+      "Never use color alone to show meaning; pair it with a heading, bold label, or words.",
+      "Link text says where it goes (never \"click here\" or a bare URL). Links that open in a new tab use target=\"_blank\" rel=\"noopener\" and include \"(opens in a new tab)\" in the link text.",
+      "Every iframe has a title attribute, width 100%, a sensible height, a 1px #cfc5da border, and a backup text link right after it.",
+      "Lists use real <ol> or <ul>. Tables use <caption> and <th scope=\"col\">, and stay short. Images (if any) have alt text.",
+      "No emojis, decorative icons, drop shadows, or decorative images.",
+      "Short paragraphs (1 to 3 sentences). Voice: clear, warm, direct, written to the student as \"you\". Never \"Students will...\".",
+      "It must read well on a phone and printed in grayscale."
+    ].map(function(x,i){return (i+1)+". "+x;}).join("\n"));
+
+    P.push("\n## How to answer\n1. The complete HTML in one code block, ready to paste. Nothing cut short.\n2. Under it, at most 5 bullets: any [ADD LINK] spots and anything I should double-check.");
+    return P.join("\n");
+  }
+
+  $("genBtn").addEventListener("click",function(){
+    var miss=[]; if(!v("title")) miss.push("a page title"); if(!v("desc")&&!getSteps().length) miss.push("what students do");
+    $("out").value=build(); $("outBox").hidden=false;
+    $("genStatus").textContent=miss.length?"Prompt made. You may want to add: "+miss.join(", ")+".":"Prompt made!";
+    $("outBox").scrollIntoView({behavior:"smooth",block:"start"}); save();
+  });
+  function copyText(t,el,msg){
+    function done(){ el.textContent=msg; setTimeout(function(){el.textContent="";},3000); }
+    function fb(){ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){ el.textContent="Select the text and press Ctrl + C."; } ta.remove(); }
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fb); else fb();
+  }
+  $("copyBtn").addEventListener("click",function(){ copyText($("out").value,$("copyStatus"),"Copied! Paste it into a new AI chat."); });
+  $("dlBtn").addEventListener("click",function(){
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([$("out").value],{type:"text/plain"}));
+    a.download=(v("title")||"canvas-page").replace(/[^\w.-]+/g,"-")+"-prompt.txt"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+})();
+</script>
+</body>
+</html>

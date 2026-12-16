@@ -8,143 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    color-scheme: light;
-    --ink:#2b2d42; --muted:#5c5f77; --line:#dcd8ec; --bg:#fbf8ff; --card:#ffffff;
-    --lav:#e9e3ff; --lav-d:#5a46c2; --mint:#dff6ec; --mint-d:#1f7a55;
-    --peach:#ffe9dc; --peach-d:#a4471c; --sky:#e0f0ff; --sky-d:#1d5f9e;
-    --butter:#fff6cf; --butter-d:#7a5c00; --rose:#ffe3ea; --rose-d:#a3264b;
-    --radius:16px; --focus:0 0 0 3px #fff, 0 0 0 6px #5a46c2;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 "Quicksand",system-ui,sans-serif}
-  h1,h2,h3,h4{font-family:"League Spartan",system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
-  a{color:var(--lav-d)}
-  :focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
-  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:10}
-  .skip:focus{left:8px;top:8px}
-
-  header.hero{background:linear-gradient(135deg,#efe9ff 0%,#e3f3ff 55%,#e6f8ef 100%);border-bottom:1px solid var(--line)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  .hero .wrap{padding-top:36px;padding-bottom:26px}
-  .hero h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:800;letter-spacing:-.01em}
-  .hero p{max-width:720px;color:var(--muted);margin:.2em 0 0;font-size:1.06rem}
-  .by{display:inline-block;margin-top:14px;font-size:.92rem;color:var(--muted)}
-
-  nav.tabs{position:sticky;top:0;z-index:5;background:rgba(251,248,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav.tabs .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-  .tab{font:700 1rem "Quicksand",sans-serif;border:2px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
-  .tab[aria-selected="true"]{background:var(--lav);border-color:var(--lav-d);color:var(--lav-d)}
-  .tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lav-d);color:#fff;font-size:.8rem;margin-right:6px}
-
-  main .panel{display:none;padding:26px 0 60px}
-  main .panel.active{display:block}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;margin-bottom:18px}
-  .card h2{font-size:1.45rem;display:flex;align-items:center;gap:10px}
-  .badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;font:800 1rem "League Spartan",sans-serif}
-  .b1{background:var(--lav);color:var(--lav-d)} .b2{background:var(--sky);color:var(--sky-d)}
-  .b3{background:var(--mint);color:var(--mint-d)} .b4{background:var(--peach);color:var(--peach-d)}
-  .b5{background:var(--butter);color:var(--butter-d)} .b6{background:var(--rose);color:var(--rose-d)}
-  .sub{color:var(--muted);margin:-.2em 0 1em;font-size:.95rem}
-
-  .grid{display:grid;gap:14px 18px}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  label.f{display:block;font-weight:700;margin-bottom:4px}
-  .hint{font-size:.86rem;color:var(--muted);font-weight:600;margin-top:3px}
-  input[type=text],input[type=email],input[type=number],input[type=url],select,textarea{
-    width:100%;font:600 1rem "Quicksand",sans-serif;color:var(--ink);background:#fff;
-    border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-  textarea{min-height:96px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lav-d);box-shadow:0 0 0 3px var(--lav)}
-
-  fieldset{border:0;margin:0;padding:0;min-width:0}
-  legend{font-weight:700;margin-bottom:6px;padding:0}
-  .checks{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{position:relative}
-  .chip input{position:absolute;opacity:0;width:1px;height:1px}
-  .chip span{display:inline-block;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;user-select:none}
-  .chip input:checked + span{background:var(--lav);border-color:var(--lav-d);color:var(--lav-d)}
-  .chip input:focus-visible + span{box-shadow:var(--focus)}
-
-  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
-  .opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--lav-d);flex:none}
-  .opt b{display:block}
-  .opt small{display:block;color:var(--muted);font-weight:600;font-size:.86rem;line-height:1.4}
-  .opt:has(input:checked){border-color:var(--lav-d);background:#f7f4ff}
-  .group-title{font:700 1.05rem "League Spartan",sans-serif;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
-
-  .level{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-  .level:has(input:checked){border-color:var(--sky-d);background:#f4f9ff}
-  .level input[type=checkbox]{width:20px;height:20px;margin-top:8px;accent-color:var(--sky-d)}
-  .level textarea{min-height:58px}
-  .level .lname{font-weight:800;font-family:"League Spartan",sans-serif;margin-bottom:4px}
-
-  .mic-wrap{position:relative}
-  .mic-wrap textarea{padding-right:58px}
-  .mic{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
-  .mic svg{width:20px;height:20px}
-  .mic.on{background:var(--rose);border-color:var(--rose-d);animation:pulse 1.2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,38,75,.35)}50%{box-shadow:0 0 0 8px rgba(163,38,75,0)}}
-  @media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
-
-  .btn{font:700 1rem "Quicksand",sans-serif;border:2px solid transparent;border-radius:12px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-  .btn-primary{background:var(--lav-d);color:#fff}
-  .btn-primary:hover{background:#4a37a8}
-  .btn-soft{background:#fff;border-color:var(--line);color:var(--ink)}
-  .btn-soft:hover{border-color:var(--lav-d)}
-  .btn-sm{padding:7px 12px;font-size:.92rem}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-
-  .output{background:#fff;border:2px solid var(--lav-d);border-radius:var(--radius);padding:20px;margin-top:10px}
-  .output textarea{min-height:360px;font:500 .9rem/1.5 ui-monospace,Consolas,monospace;background:#fcfbff}
-  .status{font-weight:700;color:var(--mint-d);min-height:1.4em}
-  .note{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
-  .note.tip{background:var(--mint);color:#174d37}
-  .note.warn{background:var(--butter);color:#5a4400}
-  .note.info{background:var(--sky);color:#174a7a}
-
-  /* Guide */
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
-  .why div{background:#f7f4ff;border-radius:12px;padding:12px 14px}
-  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
-  ol.steps > li{counter-increment:s;position:relative;padding:0 0 26px 58px}
-  ol.steps > li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--sky-d);display:grid;place-items:center;font:800 1.15rem "League Spartan",sans-serif}
-  ol.steps > li::after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
-  ol.steps > li:last-child::after{display:none}
-  ol.steps h3{font-size:1.2rem;margin-bottom:.25em;padding-top:6px}
-  ol.steps p{margin:.3em 0}
-  kbd,code.k{font:700 .88rem ui-monospace,Consolas,monospace;background:#f1eefa;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-  .path{font-weight:700;color:var(--lav-d)}
-  figure.shot{margin:12px 0 4px}
-  figure.shot img{max-width:100%;border:1px solid var(--line);border-radius:12px;display:block}
-  figure.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
-  .ph{border:2px dashed #b9b2d8;border-radius:12px;background:repeating-linear-gradient(45deg,#faf8ff,#faf8ff 12px,#f3f0fc 12px,#f3f0fc 24px);padding:22px;color:var(--muted);text-align:center;font-size:.92rem}
-  .ph b{display:block;color:var(--ink)}
-  table.set{border-collapse:collapse;margin:8px 0;width:100%;max-width:560px}
-  table.set td{border:1px solid var(--line);padding:8px 10px;background:#fff}
-  table.set td:first-child{font-weight:700;background:#f7f4ff;width:42%}
-
-  details.fix{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-  details.fix summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
-  details.fix summary::-webkit-details-marker{display:none}
-  details.fix summary::after{content:"+";font:800 1.3rem "League Spartan",sans-serif;color:var(--lav-d)}
-  details.fix[open] summary::after{content:"–"}
-  details.fix .body{padding:0 16px 14px}
-  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
+<link rel="stylesheet" href="/resources/builder.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero">
   <div class="wrap">
+    <a class="back" href="/resources/">← Teacher resources</a>
     <h1>Math Activity Prompt Builder</h1>
-    <p>Fill in your objective, choose levels and features, and describe what you want. This page writes a prompt you can paste into ChatGPT, Gemini, or Claude. The AI then writes Google Apps Script code for an activity with a student side and a teacher side, and the activity saves student work to your own Google Sheet.</p>
+    <p>Fill in your objective, choose levels and features, and describe what you want. This page writes a prompt you can paste into Claude, ChatGPT, or Gemini. The AI then writes Google Apps Script code for an activity with a student side and a teacher side, and the activity saves student work to your own Google Sheet.</p>
     <span class="by">Made by Ms. Goodwin · Algebra 3/4 · Nothing you type here leaves your browser</span>
   </div>
 </header>
@@ -307,7 +180,7 @@
 
   <div class="output" id="outBox" hidden>
     <h2 style="font-size:1.4rem">Your prompt</h2>
-    <p class="sub" style="margin-bottom:10px">Copy this into a new chat in ChatGPT, Gemini, or Claude. You can edit it here first.</p>
+    <p class="sub" style="margin-bottom:10px">Copy this into a new chat. You can edit it here first.</p>
     <label class="sr" for="out">Generated prompt</label>
     <textarea id="out"></textarea>
     <div class="row" style="margin-top:10px">
@@ -316,6 +189,7 @@
       <button class="btn btn-soft" id="toSetup" type="button">Next: set up the Apps Script →</button>
       <span class="status" id="copyStatus" aria-live="polite"></span>
     </div>
+    <div class="note ai"><b>Which AI?</b> These prompts work best in <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (claude.ai), which tends to write complete, long code files. They work in ChatGPT and Gemini too. <a href="/resources/#which-ai">Read about the limits before you start</a>, especially usage limits on free accounts.</div>
     <div class="note tip"><b>If the AI stops partway through a file,</b> type: <i>Continue exactly where you stopped, inside the same code block.</i> Then paste the two parts together.</div>
   </div>
 </section>
@@ -337,7 +211,7 @@
     <ol class="steps">
       <li>
         <h3>Get the code from the AI</h3>
-        <p>Paste your prompt into a new chat. The AI should give you three files: <code class="k">Code.gs</code>, <code class="k">Index.html</code>, and <code class="k">Teacher.html</code> (plus a <code class="k">Projector.html</code> if you picked a projector view). Keep that chat open.</p>
+        <p>Paste your prompt into a new chat in <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (recommended) or the AI your district provides. The AI should give you three files: <code class="k">Code.gs</code>, <code class="k">Index.html</code>, and <code class="k">Teacher.html</code> (plus a <code class="k">Projector.html</code> if you picked a projector view). Keep that chat open.</p>
       </li>
       <li>
         <h3>Make a new Google Sheet</h3>
@@ -469,7 +343,7 @@
 </section>
 </main>
 
-<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin. · Screenshots and steps reflect Google Apps Script as of December 2026.</div></footer>
+<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin. · Screenshots and steps reflect Google Apps Script as of December 2026. · <a href="/resources/">More teacher resources</a></div></footer>
 
 <script>
 (function(){
@@ -836,6 +710,7 @@
       "Always a light theme, even if the device is in dark mode (set color-scheme: light).",
       "Accessible: high contrast text, everything works with a keyboard, visible focus outlines, labels on every input, at least 16px text, buttons large enough for touch.",
       "Works well on Chromebooks and fits a laptop screen without scrolling sideways."];
+    look.push("Use CRAP design principles. Contrast: the current problem, the main action button, and feedback stand out clearly; everything else stays quiet. Repetition: buttons, cards, headings, and feedback look the same on every screen. Alignment: line things up on a clear grid with consistent padding; left-align text and directions. Proximity: keep each tool, hint, and input right next to the problem it belongs to, and keep more space between groups than inside them.");
     if(val("fonts")) look.push("Fonts: "+val("fonts")+" (from Google Fonts).");
     look.push("Show math nicely with KaTeX from cdn.jsdelivr.net. Let students type answers in plain text (like x^2+5x+6 or (x+2)(x+3)).");
     P.push("\n## Look and feel\n"+bullet(look));
