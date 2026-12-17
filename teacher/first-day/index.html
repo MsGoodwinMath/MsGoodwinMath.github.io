@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>First-day printables · Algebra 3/4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Lexend:wght@400;600&display=swap">
+<style>
+  :root { color-scheme: light; --bg:#f3f5f9; --ink:#1d2433; --muted:#556073; --line:#d9dee8; --accent:#2f5d9e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Lexend", system-ui, sans-serif; }
+  .ui { max-width: 1100px; margin: 0 auto; padding: 22px 16px 8px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h1.t { font-family: "League Spartan", sans-serif; font-size: 34px; margin: 4px 0 6px; }
+  .muted { color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .card h2 { font-size: 17px; margin: 0 0 8px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 6px 0 12px; }
+  .picks label { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .picks input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .btn { font: inherit; font-weight: 600; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .tip { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  /* teacher numbers editor */
+  .nums { display: grid; grid-template-columns: 90px 1fr 80px; gap: 6px 10px; align-items: center; max-width: 760px; }
+  .nums .h { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .nums input[type=text] { font: inherit; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 9px; width: 100%; }
+  .nums label.fk { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+
+  /* ---------- printable sheets ---------- */
+  .sheets { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 10px 0 60px; }
+  .page { width: 8.5in; height: 11in; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.12); padding: .45in; position: relative; overflow: hidden;
+          font-family: "Quicksand", sans-serif; color: #111; }
+  .page .ttl { font-family: "League Spartan", sans-serif; font-weight: 800; }
+  .page[hidden] { display: none; }
+  .pglabel { width: 8.5in; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: -12px; }
+  .es { font-style: italic; color: #444; font-weight: 500; }
+
+  /* seat cards: 3 x 5 */
+  .seats { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, 1fr); height: 100%; border-top: 1px dashed #888; border-left: 1px dashed #888; }
+  .seat { border-right: 1px dashed #888; border-bottom: 1px dashed #888; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .seat .n { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 96px; line-height: .9; }
+  .seat .l { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* half-sheet cards */
+  .halves { display: grid; grid-template-rows: 1fr 1fr; height: 100%; }
+  .half { padding: .1in .05in .2in; display: flex; flex-direction: column; }
+  .half + .half { border-top: 1px dashed #888; padding-top: .3in; }
+  .half .ttl { font-size: 30px; margin: 0; line-height: 1; }
+  .half .sub { font-size: 14px; margin: 4px 0 10px; font-weight: 600; }
+  .boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: 1; max-height: 2.2in; }
+  .boxes div { border: 2.5px solid #111; border-radius: 14px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 11px; font-weight: 700; color: #555; }
+  .ideas { font-size: 12px; margin-top: 10px; color: #333; }
+  .score { display: flex; gap: 18px; margin-top: 10px; font-size: 13px; font-weight: 700; }
+  .score span { border-bottom: 1.5px solid #111; min-width: 60px; display: inline-block; }
+  .qs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 22px; font-size: 12.5px; }
+  .qs .q b { display: block; font-weight: 700; }
+  .qs .q .es { font-size: 11px; display: block; }
+  .qs .ln { border-bottom: 1.2px solid #111; height: 20px; }
+  .qs .full { grid-column: 1 / -1; }
+  .circ { display: flex; gap: 14px; margin-top: 3px; font-weight: 700; }
+  .private { font-size: 12px; font-weight: 700; border: 1.5px solid #111; border-radius: 99px; padding: 1px 10px; display: inline-block; margin-left: 8px; vertical-align: middle; }
+  .hunt { list-style: none; counter-reset: h; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px; }
+  .hunt li { counter-increment: h; }
+  .hunt li::before { content: counter(h) ". "; font-weight: 800; }
+  .hunt .ln { border-bottom: 1.2px solid #111; height: 20px; margin-top: 2px; }
+  .names { display: flex; gap: 24px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .names span { border-bottom: 1.5px solid #111; flex: 1; }
+
+  /* pre-assessments */
+  .phead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #111; padding-bottom: 6px; }
+  .phead .ttl { font-size: 28px; line-height: 1; }
+  .phead .nm { font-size: 13px; font-weight: 700; display: flex; gap: 16px; }
+  .phead .nm span { display: inline-block; border-bottom: 1.5px solid #111; width: 2.1in; }
+  .phead .nm span.s { width: .6in; }
+  .pinst { font-size: 12.5px; margin: 6px 0 8px; }
+  .probs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 0; height: 8.55in; border-top: 1px solid #111; border-left: 1px solid #111; }
+  .prob { border-right: 1px solid #111; border-bottom: 1px solid #111; padding: 6px 9px; display: flex; flex-direction: column; font-size: 14px; }
+  .prob .top { display: flex; gap: 6px; align-items: baseline; }
+  .prob .num { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 18px; }
+  .prob .lv { margin-left: auto; font-size: 10.5px; font-weight: 700; border: 1px solid #111; border-radius: 99px; padding: 0 7px; white-space: nowrap; }
+  .prob .eq { font-weight: 700; font-size: 16px; }
+  .prob .es { font-size: 11.5px; }
+  .prob .work { flex: 1; }
+  .prob .conf { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; border-top: 1px dotted #777; padding-top: 3px; }
+  .prob .conf span::before { content: "\25CB  "; font-size: 13px; }
+  .key { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .key th, .key td { border: 1px solid #111; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .key th { font-size: 12px; }
+  .keyh { font-size: 22px; margin: 18px 0 2px; }
+
+  /* ---------- projector game ---------- */
+  #game { position: fixed; inset: 0; background: #fbf9f4; z-index: 50; display: none; flex-direction: column; padding: 3vh 3vw; font-family: "Quicksand", sans-serif; color: #1d2433; }
+  #game.on { display: flex; }
+  #game h2 { font-family: "League Spartan", sans-serif; font-size: 5vh; margin: 0; }
+  #game .gsub { font-size: 2.4vh; font-weight: 600; color: #556073; margin: .5vh 0 2vh; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6vw; flex: 1; max-height: 48vh; }
+  .tile { border: 3px solid #e3e6ef; border-radius: 26px; background: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1vh 1vw; font: inherit; color: inherit; text-align: center; transition: transform .15s; }
+  .tile:hover { transform: translateY(-3px); }
+  .tile:focus-visible { outline: 4px solid #f2c94c; outline-offset: 3px; }
+  .tile .big { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 11vh; line-height: 1; }
+  .tile .mean { font-size: 2.6vh; font-weight: 700; min-height: 7vh; margin-top: 1vh; }
+  .tile.real { background: #e3f6e8; border-color: #9fd6ad; }
+  .tile.fake { background: #ffe4ec; border-color: #f0a9bd; }
+  .tile .tag { font-family: "League Spartan", sans-serif; font-size: 3vh; font-weight: 800; letter-spacing: .06em; }
+  .board { display: grid; grid-template-columns: repeat(var(--t, 5), 1fr); gap: 1.2vw; margin-top: 3vh; }
+  .team { background: #fff; border: 3px solid #e3e6ef; border-radius: 22px; padding: 1.4vh 1vw; text-align: center; }
+  .team:nth-child(1) { background: #e3f0ff; } .team:nth-child(2) { background: #e2f5e8; } .team:nth-child(3) { background: #eee7ff; } .team:nth-child(4) { background: #ffeddf; } .team:nth-child(5) { background: #fff5d6; } .team:nth-child(6) { background: #ffe4ec; }
+  .team .tn { font-weight: 700; font-size: 2.4vh; }
+  .team .pts { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 7vh; line-height: 1.05; }
+  .team .bb { display: flex; gap: .5vw; justify-content: center; }
+  .team button { font: inherit; font-weight: 700; font-size: 2vh; border: 2px solid #1d2433; background: #fff; border-radius: 10px; padding: .4vh .8vw; cursor: pointer; }
+  .gbar { display: flex; gap: 10px; justify-content: flex-end; margin-top: 2vh; }
+  .gbar button { font: inherit; font-weight: 700; font-size: 1.9vh; border: 2px solid #d9dee8; background: #fff; border-radius: 10px; padding: .6vh 1vw; cursor: pointer; }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .ui, .pglabel, #game { display: none !important; }
+    .sheets { display: block; padding: 0; }
+    .page { box-shadow: none; page-break-after: always; break-after: page; margin: 0; }
+    .page.skip { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ui">
+  <div class="eyebrow">Teacher hub · Pacing · First day</div>
+  <h1 class="t">First-day printables</h1>
+  <p class="muted">Everything for the Intro / syllabus day. Pick what to print, then press Print. Everything prints black and white on letter paper.</p>
+
+  <div class="card">
+    <h2>Print</h2>
+    <div class="picks" id="picks">
+      <label><input type="checkbox" data-s="seats" checked> Seat-number cards</label>
+      <label><input type="checkbox" data-s="btn" checked> By the numbers cards (2 pages, double-sided)</label>
+      <label><input type="checkbox" data-s="hunt" checked> Scavenger hunt cards</label>
+      <label><input type="checkbox" data-s="pre11" checked> 1.1 pre-assessment</label>
+      <label><input type="checkbox" data-s="pre31"> 3.1 pre-assessment (SFS)</label>
+      <label><input type="checkbox" data-s="keys" checked> Answer keys</label>
+    </div>
+    <div class="row">
+      <label for="seatN" style="font-size:14px;font-weight:600">Seats</label>
+      <input id="seatN" type="number" min="1" max="60" value="30" style="width:80px;font:inherit;padding:6px 8px;border:1.5px solid var(--line);border-radius:9px">
+      <button class="btn primary" id="print">Print</button>
+    </div>
+    <p class="tip">By the numbers: print double-sided, flip on the long edge, then cut in half (2 cards per sheet). Scavenger hunt: 2 cards per sheet, 1 per pair.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your numbers (projector game)</h2>
+    <p class="muted" style="font-size:14px;margin:0 0 10px">Fill in 5 numbers and what they mean, and mark one as fake. It's saved in this browser. Then press <b>Present</b>: click a tile to reveal it, and use the scoreboard for the tables.</p>
+    <div class="nums" id="nums"></div>
+    <div class="row" style="margin-top:12px">
+      <label for="teams" style="font-size:14px;font-weight:600">Tables</label>
+      <select id="teams" style="font:inherit;padding:6px 8px;border:1.5px solid var(--line);border-radius:9px;width:auto"><option>4</option><option selected>5</option><option>6</option></select>
+      <button class="btn primary" id="present">Present</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheets" id="sheets"></div>
+
+<div id="game" role="dialog" aria-label="By the numbers game">
+  <h2>Ms. Goodwin by the numbers</h2>
+  <div class="gsub">What does each number mean? Which one is fake? &nbsp;+1 per number &nbsp;·&nbsp; +2 for the fake</div>
+  <div class="tiles" id="tiles"></div>
+  <div class="board" id="board"></div>
+  <div class="gbar"><button id="hideAll">Hide all</button><button id="resetScore">Reset scores</button><button id="exitGame">Exit</button></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- pre-assessment content (levels from the SY27 scales) ---------- */
+  var PRE = {
+    pre11: { obj: '1.1', name: 'Linear equations', title: '1.1 Pre-assessment', probs: [
+      { lv: 1, q: '2(x + 3) + 4x = 30', a: 'x = 4' },
+      { lv: 1, q: '7x \u2212 5 = 3x + 15', a: 'x = 5' },
+      { lv: 2, q: '4(x \u2212 2) = 2x + 6', a: 'x = 7' },
+      { lv: 2, q: '5x + 3 \u2212 2x = x + 13', a: 'x = 5' },
+      { lv: 3, q: '3(2x \u2212 1) + x = 2(x + 4) + 4', a: 'x = 3' },
+      { lv: 3, q: '2(3x + 4) \u2212 x = 5(x + 2) \u2212 2', a: 'Infinite solutions (5x + 8 = 5x + 8)' },
+      { lv: 4, q: 'The sum of three consecutive integers is 72. Write an equation and find the integers.', es: 'La suma de tres enteros consecutivos es 72. Escribe una ecuaci\u00f3n y encuentra los enteros.', a: 'n + (n + 1) + (n + 2) = 72; 23, 24, 25' },
+      { lv: 4, q: 'A rectangle\u2019s length is 3 more than twice its width. Its perimeter is 54. Write an equation and find the length and width.', es: 'El largo de un rect\u00e1ngulo es 3 m\u00e1s que el doble de su ancho. Su per\u00edmetro es 54. Escribe una ecuaci\u00f3n y encuentra el largo y el ancho.', a: '2w + 2(2w + 3) = 54; width 8, length 19' }
+    ], dir: 'Solve each equation. Show your work.', dirEs: 'Resuelve cada ecuaci\u00f3n. Muestra tu trabajo.' },
+    pre31: { obj: '3.1', name: 'Factoring polynomials', title: '3.1 Pre-assessment', probs: [
+      { lv: 1, q: '6x\u00b2 + 9x', a: '3x(2x + 3)' },
+      { lv: 1, q: 'x\u00b2 + 7x + 12', a: '(x + 3)(x + 4)' },
+      { lv: 2, q: 'x\u00b3 + 2x\u00b2 + 5x + 10', a: '(x\u00b2 + 5)(x + 2)' },
+      { lv: 2, q: 'x\u00b2 \u2212 49', a: '(x \u2212 7)(x + 7)' },
+      { lv: 3, q: '2x\u00b2 + 7x + 3', a: '(2x + 1)(x + 3)' },
+      { lv: 3, q: '3x\u00b2 \u2212 12', a: '3(x \u2212 2)(x + 2)' },
+      { lv: 4, q: '2x\u00b3 \u2212 8x\u00b2 \u2212 24x', a: '2x(x \u2212 6)(x + 2)' },
+      { lv: 4, q: 'x\u2074 \u2212 16', a: '(x\u00b2 + 4)(x \u2212 2)(x + 2)' }
+    ], dir: 'Factor completely. Show your work.', dirEs: 'Factoriza completamente. Muestra tu trabajo.' }
+  };
+
+  /* ---------- pages ---------- */
+  function seatPages(n) {
+    var out = [], per = 15;
+    for (var s = 0; s < n; s += per) {
+      var cells = '';
+      for (var i = s; i < s + per; i++) cells += i < n ? '<div class="seat"><div class="n">' + (i + 1) + '</div><div class="l">Seat \u00b7 Asiento</div></div>' : '<div class="seat"></div>';
+      out.push(page('seats', 'Seat-number cards', '<div class="seats">' + cells + '</div>'));
+    }
+    return out.join('');
+  }
+  function btnFront() {
+    return '<div class="half"><div class="ttl">By the numbers</div>' +
+      '<div class="sub">Write 5 numbers about you: 4 real and 1 fake. No explanations! <span class="es">Escribe 5 n\u00fameros sobre ti: 4 reales y 1 falso. \u00a1Sin explicaciones!</span></div>' +
+      '<div class="boxes"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>' +
+      '<div class="ideas"><b>Stuck? Ideas:</b> siblings, pets, hours of sleep, birthday month, a jersey number, years in Yuma, shoe size, songs on your playlist, places you\u2019ve lived. <span class="es">hermanos, mascotas, horas de sue\u00f1o, mes de cumplea\u00f1os, n\u00famero de camiseta, a\u00f1os en Yuma</span></div>' +
+      '<div class="score">Guesses right: <span></span> Found the fake? (+2): <span></span> Points: <span></span></div></div>';
+  }
+  function q(en, es, body, cls) { return '<div class="q' + (cls ? ' ' + cls : '') + '"><b>' + en + '</b><span class="es">' + es + '</span>' + (body || '<div class="ln"></div>') + '</div>'; }
+  function btnBack() {
+    return '<div class="half"><div class="ttl" style="font-size:24px">About me <span class="private">Only for Ms. Goodwin</span></div>' +
+      '<div class="sub" style="margin-bottom:8px">Keep this side facing you when you play. <span class="es">Mant\u00e9n este lado hacia ti cuando juegues.</span></div>' +
+      '<div class="qs">' +
+      q('Name I want you to use', 'Nombre que quiero que uses') +
+      q('How do you say it?', '\u00bfC\u00f3mo se pronuncia?') +
+      q('Languages I speak at home', 'Idiomas que hablo en casa') +
+      q('Something I do outside school', 'Algo que hago fuera de la escuela') +
+      q('My last math class went\u2026', 'Mi \u00faltima clase de matem\u00e1ticas fue\u2026', '<div class="circ"><span>1 rough</span><span>2</span><span>3</span><span>4 great</span></div>') +
+      q('I learn best from\u2026 (circle)', 'Aprendo mejor con\u2026', '<div class="circ"><span>paper</span><span>a screen</span><span>talking it through</span></div>') +
+      q('When I\u2019m stuck, it helps when\u2026', 'Cuando no entiendo, me ayuda\u2026') +
+      q('My fake number is \u2606', 'Mi n\u00famero falso es') +
+      q('One thing I want you to know about me', 'Algo que quiero que sepas de m\u00ed', '<div class="ln"></div><div class="ln"></div>', 'full') +
+      '</div></div>';
+  }
+  function huntCard() {
+    var items = [
+      ['What number is the seat closest to the door?', ''],
+      ['Where does your notebook go at the end of class?', ''],
+      ['Find the paper copies tray. What\u2019s on top?', ''],
+      ['Where are the calculators kept?', ''],
+      ['What\u2019s the first thing on today\u2019s agenda (Classroom Screen)?', ''],
+      ['How many 1.1 vocab words are on INB pp. 160\u2013165?', ''],
+      ['Canvas: what\u2019s the name of the first module?', ''],
+      ['msgoodwinmath.github.io: what are 1.1\u2019s first notes pages?', ''],
+      ['YouTube @MsGoodwin: write one video title.', ''],
+      ['Who in your family could check your grades in ParentVUE?', '']
+    ];
+    return '<div class="half"><div class="ttl" style="font-size:26px">Room and link hunt</div>' +
+      '<div class="sub">With your partner, find each one and write what you found. <span class="es">Con tu pareja, encuentra cada cosa y escribe lo que encontraste.</span></div>' +
+      '<div class="names">Names: <span></span><span></span></div>' +
+      '<ol class="hunt">' + items.map(function (x) { return '<li>' + esc(x[0]) + '<div class="ln"></div></li>'; }).join('') + '</ol></div>';
+  }
+  function prePage(key) {
+    var P = PRE[key];
+    var probs = P.probs.map(function (p, i) {
+      return '<div class="prob"><div class="top"><span class="num">' + (i + 1) + '</span><span class="lv">Level ' + p.lv + '</span></div>' +
+        '<div class="eq">' + esc(p.q) + '</div>' + (p.es ? '<div class="es">' + esc(p.es) + '</div>' : '') +
+        '<div class="work"></div><div class="conf"><span>I\u2019ve got this</span><span>Kind of remember</span><span>Never seen it</span></div></div>';
+    }).join('');
+    return page(key, P.title, '<div class="phead"><div><div class="ttl">' + esc(P.title) + '</div><div style="font-size:13px;font-weight:700">' + esc(P.obj + ' ' + P.name) + ' \u00b7 not graded</div></div>' +
+      '<div class="nm">Name <span></span> Period <span class="s"></span></div></div>' +
+      '<div class="pinst"><b>' + esc(P.dir) + '</b> Skip anything you\u2019ve never seen. After each problem, circle how you feel. <span class="es">' + esc(P.dirEs) + ' Salta lo que nunca has visto. Despu\u00e9s de cada problema, marca c\u00f3mo te sientes: lo s\u00e9 / m\u00e1s o menos / nunca lo he visto.</span></div>' +
+      '<div class="probs">' + probs + '</div>');
+  }
+  function keyPage() {
+    var t = function (key) { var P = PRE[key]; return '<div class="ttl keyh">' + esc(P.title) + ' key</div><table class="key"><tr><th style="width:40px">#</th><th style="width:60px">Level</th><th>Problem</th><th>Answer</th></tr>' +
+      P.probs.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + p.lv + '</td><td>' + esc(p.q) + '</td><td><b>' + esc(p.a) + '</b></td></tr>'; }).join('') + '</table>'; };
+    return page('keys', 'Answer keys', '<div class="ttl" style="font-size:28px">Pre-assessment answer keys</div><p style="font-size:13px;margin:4px 0 0">Starting goal = the highest level where the student got both questions right. Sort sheets into Levels 0\u20131, 2, and 3\u20134 to plan groups.</p>' + t('pre11') + t('pre31'));
+  }
+  function page(sec, label, inner) { return '<div class="pglabel" data-sec="' + sec + '">' + esc(label) + '</div><div class="page" data-sec="' + sec + '">' + inner + '</div>'; }
+
+  function build() {
+    var n = Math.max(1, Math.min(60, +$('#seatN').value || 30));
+    $('#sheets').innerHTML = seatPages(n) +
+      page('btn', 'By the numbers \u00b7 front', '<div class="halves">' + btnFront() + btnFront() + '</div>') +
+      page('btn', 'By the numbers \u00b7 back', '<div class="halves">' + btnBack() + btnBack() + '</div>') +
+      page('hunt', 'Scavenger hunt', '<div class="halves">' + huntCard() + huntCard() + '</div>') +
+      prePage('pre11') + prePage('pre31') + keyPage();
+    sync();
+  }
+  function sync() {
+    var on = {}; document.querySelectorAll('#picks input').forEach(function (c) { on[c.dataset.s] = c.checked; });
+    document.querySelectorAll('[data-sec]').forEach(function (el) { el.classList.toggle('skip', !on[el.dataset.sec]); el.style.opacity = on[el.dataset.sec] ? '' : '.35'; });
+  }
+  document.querySelectorAll('#picks input').forEach(function (c) { c.onchange = sync; });
+  $('#seatN').oninput = build;
+  $('#print').onclick = function () { window.print(); };
+
+  /* ---------- teacher numbers + projector game ---------- */
+  var KEY = 'firstDayNumbers';
+  var DEF = { rows: [
+    { n: '6', m: 'Years teaching at Vista' },
+    { n: '3', m: 'Class periods I teach' },
+    { n: '1', m: 'Master\u2019s degree' },
+    { n: '', m: 'From my YouTube channel' },
+    { n: '', m: 'Something fun (this could be your fake!)' }
+  ], fake: 4, scores: [] };
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)) || DEF; } catch (e) { S = DEF; }
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function drawEditor() {
+    $('#nums').innerHTML = '<div class="h">Number</div><div class="h">What it means</div><div class="h">Fake?</div>' +
+      S.rows.map(function (r, i) { return '<input type="text" data-i="' + i + '" data-f="n" value="' + esc(r.n) + '" aria-label="Number ' + (i + 1) + '">' +
+        '<input type="text" data-i="' + i + '" data-f="m" value="' + esc(r.m) + '" aria-label="What number ' + (i + 1) + ' means">' +
+        '<label class="fk"><input type="radio" name="fake" value="' + i + '"' + (S.fake === i ? ' checked' : '') + '> Fake</label>'; }).join('');
+  }
+  $('#nums').oninput = function (e) { var t = e.target; if (t.dataset.f) { S.rows[+t.dataset.i][t.dataset.f] = t.value; store(); } };
+  $('#nums').onchange = function (e) { if (e.target.name === 'fake') { S.fake = +e.target.value; store(); } };
+  drawEditor();
+
+  var shown = {};
+  function drawTiles() {
+    $('#tiles').innerHTML = S.rows.map(function (r, i) {
+      var open = shown[i], fake = i === S.fake;
+      return '<button class="tile' + (open ? (fake ? ' fake' : ' real') : '') + '" data-t="' + i + '" aria-label="Number ' + esc(r.n || '?') + (open ? ', ' + (fake ? 'fake' : esc(r.m)) : ', click to reveal') + '">' +
+        '<div class="big">' + esc(r.n || '?') + '</div><div class="mean">' + (open ? (fake ? '<div class="tag">FAKE!</div>' : esc(r.m)) : '') + '</div></button>';
+    }).join('');
+  }
+  function drawBoard() {
+    var t = +$('#teams').value; while (S.scores.length < t) S.scores.push(0);
+    var b = $('#board'); b.style.setProperty('--t', t);
+    b.innerHTML = S.scores.slice(0, t).map(function (p, i) { return '<div class="team"><div class="tn">Table ' + (i + 1) + '</div><div class="pts" aria-live="polite">' + p + '</div><div class="bb"><button data-s="' + i + '" data-d="1" aria-label="Table ' + (i + 1) + ' plus 1">+1</button><button data-s="' + i + '" data-d="2" aria-label="Table ' + (i + 1) + ' plus 2">+2</button><button data-s="' + i + '" data-d="-1" aria-label="Table ' + (i + 1) + ' minus 1">\u22121</button></div></div>'; }).join('');
+  }
+  $('#tiles').onclick = function (e) { var b = e.target.closest('.tile'); if (!b) return; var i = +b.dataset.t; shown[i] = !shown[i]; drawTiles(); };
+  $('#board').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.s; S.scores[i] = Math.max(0, S.scores[i] + +b.dataset.d); store(); drawBoard(); };
+  $('#present').onclick = function () { shown = {}; drawTiles(); drawBoard(); $('#game').classList.add('on'); try { document.documentElement.requestFullscreen(); } catch (e) {} };
+  $('#exitGame').onclick = function () { $('#game').classList.remove('on'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
+  $('#hideAll').onclick = function () { shown = {}; drawTiles(); };
+  $('#resetScore').onclick = function () { S.scores = S.scores.map(function () { return 0; }); store(); drawBoard(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#game').classList.contains('on')) $('#exitGame').click(); });
+
+  build();
+})();
+</script>
+</body>
+</html>

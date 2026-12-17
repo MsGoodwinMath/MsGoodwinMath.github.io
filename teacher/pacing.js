@@ -148,6 +148,7 @@
       var ls = RES.lessons[id];
       if (ls) out.push({ k: 'vid', t: 'Lesson', u: '/lessons/?lesson=' + encodeURIComponent(ls.slug), title: 'Lesson video: ' + ls.title });
     }
+    if (isIntro(plan)) out.push({ k: 'nb', t: 'First-day printables', u: '/teacher/first-day/', title: 'First day: seat cards, By the numbers cards, scavenger hunt, pre-assessments' });
     if (/radicals? bookmark/i.test(plan || '') && RES.spreads['radicals-bookmark']) out.push({ k: 'nb', t: 'Bookmark', u: '/?spread=radicals-bookmark', title: 'Notebook: ' + RES.spreads['radicals-bookmark'] });
     return out;
   }
@@ -559,8 +560,24 @@
     ag.unshift([5, 'Vocabulary', vt]);
     return ag;
   }
-  function agendaFor(r, sc) {
+  function isIntro(p) { return /^\s*(intro\b|first day)/i.test(String(p || '').split(' · ')[0]); }
+  function firstObj(k) { var f = (D.classes[k].rows || []).filter(function (x) { return !x.off && x.obj; })[0]; return f ? f.obj : ''; }
+  function introAgenda(r, k) {
+    var mon = P(r.d).getDay() === 1, sfs = k === 'sfs', fo = firstObj(k) || 'the first objective';
+    var door = [3, 'Door', 'Greet each student and hand them a random seat-number card (1\u201330). They find their numbered seat.'];
+    var btn = function (m) { return [m, 'Class Warm-Up: By the numbers', 'Bluffing game. Show your 5 numbers (1 fake); tables get 1 minute to guess, +1 per number explained, +2 for spotting the fake. Students make their own card (4 real, 1 fake, star the fake on the back; back = info card). Pairs hold up cards (cards stay in their own hands), guess the fake and one number, then switch. Collect cards.']; };
+    var hunt = function (m) { return [m, 'Room and link hunt', 'Pairs complete the scavenger card (seats, notebook spot, paper copies, supplies, Classroom Screen, vocab pages, Canvas, notes hub, YouTube, ParentVUE), then review together.']; };
+    var syl = function (m, all) { return [m, 'Syllabus', 'Learning cycle (Learn, Revise 2 of 3: Summarize, Fix it, Teach it, Assess) and 1\u20134 grading (3.2+ A, 2.5 B, 1.7 C, 1.0 D; no work = 0; Learn only caps at 1).' + (all ? ' One retake within 10 school days (+5 extended time). AI is a learning tool on approved assignments.' : '') + ' Check: 3 parts of the cycle? Highest score with Learn only? One way to Revise?']; };
+    var pre = function (m) { return [m, fo + ' pre-assessment', 'Ungraded, on paper, 2 questions per level. Students circle a confidence choice after each one and skip anything they\u2019ve never seen. Show answers; their highest level with both right is their starting goal.']; };
+    var trk = function (m) { return [m, 'Tracker', 'Model in demo mode on the projector, then students sign in (first name + perm ID @yumaunion.org), open ' + fo + ', and set a goal. Note anyone who can\u2019t sign in.']; };
+    var refl = function (m) { return [m, 'Reflection', 'End-of-class reflection in the tracker.']; };
+    if (mon && sfs) return [door, btn(11), syl(8, false), trk(8), refl(5)];
+    if (mon) return [door, btn(12), hunt(7), syl(10, false), pre(15), trk(8), refl(5)];
+    return [door, btn(12), [10, 'Table commonalities', 'Each table finds 3 things everyone has in common (not \u201cwe go to Vista\u201d) and 1 unique thing per person. One share-out per table.'], hunt(10), syl(15, true), pre(20), trk(10), refl(10)];
+  }
+  function agendaFor(r, sc, k) {
     var p = r.plan || '', pr = practicePart(p), head = p.split(' · ')[0], obj = r.obj;
+    if (isIntro(p) && k && D.classes[k]) return introAgenda(r, k);
     var work = pr ? pr.replace(/^start /, 'Start ').replace(/^finish /, 'Finish ') : 'Skill Builder / Core';
     if (/^\s*quiz/i.test(p)) return [[10, 'Bell work', 'Quick warm-up on ' + obj + ' (one problem per level).'], [55, obj + ' quiz', 'Quiz on ' + obj + (sc ? ' (' + sc.name + ')' : '') + '. Extended-time students get the full period.'], [25, 'After the quiz', 'Revise work from earlier objectives, or preview the next notes. Retakes need Fix it on this quiz plus a retake ticket.']];
     if (/^activity:/i.test(head)) return [[10, 'Bell work', ''], [55, head.replace(/^activity:\s*/i, ''), 'Class activity (recorded as Learn; record only unless set to count).'], [20, 'Practice', work], [5, 'Wrap-up', 'Quick reflection or exit check.']];
@@ -572,6 +589,7 @@
   }
   function dayType(p) {
     var h = String(p || '').split(' · ')[0];
+    if (isIntro(h)) return 'intro';
     if (/^\s*quiz/i.test(h)) return 'quiz';
     if (/^activity:/i.test(h)) return 'act';
     if (/^work time/i.test(h)) return 'work';
@@ -587,6 +605,7 @@
     review: { std: ['9', '5'], obj: 'Students will explain how to solve a quiz-level problem out loud using transition words and domain-specific vocabulary.', frames: ['To solve ___, first ___ because ___.', 'The most important step is ___ because ___.', 'A mistake to watch for is ___.'], talk: 'Turn and talk before sharing with the class.' },
     quiz: { std: ['8'], obj: 'After the quiz, students will identify an error in a worked solution and explain the correct step in writing.', frames: ['The mistake was ___.', 'The correct step is ___ because ___.', 'Next time I will ___.'], talk: 'Fix it (error analysis) with a partner once quizzes are returned.' },
     catch: { std: ['8', '6'], obj: 'Students will explain a correction or teach a problem to a partner using a sentence frame (Fix it / Teach it).', frames: ['My mistake was ___. The correct step is ___ because ___.', 'To solve this, first ___.', 'What question do you have about ___?'], talk: 'Teach it: partners take turns explaining a problem.' },
+    intro: { std: ['6', '9'], obj: 'Students will introduce themselves and explain their reasoning about a classmate\'s numbers using sentence frames.', frames: ['My number ___ stands for ___.', 'I think your ___ means ___ because ___.', 'I think ___ is the fake because ___.'], talk: 'Partners take turns guessing and explaining; tables agree on a guess before sharing.' },
     other: { std: ['6d'], obj: 'Students will share an idea with a partner using a sentence frame.', frames: ['I think ___ because ___.'], talk: 'Turn and talk.' }
   };
   function eldSection(r, sc) {
@@ -610,13 +629,16 @@
     var dayN = 0; c.rows.slice(0, i + 1).forEach(function (x) { if (!x.off && x.obj === r.obj) dayN++; });
     var links = autoLinks(r.plan).concat(cleanLinks(r.links)).concat(r.obj ? objLinks(r.obj) : []);
     var wed = P(r.d).getDay() === 3;
-    var ag = withVocab(agendaFor(r, sc), vocabDays(k)[i] || null);
+    var ag = withVocab(agendaFor(r, sc, k), vocabDays(k)[i] || null);
+    var intro = isIntro(r.plan), mon = P(r.d).getDay() === 1, fo = intro ? firstObj(k) : '';
+    var introX = !intro ? '' : '<h2>Prep</h2><ul class="links"><li>Number seats 1\u201330 and shuffle the seat cards</li><li>Print: seat cards, By the numbers cards (English/Spanish, double-sided), ' + (mon && k === 'sfs' ? '' : 'scavenger cards (1 per pair), ') + 'the ' + esc(fo) + ' pre-assessment</li><li>Fill in your 5 numbers (1 fake) on the printables page projector slide</li><li>Pick the notebook storage spot; set today\'s agenda in Classroom Screen</li><li>Import the roster into the tracker and test a student sign-in</li></ul>' +
+      (mon ? '<h2>Moved to next class</h2><p>' + (k === 'sfs' ? 'Room and link hunt, AI policy, and the ' + esc(fo) + ' pre-assessment (or use the Factoring Check-In).' : 'Table commonalities, retakes and the AI policy.') + '</p>' : '');
     return '<section class="lp" style="--acc:' + acc + ';--lt:' + lt + '">' +
       '<header><div><div class="unit">' + esc(r.obj ? (RES.units[u] || 'Unit ' + u) : 'Algebra 3/4') + '</div><h1>' + esc(r.obj ? r.obj + ' ' + (sc ? sc.name : '') : (r.plan || 'Lesson plan')) + '</h1></div>' +
       '<div class="meta"><b>' + esc(fmt(r.d)) + '</b><br>' + esc(c.label) + (r.obj && sm.days ? '<br>Day ' + dayN + ' of ' + sm.days : '') + (wed ? '<br>Flex day schedule' : '') + '</div></header>' +
       (sc ? '<div class="slo"><div><b>SLO ' + esc(r.obj) + '</b> · ' + esc(sc.std) + '</div><div class="ican">' + esc(sc.ican) + '</div><table class="lv"><tr>' + sc.levels.map(function (l, j) { return '<td><b>' + (j + 1) + '</b> ' + esc(l) + '</td>'; }).join('') + '</tr></table></div>' : '') +
       '<h2>Today</h2><p class="today">' + esc(r.plan || '') + '</p>' +
-      '<table class="ag"><thead><tr><th>Time</th><th>What</th><th>Details</th></tr></thead><tbody>' + ag.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<table class="ag"><thead><tr><th>Time</th><th>What</th><th>Details</th></tr></thead><tbody>' + ag.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td></tr>'; }).join('') + '</tbody></table>' + introX +
       eldSection(r, sc) +
       (links.length ? '<h2>Links</h2><ul class="links">' + links.map(function (l) { var u2 = /^https?:/.test(l.u) ? l.u : location.origin + l.u; return '<li><b>' + esc(l.title ? l.title.replace(/^Notebook: /, 'Notebook pp. ' + l.t.replace(/^pp\. /, '') + ': ').replace(/^Lesson video: /, 'Lesson video: ') : l.t) + '</b><br><span>' + esc(u2) + '</span></li>'; }).join('') + '</ul>' : '') +
       (r.obj && sm.quiz ? '<h2>Learning cycle</h2><p>Quiz <b>' + esc(fmt(sm.quiz)) + '</b> · retakes close <b>' + esc(fmt(sm.close)) + '</b> · extended time <b>' + esc(fmt(sm.ext)) + '</b>. Learn: notes + Skill Builder + Core. Revise: 2 of 3 (Summarize, Fix it, Teach it). One retake after Fix it on the quiz and a retake ticket.</p>' : '') +
