@@ -487,6 +487,46 @@ body.tpal :is(.scard,.tw,.ringbox,.spanel,.rf,.rc,.rmain,.pace,.sside,.stage,.ca
 .rect tr.hascr td{background:var(--okB)}
 .crwu{white-space:pre-wrap;font:15px/1.55 Quicksand,system-ui,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 8px}
 .crdot{font-size:10px;font-weight:800;background:var(--asB);color:var(--asT);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:middle}
+
+/* Reports */
+.docbar{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}.docbar .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.docbar .pick>span{font-weight:700;color:var(--mute);font-size:14px}
+.docs.slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.slip{background:#fff;border:1.5px dashed #9c8fbf;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.4;break-inside:avoid}
+.slh{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #2d2142;padding-bottom:4px;margin-bottom:6px}.slh b{font-family:"League Spartan",system-ui;font-size:18px}.slh span{color:#4b4364;text-align:right}
+.sln{font-weight:800;font-size:16px;margin-bottom:4px}.sln small{font-weight:600;color:#4b4364}.slq{margin:4px 0 2px;font-weight:700}.slc{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.slnote{margin:4px 0}.slf{display:flex;justify-content:space-between;margin-top:8px;border-top:1px solid #d5cbe7;padding-top:6px}
+.rpt{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 26px;margin-bottom:18px;font-size:14px;line-height:1.45}
+.rpt header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #2d2142;padding-bottom:10px;margin-bottom:12px}.rpt h2{font-size:26px}.rpt header p{margin:2px 0 0;color:#4b4364}
+.rg{display:flex;gap:10px}.rg>div{border:1px solid #d5cbe7;border-radius:8px;padding:6px 14px;text-align:center;min-width:110px}.rg small{display:block;font-size:11px;font-weight:700;color:#4b4364;text-transform:uppercase}.rg b{font-family:"League Spartan",system-ui;font-size:28px;display:block;line-height:1.1}.rg span{font-size:12px}
+.rpt table{width:100%;border-collapse:collapse;margin-bottom:10px}.rpt th{text-align:left;font-size:12px;border-bottom:2px solid #2d2142;padding:4px 6px}.rpt td{border-bottom:1px solid #e2d9f2;padding:6px;vertical-align:top}.rpt td.c{text-align:center;font-weight:800;font-size:16px}
+.rpt h3{font-size:17px;margin:10px 0 4px}.rpt ul{margin:0;padding-left:18px}.rpt footer{margin-top:12px;font-size:12px;color:#4b4364;border-top:1px solid #e2d9f2;padding-top:6px}
+.fam{margin-bottom:14px}.famt{width:100%;font:15px/1.5 Quicksand,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;box-sizing:border-box}.famb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.sugg{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}.docs.slips{grid-template-columns:1fr}}
+.tutn{background:var(--asB);color:var(--asT);border:1px solid var(--as);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.tutn b{display:block;font-family:"League Spartan",system-ui;font-size:18px}
+@media print{body.printdocs .top,body.printdocs .noprint,body.printdocs main:not(#vDocs){display:none!important}
+ body.printdocs #vDocs{display:block!important;padding:0;max-width:none}body.printdocs{background:#fff}
+ body.printdocs .docs{page:docs}body.printdocs .rpt{border:0;padding:0;margin:0;break-after:page}
+ body.printdocs .docs.slips{gap:0.2in}body.printdocs .slip{height:4.8in;overflow:hidden}
+ body.printdocs .tgrid{display:block}body.printdocs .tgrid .scard{border:0;padding:0}body.printdocs .tgrid .scard>*:not(.docs){display:none}
+ @page docs{size:letter portrait;margin:0.45in}}
+
+/* Phones and narrow windows (students) */
+@media (max-width:760px){
+  .band{padding:14px 12px 32px}
+  .top{padding:12px 14px}.brand h1{font-size:22px}.dot{width:32px;height:32px}
+  .objrow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin:0 -12px 12px;padding-left:12px;padding-right:12px;scrollbar-width:thin}
+  .objrow .chip,.objrow>span{flex:none;white-space:nowrap;min-height:38px}.objrow>span{min-height:0}
+  .ringbox{padding:14px 14px 16px;border-radius:18px}.ringbox h2{font-size:22px}.ring{max-width:250px}
+  #stages{display:flex;flex-direction:column}
+  #stages>.tutn{order:-3}#stages>.stage{order:-2}#stages>.catch{order:-1}
+  .stage,.catch,.rf,.rc{border-radius:16px;padding:16px 14px}
+  .stage header h3{font-size:22px}
+  #gradeBtn{width:100%}
+  input[type=checkbox]{width:26px;height:26px}
+  .gcs{grid-template-columns:1fr!important}
+  table{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -501,6 +541,7 @@ body.tpal :is(.scard,.tw,.ringbox,.spanel,.rf,.rc,.rmain,.pace,.sside,.stage,.ca
     <button data-v="setup" aria-pressed="false">Setup</button>
     <button data-v="roster" aria-pressed="false">Roster</button>
     <button data-v="recovery" aria-pressed="false">Recovery</button>
+    <button data-v="docs" aria-pressed="false">Reports</button>
     <button data-v="board" aria-pressed="false">Board</button>
   </div>
   <span class="pbar2" id="perBar" hidden></span>
@@ -589,6 +630,11 @@ body.tpal :is(.scard,.tw,.ringbox,.spanel,.rf,.rc,.rmain,.pace,.sside,.stage,.ca
       <div style="margin-top:14px"><button class="go" id="draftAdd">Add to checklist</button><p class="msg" id="draftMsg"></p></div>
     </section>
   </div>
+</main>
+
+<main class="band" id="vDocs" hidden>
+  <div class="docbar noprint" id="docBar"></div>
+  <div id="docBody"></div>
 </main>
 
 <main class="band" id="vRecovery" hidden>
@@ -833,7 +879,8 @@ function renderStudent(){
     ${qz&&qz.link?`<p class="menu" style="margin:-4px 0 10px">${qn}</p>`:""}<div class="scores"><div class="sc"><small>Quiz</small><strong>${t.q===""?"–":esc(t.q)}</strong></div><div class="sc"><small>Retake</small><strong>${t.rt===""?"–":esc(t.rt)}</strong></div><div class="sc"><small>Cap</small><strong>${c.cap}</strong></div><div class="sc"><small>Score</small><strong>${show(c.slo)}</strong></div></div>${retakeBox(k,t,c,cl)}</section>`;
   const open=objChoices(g).filter(x=>x!==k&&quizDate(x,g)&&quizDate(x,g)<=TODAY&&closesFor(x,g,who)>=TODAY).map(x=>({x,t:recT(x,who)})).map(o=>({...o,c:calc(o.x,o.t)})).filter(o=>!o.c.done||o.t.R!=="P");
   const C=`<section class="catch"><h3>Catch-up</h3>`+(open.length?open.map(o=>`<div class="crow"><span><b>${o.x} ${esc(nameOf(o.x))}</b> · ${!o.c.done?"Learn":"Revise"} not done · score ${show(o.c.slo)}</span><span class="pill" style="background:var(--warnB);color:var(--warn)">Closes ${esc(fmtS(closesFor(o.x,g,who)))}</span></div>`).join(""):`<div class="crow"><span>Nothing open. You're caught up.</span></div>`)+`</section>`;
-  $("stages").innerHTML=studentReflHtml(g)+Lh+R+As+C+studentConv();}
+  const tut=(D.tutoring||[]).filter(t=>t.pid===who&&t.status==="Open");
+  $("stages").innerHTML=(tut.length?`<section class="tutn"><b>Tutoring</b> Ms. Goodwin wants to see you for tutoring on ${tut.map(t=>esc(t.obj)).join(", ")}. Come during Flex, lunch, or before/after school.</section>`:"")+studentReflHtml(g)+Lh+R+As+C+studentConv();}
 
 $("vStudent").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest(".rf"))return;
   if(b.id==="gradeBtn"){showGrade=!showGrade;renderStudent();return;}
@@ -928,7 +975,7 @@ $("objPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");i
 $("toPrint").addEventListener("click",()=>{view="print";render();});
 
 /* ───────── student panel (teacher) + conversations ───────── */
-const TOPICS=["Objective / goal","Flex","Grade check","Other"];
+const TOPICS=["Objective / goal","Flex","Grade check","Family contact","Other"];
 let convDraft={topic:"Objective / goal",obj:"",note:"",next:"",date:TODAY};
 const fmtAnsList=(tp,a)=>tp.prompts.map((p,i)=>a[i]&&fmtAns(p,a[i])?`<p class="rq">${esc(p.q)}</p><p class="ra">${esc(fmtAns(p,a[i]))}</p>`:"").join("");
 const convHtml=c=>`<div class="citem"><div class="ctop2"><b>${esc(fmtD(c.date))}</b><span class="tag" style="background:var(--revB);color:var(--revT)">${esc(c.topic)}${c.obj?" · "+esc(c.obj):""}${c.status?" · "+esc(c.status):""}</span></div><p>${esc(c.note)}</p>${c.next?`<p class="cnext">Next: ${esc(c.next)}</p>`:""}</div>`;
@@ -1282,7 +1329,97 @@ $("perBar").addEventListener("change",e=>{
     setPeriod(curP);who=STU[0]&&STU[0].pid;openStu=null;selStu=null;sObj=null;render();}
   else if(e.target.id==="vGP"){VIEW_GP=e.target.value;render();}});
 $("perBar").addEventListener("click",e=>{const b=e.target.closest(".perb");if(!b)return;setPeriod(+b.dataset.p);who=STU[0]&&STU[0].pid;openStu=null;selStu=null;sObj=null;pg=groupOf(curP);pt=curTerm(pg).id;render();});
-const VIEWS={recovery:"vRecovery",student:"vStudent",teacher:"vTeacher",stats:"vStats",refl:"vRefl",pace:"vPace",setup:"vSetup",roster:"vRoster",board:"vBoard",print:"vPrint"};
+const VIEWS={docs:"vDocs",recovery:"vRecovery",student:"vStudent",teacher:"vTeacher",stats:"vStats",refl:"vRefl",pace:"vPace",setup:"vSetup",roster:"vRoster",board:"vBoard",print:"vPrint"};
+
+/* ───────── reports: fix-it slips, progress reports, tutoring, family messages ───────── */
+D.tutoring=D.tutoring||[];
+let docMode="slips",docWho="notyet",docOne="",docSel={};const famDraft={};
+const tutOpen=pid=>D.tutoring.filter(t=>t.pid===pid&&t.status==="Open");
+function workOf(pid,g){const G=gradeFor(pid,g);return G.rows.map(r=>{const t=r.t,k=r.k;
+  const learnMiss=learnOf(k).filter(i=>t.m[i.id]!=1).map(i=>short(i.name)).concat(actsOf(k).filter(a=>a.counts&&!actOk(t.m[a.id])).map(a=>short(a.name)));
+  const rev=t.R==="P"?"Done":t.R==="R"?"Not yet":"Not started";const open=r.cl&&r.cl>=TODAY;
+  const steps=[];if(learnMiss.length)steps.push("Finish Learn: "+learnMiss.join(", "));if(t.R!=="P")steps.push(t.R==="R"?"Fix Revise"+(t.note?": "+t.note:""):"Do Revise (2 of: Summarize, Fix it, Teach it)");
+  if(r.c.done&&t.R==="P"&&r.given&&r.now<3&&t.rt==="")steps.push(t.ready?"Ready to retake":"Retake: fix the quiz by hand, then get a retake ticket");
+  return{...r,learnMiss,rev,open,steps};});}
+const docStyle=`<style>@page docs{size:letter portrait;margin:0.45in}</style>`;
+function slipFor(pid,k,g){const t=recT(k,pid),st=stuOf(pid),miss=learnOf(k).filter(i=>t.m[i.id]!=1).map(i=>short(i.name)),cl=closesFor(k,g,pid);
+  return`<div class="slip"><div class="slh"><b>Fix it · ${k}</b><span>${esc(nameOf(k))}</span></div><div class="sln">${esc(stuName(pid))} <small>P${st.period||curP}</small></div>
+  <p class="slq">After looking at your work, I noticed:</p><ul class="slc"><li>☐ Work isn't shown</li><li>☐ Some answers are wrong</li><li>☐ It isn't finished</li><li>☐ The directions weren't followed</li></ul>
+  ${t.note?`<p class="slnote"><b>Note:</b> ${esc(t.note)}</p>`:""}${miss.length?`<p class="slnote"><b>Still missing:</b> ${esc(miss.join(", "))}</p>`:""}
+  <p class="slnote">Fix the problems you missed. Use the back or attach paper if you need more room.</p><div class="slf"><span>Return by <b>${cl?esc(fmtS(cl)):"_______"}</b></span><span>Done ☐</span></div></div>`;}
+function passFor(tt){return`<div class="slip pass"><div class="slh"><b>Tutoring</b><span>${esc(tt.obj?tt.obj+" "+nameOf(tt.obj):"")}</span></div><div class="sln">${esc(stuName(tt.pid))}</div>
+  <p class="slnote">Ms. Goodwin wants to see you for tutoring${tt.obj?" on "+esc(tt.obj):""}.</p>${tt.reason?`<p class="slnote"><b>Why:</b> ${esc(tt.reason)}</p>`:""}
+  <p class="slnote">Come during Flex, lunch, or before/after school. Bring your notebook.</p><div class="slf"><span>Flagged ${esc(fmtS(tt.date))}</span><span>Came ☐ ____</span></div></div>`;}
+function reportFor(pid,g){const G=gradeFor(pid,g),W=workOf(pid,g),st=stuOf(pid),f=v=>v===null?"–":v.toFixed(2),tut=tutOpen(pid),cv=D.conv.filter(c=>c.pid===pid).sort((a,b)=>String(b.date).localeCompare(a.date))[0];
+  return`<article class="rpt"><header><div><h2>${esc(stuName(pid))}</h2><p>Algebra 3/4 · Period ${st.period||curP} · ${esc(G.tm.name)} · progress report ${esc(fmtD(TODAY))}</p></div>
+  <div class="rg"><div><small>Right now</small><b>${G.now===null?"–":letter(G.now)}</b><span>${f(G.now)}</span></div><div><small>If they finish open work</small><b>${G.best===null?"–":letter(G.best)}</b><span>${f(G.best)}</span></div></div></header>
+  <table><thead><tr><th>Objective</th><th>Score</th><th>Learn</th><th>Revise</th><th>Quiz / retake</th><th>Closes</th></tr></thead><tbody>
+  ${W.map(r=>`<tr><td><b>${r.k}</b> ${esc(nameOf(r.k))}</td><td class="c">${r.given?r.now:"–"}</td><td>${r.learnMiss.length?"Missing: "+esc(r.learnMiss.join(", ")):"Done"}</td><td>${esc(r.rev)}</td><td>${r.t.q!==""?esc(r.t.q):"–"}${r.t.rt!==""?" / "+esc(r.t.rt):""}</td><td>${r.cl?esc(fmtS(r.cl))+(r.open?"":" (closed)"):r.qd?"quiz "+esc(fmtS(r.qd)):"–"}</td></tr>`).join("")}</tbody></table>
+  ${(()=>{const n=W.filter(r=>r.open||!r.given).flatMap(r=>r.steps.map(x=>`<li><b>${r.k}</b>: ${esc(x)}${r.cl&&r.open?` (by ${esc(fmtS(r.cl))})`:""}</li>`));return n.length?`<h3>Next steps</h3><ul>${n.join("")}</ul>`:`<h3>Next steps</h3><p>Nothing open right now.</p>`;})()}
+  ${tut.length?`<p><b>Tutoring:</b> ${tut.map(t=>esc((t.obj||"")+(t.reason?" ("+t.reason+")":""))).join("; ")}</p>`:""}
+  ${cv?`<p><b>Last conversation (${esc(fmtS(cv.date))}):</b> ${esc(cv.note||"")}${cv.next?" · Next: "+esc(cv.next):""}</p>`:""}
+  <footer>Ms. Goodwin · tgoodwin@yumaunion.org · Grades are also in ParentVUE.</footer></article>`;}
+function familyMsg(pid,g){const G=gradeFor(pid,g),W=workOf(pid,g),first=(stuOf(pid).first||stuName(pid)).split(" ")[0],f=v=>v===null?"–":v.toFixed(2);
+  const open=W.filter(r=>r.open&&r.steps.length);
+  const lines=[`Hello! This is Ms. Goodwin, ${first}'s Algebra 3/4 teacher. A quick update for ${G.tm.name}:`,"",
+   `${first}'s grade right now is ${G.now===null?"not posted yet":letter(G.now)+" ("+f(G.now)+")"}.`];
+  if(open.length){lines.push(`${first} can still raise it by finishing:`);open.forEach(r=>lines.push(`- ${r.k} ${nameOf(r.k)}: ${r.steps.join("; ")} (by ${fmtS(r.cl)})`));
+    if(G.best!==null&&G.now!==null&&letter(G.best)!==letter(G.now))lines.push("",`Finishing these could bring it up to a ${letter(G.best)}.`);}
+  else lines.push(`${first} doesn't have any open work right now.`);
+  const tut=tutOpen(pid);if(tut.length)lines.push("",`I'd also like ${first} to come in for tutoring on ${tut.map(t=>t.obj).filter(Boolean).join(", ")||"our current topic"}.`);
+  lines.push("","Please reach out with any questions. Thank you!");return lines.join("\n");}
+function docStudents(){const g=groupOf(curP);
+  if(docWho==="one")return STU.filter(s=>s.pid===docOne);
+  if(docWho==="belowC")return STU.filter(s=>{const v=gradeFor(s.pid,g).now;return v!==null&&v<1.75;});
+  if(docWho==="tutor")return STU.filter(s=>tutOpen(s.pid).length);
+  return STU;}
+function renderDocs(){const g=groupOf(curP),modes=[["slips","Fix-it slips"],["reports","Progress reports"],["tutor","Tutoring"],["family","Family messages"]];
+  const who=docMode==="slips"?[["notyet","Revise: not yet"],["learn","Learn not done"],["all","Everyone"]]:docMode==="tutor"?[]:[["belowC","Below a C"],["tutor","Flagged for tutoring"],["all","Everyone"],["one","One student"]];
+  if(who.length&&!who.some(w=>w[0]===docWho))docWho=who[0][0];
+  const ks=visObjs(objWithItems(),g);if(!obj||!ks.includes(obj))obj=currentObj(g)||ks[ks.length-1]||null;
+  $("docBar").innerHTML=`<div class="pick">${modes.map(([v,l])=>`<button class="chip" data-dm="${v}" aria-pressed="${docMode===v}">${l}</button>`).join("")}</div>
+   <div class="pick">${docMode==="slips"?`<span>Objective</span><select class="rsel" id="docObj">${ks.map(k=>`<option value="${k}" ${k===obj?"selected":""}>${k} ${esc(nameOf(k))}</option>`).join("")}</select>`:""}
+   ${who.length?`<span>Who</span>${who.map(([v,l])=>`<button class="chip" data-dw="${v}" aria-pressed="${docWho===v}">${l}</button>`).join("")}`:""}
+   ${docWho==="one"&&docMode!=="slips"&&docMode!=="tutor"?`<select class="rsel" id="docOne"><option value="">Pick a student…</option>${STU.map(s=>`<option value="${s.pid}" ${s.pid===docOne?"selected":""}>${esc(stuName(s.pid))}</option>`).join("")}</select>`:""}
+   ${docMode!=="family"?`<button class="go" id="docPrint">Print</button>`:""}</div>`;
+  const b=$("docBody");
+  if(docMode==="slips"){if(!obj){b.innerHTML=`<p class="k">No objectives yet.</p>`;return;}
+    const list=STU.filter(s=>{const t=recT(obj,s.pid),c=calc(obj,t);return docWho==="all"||(docWho==="notyet"?t.R==="R":!c.done);});
+    b.innerHTML=`<p class="k noprint">${list.length} slip${list.length===1?"":"s"} for ${obj}, four to a page. ${docWho==="notyet"?"Students marked Not yet on Revise.":docWho==="learn"?"Students with Learn work not recorded.":""}</p>`+(list.length?`<div class="docs slips">${list.map(s=>slipFor(s.pid,obj,g)).join("")}</div>`:`<p class="empty noprint">No one to print for.</p>`);return;}
+  if(docMode==="reports"){const list=docStudents();b.innerHTML=`<p class="k noprint">${list.length} report${list.length===1?"":"s"}, one per page.</p>`+(list.length?`<div class="docs">${list.map(s=>reportFor(s.pid,g)).join("")}</div>`:`<p class="empty noprint">No one matches.</p>`);return;}
+  if(docMode==="family"){const list=docStudents();
+    b.innerHTML=list.length?list.map(s=>{const key=s.pid+"|"+(docWho);const msg=famDraft[s.pid]!=null?famDraft[s.pid]:familyMsg(s.pid,g);const sent=D.conv.filter(c=>c.pid===s.pid&&c.topic==="Family contact").sort((a,b)=>String(b.date).localeCompare(a.date))[0];
+      return`<section class="scard fam"><div class="rech"><h3>${esc(stuName(s.pid))}</h3><span class="k">${sent?"Last family contact "+esc(fmtS(sent.date)):"No family contact logged"}</span></div>
+      <textarea class="famt" data-pid="${s.pid}" rows="9" aria-label="Message for ${esc(stuName(s.pid))}'s family">${esc(msg)}</textarea>
+      <div class="famb"><button class="chip" data-fcopy="${s.pid}">Copy</button><button class="chip" data-flog="${s.pid}">Log as family contact</button><button class="chip" data-freset="${s.pid}">Start over</button></div></section>`;}).join(""):`<p class="empty">No one matches.</p>`;return;}
+  // tutoring
+  const open=D.tutoring.filter(t=>t.status==="Open"&&STU.some(s=>s.pid===t.pid)),done=D.tutoring.filter(t=>t.status!=="Open"&&STU.some(s=>s.pid===t.pid)).sort((a,b)=>String(b.came||b.date).localeCompare(a.came||a.date)).slice(0,30);
+  const sugg=[];STU.forEach(s=>workOf(s.pid,g).forEach(r=>{if(!r.open)return;let why="";if(r.given&&r.c.best!==null&&r.c.best<2)why=`Quiz below 2 (${r.c.best})`;else if(r.t.R==="R")why="Revise: not yet";
+    if(why&&!D.tutoring.some(t=>t.pid===s.pid&&t.obj===r.k&&t.status==="Open"))sugg.push({pid:s.pid,obj:r.k,reason:why});}));
+  b.innerHTML=`<div class="tgrid"><section class="scard"><div class="rech"><h3>Flagged · ${open.length}</h3></div>
+    ${open.length?`<table class="rost"><thead><tr><th>Student</th><th>Objective</th><th>Why</th><th>Flagged</th><th></th></tr></thead><tbody>${open.map(t=>`<tr><td><b>${esc(stuName(t.pid))}</b></td><td>${esc(t.obj)}</td><td>${esc(t.reason)}</td><td>${esc(fmtS(t.date))}</td><td style="white-space:nowrap"><button class="chip" data-tst="Came" data-id="${esc(t.id)}">Came</button> <button class="chip" data-tst="Cleared" data-id="${esc(t.id)}">Clear</button></td></tr>`).join("")}</tbody></table>`:`<p class="k">No one is flagged right now.</p>`}
+    ${done.length?`<details style="margin-top:12px"><summary class="k" style="cursor:pointer">Came or cleared (${done.length})</summary><table class="rost"><tbody>${done.map(t=>`<tr><td>${esc(stuName(t.pid))}</td><td>${esc(t.obj)}</td><td>${esc(t.status)}${t.came?" "+esc(fmtS(t.came)):""}</td><td><button class="chip" data-tst="Open" data-id="${esc(t.id)}">Reopen</button></td></tr>`).join("")}</tbody></table></details>`:""}
+    ${open.length?`<h3 style="margin-top:18px">Tutoring passes</h3><p class="k noprint">Use Print at the top for these passes, four to a page.</p><div class="docs slips">${open.map(passFor).join("")}</div>`:""}</section>
+    <section class="scard noprint"><h3>Suggested · ${sugg.length}</h3><p class="k">Open objectives where the quiz is below 2 or Revise is marked Not yet.</p>
+    ${sugg.length?`<div class="sugg">${sugg.map((x,i)=>`<label class="up"><input type="checkbox" class="tsg" data-i="${i}" ${docSel[x.pid+"|"+x.obj]?"checked":""}> ${esc(stuName(x.pid))} · <b>${x.obj}</b> · ${esc(x.reason)}</label>`).join("")}</div><button class="go" id="tFlag" style="margin-top:10px">Flag selected</button>`:`<p class="k">Nothing to suggest.</p>`}
+    <h3 style="margin-top:18px">Flag a student</h3><div class="addst"><label class="fld">Student<select id="tStu" class="rsel" style="margin:0">${STU.map(s=>`<option value="${s.pid}">${esc(stuName(s.pid))}</option>`).join("")}</select></label>
+    <label class="fld">Objective<select id="tObj" class="rsel" style="margin:0">${assessList(g,curTerm(g).id).map(k=>`<option ${k===obj?"selected":""}>${k}</option>`).join("")}</select></label><label class="fld">Why<input id="tWhy" placeholder="e.g. asked for help"></label><button class="go" id="tAdd">Flag</button></div></section></div>`;
+  b._sugg=sugg;}
+$("vDocs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=groupOf(curP);
+  if(b.dataset.dm){docMode=b.dataset.dm;renderDocs();return;}
+  if(b.dataset.dw){docWho=b.dataset.dw;renderDocs();return;}
+  if(b.id==="docPrint"){document.body.classList.add("printdocs");window.print();setTimeout(()=>document.body.classList.remove("printdocs"),500);return;}
+  if(b.dataset.fcopy){const ta=b.closest(".fam").querySelector("textarea");(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200);},()=>{ta.select();});return;}
+  if(b.dataset.freset){delete famDraft[b.dataset.freset];renderDocs();return;}
+  if(b.dataset.flog){const pid=b.dataset.flog,ta=b.closest(".fam").querySelector("textarea");b.disabled=true;
+    busy(call("apiConversation",{pid,date:TODAY,topic:"Family contact",obj:"",status:"",note:ta.value.trim().slice(0,1500),next:""})).then(row=>{D.conv.push(row);renderDocs();}).catch(()=>{b.disabled=false;});return;}
+  if(b.dataset.tst){b.disabled=true;busy(call("apiTutoringStatus",b.dataset.id,b.dataset.tst,null)).then(v=>{D.tutoring=v;renderDocs();}).catch(()=>{b.disabled=false;});return;}
+  if(b.id==="tFlag"){const sg=$("docBody")._sugg||[],list=[...document.querySelectorAll(".tsg:checked")].map(x=>sg[+x.dataset.i]).filter(Boolean);if(!list.length)return;b.disabled=true;
+    busy(call("apiFlagTutoring",list)).then(v=>{D.tutoring=v;docSel={};renderDocs();}).catch(()=>{b.disabled=false;});return;}
+  if(b.id==="tAdd"){const pid=$("tStu").value;if(!pid)return;b.disabled=true;busy(call("apiFlagTutoring",[{pid,obj:$("tObj").value,reason:$("tWhy").value.trim()}])).then(v=>{D.tutoring=v;renderDocs();}).catch(()=>{b.disabled=false;});}});
+$("vDocs").addEventListener("change",e=>{const x=e.target;if(x.id==="docObj"){obj=x.value;renderDocs();}else if(x.id==="docOne"){docOne=x.value;renderDocs();}
+  else if(x.classList.contains("tsg")){const sg=$("docBody")._sugg||[],it=sg[+x.dataset.i];if(it)docSel[it.pid+"|"+it.obj]=x.checked;}});
+$("vDocs").addEventListener("input",e=>{const x=e.target;if(x.classList.contains("famt"))famDraft[x.dataset.pid]=x.value;});
 
 /* ───────── credit recovery ───────── */
 let recWho=null;const recDraft={};
@@ -1329,7 +1466,7 @@ $("vRecovery").addEventListener("input",e=>{const x=e.target,k=x.dataset.k;if(!k
 function render(){document.body.classList.toggle("tpal",isT);if(isT)renderPerBar();
   for(const v in VIEWS)$(VIEWS[v]).hidden=v!==view;
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(view==="print"?"teacher":view)));
-  ({student:renderStudent,teacher:renderTeacher,stats:renderStats,refl:renderRefl,pace:renderPace,setup:renderSetup,roster:renderRoster,recovery:renderRecovery,board:renderBoard,print:renderPrint})[view]();}
+  ({student:renderStudent,teacher:renderTeacher,stats:renderStats,refl:renderRefl,pace:renderPace,setup:renderSetup,roster:renderRoster,recovery:renderRecovery,docs:renderDocs,board:renderBoard,print:renderPrint})[view]();}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;if(view==="student")who=STU.find(s=>s.pid===who)?who:(STU[0]&&STU[0].pid);render();}});
 render();
 }
