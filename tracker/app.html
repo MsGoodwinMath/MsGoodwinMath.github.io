@@ -543,6 +543,29 @@ td.needslip input{border-color:#d08a00!important;box-shadow:0 0 0 2px var(--warn
 @media(max-width:760px){.slipneed,.slipst,.slipf{margin-left:0}}
 
 .rf .objsel{display:block;width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit;margin:4px 0 6px}
+
+/* Bubble sheet */
+.sheet.bmode{background:none;border:0;box-shadow:none;padding:0;max-width:none}
+.bsheet{-webkit-print-color-adjust:exact;print-color-adjust:exact;position:relative;width:10.2in;height:7.7in;background:#fff;color:#111;margin:0 auto 24px;box-shadow:0 2px 10px rgba(0,0,0,.08);font-family:Quicksand,Arial,sans-serif;overflow:hidden}
+.bsheet>*{position:absolute;box-sizing:border-box}
+.bmk{width:0;height:0;border:0.15in solid #000}
+.bcd{width:0;height:0;border:0.06in solid #000}
+.bttl{display:flex;flex-direction:column;gap:2px}.bttl b{font-size:17px}.bttl span{font-size:11px;color:#444}
+.bsec{font-size:11px;font-weight:800;text-align:center;background:#e9e9e9;border:1px solid #888;padding:2px 0;height:0.22in}
+.bhd{border:1px solid #888;border-top:0;font-size:9.5px;font-weight:700;line-height:1.1;text-align:center;padding:3px 2px 0;overflow:hidden;background:#f6f6f6}
+.bhd.sh{background:#e6e6e6}.bhd em{position:absolute;left:0;right:0;bottom:2px;height:12px;font-style:normal}.bhd em b{position:absolute;width:0.2in;text-align:center;font-size:10px}
+.brow{border-bottom:1px solid #bbb}.brow.z{background:#f3f3f3}
+.bnm{font-size:12px;font-weight:600;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.bub{width:0.17in;height:0.17in;border:1.3px solid #333;border-radius:50%;background:#fff}
+.bvl{width:0;border-left:1px solid #888}
+.bkey{font-size:9.5px;color:#333;margin:0;line-height:1.3}
+.scanbox{max-width:1100px;margin:0 auto 18px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.scanbox .rech{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.scanerr{color:#8a2a2a;font-weight:700}.scflag td{background:#fff6dd}.scfl{color:#8a5a00;font-size:13px;margin-top:3px}
+.scimg canvas{max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.scsave{display:flex;gap:12px;align-items:center;margin-top:12px}
+#scanLbl{cursor:pointer}
+@media print{.scanbox{display:none!important}.sheet.bmode .bsheet{box-shadow:none;margin:0;page-break-after:always;break-after:page}.sheet.bmode .bsheet:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
@@ -617,7 +640,8 @@ td.needslip input{border-color:#d08a00!important;box-shadow:0 0 0 2px var(--warn
 </main>
 
 <main class="band" id="vPrint" hidden>
-  <div class="pbar"><button class="chip" id="backT">Back to grid</button><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="pmsg" id="pmsg"></p><button class="chip" id="holeBtn" aria-pressed="true">Hole-punch margin</button><button class="chip" id="doPrint" aria-pressed="true">Print</button></div></div>
+  <div class="pbar"><button class="chip" id="backT">Back to grid</button><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="pmsg" id="pmsg"></p><span class="pick" role="group" aria-label="Sheet type"><button class="chip" data-pm="bubble">Bubble sheet</button><button class="chip" data-pm="grid">Write-in grid</button></span><button class="chip" id="holeBtn" aria-pressed="true">Hole-punch margin</button><label class="chip" id="scanLbl" for="scanFile">Scan filled sheets</label><input type="file" id="scanFile" accept="image/*,application/pdf" multiple hidden><button class="chip" id="doPrint" aria-pressed="true">Print</button></div></div>
+  <section id="scanBox" class="scanbox" hidden><div class="rech"><h2 style="margin:0">Scanned sheets</h2><span class="msg" id="scanMsg"></span><button class="chip" id="scanClose">Done</button></div><p class="k">Photos or scans (JPG, PNG or PDF). Filled bubbles only add to the gradebook; empty bubbles never erase anything. You can choose several files at once, from different periods.</p><div id="scanBody"></div></section>
   <div class="pwrap"><div class="sheet" id="sheet"></div></div>
 </main>
 
@@ -1158,7 +1182,112 @@ function weekGoal(){const key="SLO:"+THISWEEK,a=getResp("SLO",THISWEEK,who);if(!
 function studentReflHtml(){if(!WEEKS.length||TODAY<SET.start||TODAY>SET.end)return"";const p=stuOf(who).period||curP;let h=weekGoal();if(!getResp("SLO",THISWEEK,who))h+=reflForm("SLO",THISWEEK,who,true,isT);if(pushed(THISWEEK,p)&&!getResp("Flex",THISWEEK,who))h+=reflForm("Flex",THISWEEK,who,true,isT);return h;}
 
 /* ───────── printable grid ───────── */
-function renderPrint(){if(!obj){view="teacher";render();return;}const g=groupOf(curP),rows=STU.map(s=>stuName(s.pid));while(rows.length<28)rows.push("");
+/* ───────── bubble sheet (print + scan) ───────── */
+let printMode=ls.get("printMode")||"bubble";
+const BS={W:10.2,H:7.7,mk:0.3,top:1.6,rowH:0.27,rows:20,bub:0.17,step:0.235,nameX:0.45,nameW:2.0};
+const stuFor=p=>{const tm=curTerm(groupOf(p));return sortStu(D.students.filter(s=>s.period===p&&s.status!=="Left"&&inTerm(s,tm)));};
+function bsGroups(k){const g=[];
+  learnOf(k).forEach(i=>g.push({key:"m",id:i.id,v:[1],lab:[""],n:short(i.name),sec:"L"}));
+  actsOf(k).forEach(i=>g.push({key:"m",id:i.id,v:["D"],lab:[""],n:short(i.name),sec:"L",sh:1}));
+  extsOf(k).forEach(i=>g.push({key:"m",id:i.id,v:[1],lab:[""],n:short(i.name),sec:"L",sh:1}));
+  g.push({key:"R",v:["P","R"],lab:["✓","NY"],n:"Revise",sec:"R"});
+  g.push({key:"q",v:["0","1","2","3","4"],lab:["0","1","2","3","4"],n:"Quiz",sec:"A"});
+  g.push({key:"ready",v:[true],lab:[""],n:"Ready",sec:"A"});
+  g.push({key:"rt",v:["0","1","2","3","4"],lab:["0","1","2","3","4"],n:"Retake",sec:"A"});
+  const x0=BS.nameX+BS.nameW,multiW=n=>n*BS.step+0.16,fixed=g.filter(x=>x.v.length>1||x.key==="ready").reduce((a,x)=>a+(x.v.length>1?multiW(x.v.length):0.55),0);
+  const nI=g.filter(x=>x.key==="m").length,wI=nI?Math.max(0.32,Math.min(0.6,(BS.W-0.45-x0-fixed)/nI)):0;
+  let x=x0;g.forEach(gr=>{gr.x=x;gr.w=gr.key==="m"?wI:gr.v.length>1?multiW(gr.v.length):0.55;
+    gr.cx=gr.v.length>1?gr.v.map((_,j)=>x+0.08+BS.step*(j+0.5)):[x+gr.w/2];x+=gr.w;});
+  return g;}
+function bsHash(k,p,pids,g){let h=2166136261;const s=k+"|"+p+"|"+pids.join(",")+"|"+g.map(x=>x.id||x.key).join(",");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h&0xffff;}
+const bsCodeCells=()=>Array.from({length:20},(_,i)=>({x:3.0+i*0.2,y:BS.mk/2}));
+function bsPages(k,p){const st=stuFor(p),g=bsGroups(k),h=bsHash(k,p,st.map(s=>s.pid),g),pages=[];
+  for(let i=0;i<Math.max(1,Math.ceil(st.length/BS.rows));i++)pages.push({k,p,g,hash:h,page:i,n:Math.max(1,Math.ceil(st.length/BS.rows)),stu:st.slice(i*BS.rows,(i+1)*BS.rows)});
+  return pages;}
+const bsCode=(h,pg)=>{const b=[];for(let i=0;i<16;i++)b.push((h>>i)&1);for(let i=0;i<4;i++)b.push((pg>>i)&1);return b;};
+function bsSheetHtml(P){const W=BS.W,H=BS.H,m=BS.mk,cl=closesOf(P.k,groupOf(P.p)),secs=[["L","1 · Learn"],["R","2 · Revise"],["A","3 · Assess"]];
+  let h=`<div class="bsheet">`+[[0,0],[W-m,0],[0,H-m],[W-m,H-m]].map(([x,y])=>`<i class="bmk" style="left:${x}in;top:${y}in"></i>`).join("")+
+   bsCode(P.hash,P.page).map((b,i)=>b?`<i class="bcd" style="left:${3.0+i*0.2-0.06}in;top:${m/2-0.06}in"></i>`:"").join("")+
+   `<div class="bttl" style="left:0.45in;top:0.42in"><b>${esc(P.k)} ${esc(nameOf(P.k))} · Period ${P.p}</b><span>${P.n>1?`Page ${P.page+1} of ${P.n} · `:""}Fill bubbles completely${cl?` · retakes close ${esc(fmtS(cl))}`:""}</span></div>`;
+  secs.forEach(([s,l])=>{const gs=P.g.filter(x=>x.sec===s);if(!gs.length)return;const x=gs[0].x,w=gs.reduce((a,x)=>a+x.w,0);h+=`<div class="bsec" style="left:${x}in;top:0.9in;width:${w}in">${l}</div>`;});
+  P.g.forEach(gr=>{h+=`<div class="bhd${gr.sh?" sh":""}" style="left:${gr.x}in;top:1.12in;width:${gr.w}in;height:${BS.top-1.12}in"><span>${esc(gr.n)}</span>${gr.v.length>1?`<em>${gr.lab.map((l,j)=>`<b style="left:${gr.cx[j]-gr.x-0.1}in">${esc(l)}</b>`).join("")}</em>`:""}</div>`;});
+  for(let r=0;r<P.stu.length;r++){const y=BS.top+BS.rowH*r,s=P.stu[r];
+    const gE=P.g[P.g.length-1];h+=`<div class="brow${r%2?" z":""}" style="top:${y}in;height:${BS.rowH}in;left:0.45in;width:${gE.x+gE.w-0.45}in"></div><div class="bnm" style="top:${y}in;height:${BS.rowH}in;left:0.5in;width:${BS.nameW-0.1}in">${s?esc(stuName(s.pid)):""}</div>`;
+    if(s)P.g.forEach(gr=>gr.cx.forEach(cx=>{h+=`<i class="bub" style="left:${cx-BS.bub/2}in;top:${y+BS.rowH/2-BS.bub/2}in"></i>`;}));}
+  const nr=Math.max(1,P.stu.length);P.g.forEach(gr=>{h+=`<i class="bvl" style="left:${gr.x}in;top:1.12in;height:${BS.top-1.12+BS.rowH*nr}in"></i>`;});const gl=P.g[P.g.length-1];h+=`<i class="bvl" style="left:${gl.x+gl.w}in;top:1.12in;height:${BS.top-1.12+BS.rowH*nr}in"></i>`;
+  h+=`<p class="bkey" style="left:0.45in;top:${BS.top+BS.rowH*nr+0.1}in;width:${W-0.9}in">Learn: fill when recorded (shaded = activities/extension). Revise: ✓ done, NY not yet. Quiz and Retake: raw score 0–4. Ready: fixed their quiz and passed the retake ticket. Keep the four corner squares visible when you scan.</p></div>`;
+  return h;}
+function renderBubble(){const sh=$("sheet");sh.classList.remove("holes");sh.classList.add("bmode");
+  const pages=bsPages(obj,curP);try{ls.set("bsLast",JSON.stringify({k:obj,p:curP,h:pages[0].hash}));}catch(_){}
+  sh.innerHTML=pages.map(bsSheetHtml).join("");}
+
+/* scanning */
+let scanRes=[];
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s);});}
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+async function pdfPages(file){if(!window.pdfjsLib){await loadScript(PDFJS+"pdf.min.js");
+    try{const t=await (await fetch(PDFJS+"pdf.worker.min.js")).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));}catch(_){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";}}
+  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),sc=1700/Math.max(vp0.width,vp0.height),vp=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;out.push(c);}
+  return out;}
+async function imgCanvas(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+  const sc=Math.min(1,1700/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c;}finally{URL.revokeObjectURL(url);}}
+function binarize(c){const w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)g[i]=0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];
+  const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let rs=0;for(let x=0;x<w;x++){rs+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+rs;}}
+  const R=Math.max(8,Math.round(Math.max(w,h)/22)),b=new Uint8Array(w*h);
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-R),y1=Math.min(h,y+R+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-R),x1=Math.min(w,x+R+1),s=I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0],mean=s/((y1-y0)*(x1-x0));b[y*w+x]=g[y*w+x]<mean*0.82&&g[y*w+x]<170?1:0;}}
+  return{w,h,b};}
+function findMarker(B,cx,cy){const {w,h,b}=B,rw=Math.round(w*0.24),rh=Math.round(h*0.24),X0=cx?w-rw:0,Y0=cy?h-rh:0,seen=new Uint8Array(rw*rh);let best=null;
+  for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){if(seen[y*rw+x]||!b[(Y0+y)*w+X0+x])continue;const st=[y*rw+x];seen[y*rw+x]=1;let n=0,sx=0,sy=0,mnx=1e9,mny=1e9,mxx=-1,mxy=-1;
+    while(st.length){const q=st.pop(),qy=(q/rw)|0,qx=q-qy*rw;n++;sx+=qx;sy+=qy;if(qx<mnx)mnx=qx;if(qx>mxx)mxx=qx;if(qy<mny)mny=qy;if(qy>mxy)mxy=qy;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=rw||ny>=rh)continue;const k=ny*rw+nx;if(!seen[k]&&b[(Y0+ny)*w+X0+nx]){seen[k]=1;st.push(k);}}}
+    const bw=mxx-mnx+1,bh=mxy-mny+1,fill=n/(bw*bh),asp=Math.min(bw,bh)/Math.max(bw,bh);
+    if(n>Math.max(40,w*h/40000)&&fill>0.8&&asp>0.6&&(!best||n>best.n))best={n,x:X0+sx/n,y:Y0+sy/n};}
+  return best;}
+function homog(src,dst){const A=[],bb=[];src.forEach(([x,y],i)=>{const [u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);bb.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);bb.push(v);});
+  const n=8;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[bb[c],bb[p]]=[bb[p],bb[c]];
+    for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];bb[r]-=f*bb[c];}}
+  const H=bb.map((v,i)=>v/A[i][i]);return(x,y)=>{const d=H[6]*x+H[7]*y+1;return[(H[0]*x+H[1]*y+H[2])/d,(H[3]*x+H[4]*y+H[5])/d];};}
+function readSheet(c){const B=binarize(c),M=[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>findMarker(B,a,b));
+  if(M.some(m=>!m))return{err:"Couldn't find all four corner squares."};
+  const m=BS.mk/2,T=homog([[m,m],[BS.W-m,m],[m,BS.H-m],[BS.W-m,BS.H-m]],M.map(q=>[q.x,q.y])),pxIn=Math.hypot(M[1].x-M[0].x,M[1].y-M[0].y)/(BS.W-BS.mk);
+  const frac=(xi,yi,r)=>{const [px,py]=T(xi,yi),R=Math.max(1,r*pxIn);let n=0,d=0;for(let y=Math.floor(py-R);y<=py+R;y++)for(let x=Math.floor(px-R);x<=px+R;x++){if((x-px)**2+(y-py)**2>R*R||x<0||y<0||x>=B.w||y>=B.h)continue;n++;d+=B.b[y*B.w+x];}return n?d/n:0;};
+  const bits=bsCodeCells().map(q=>frac(q.x,q.y,0.04)>0.5?1:0);let hash=0,page=0;for(let i=0;i<16;i++)hash|=bits[i]<<i;for(let i=0;i<4;i++)page|=bits[16+i]<<i;
+  return{T,frac,hash,page,M,pxIn};}
+function matchSheet(hash,page){for(const p of PERIODS)for(const k of objWithItems()){const P=bsPages(k,p);if(P[0].hash===hash&&P[page])return P[page];}return null;}
+function scanPage(c,name){const r=readSheet(c);if(r.err)return{name,c,err:r.err};const P=matchSheet(r.hash,r.page);
+  if(!P)return{name,c,err:"This sheet doesn't match any current objective and period. It may have been printed before the roster or assignments changed."};
+  const rows=P.stu.map((s,ri)=>{const y=BS.top+BS.rowH*(ri+0.5),t=recT(P.k,s.pid),patch={},chg=[],flags=[],dots=[];
+    P.g.forEach(gr=>{const f=gr.cx.map(cx=>r.frac(cx,y,0.05)),on=f.map(v=>v>0.38);gr.cx.forEach((cx,j)=>dots.push([cx,y,on[j]]));const ns=on.filter(Boolean).length;
+      if(!ns)return;if(ns>1){flags.push(`${gr.n}: more than one bubble`);return;}const v=gr.v[on.indexOf(true)];
+      if(gr.key==="m"){const cur=t.m[gr.id];if(v==="D"?cur!=="D":cur!=1){(patch.m=patch.m||{})[gr.id]=v;chg.push(gr.n);}}
+      else if(gr.key==="ready"){if(!t.ready){patch.ready=true;chg.push("Ready");}}
+      else if(String(t[gr.key])!==String(v)){patch[gr.key]=v;chg.push(gr.key==="R"?`Revise ${v==="P"?"✓":"NY"}`:`${gr.n} ${v}`);}});
+    return{s,patch,chg,flags,dots,on:!flags.length&&chg.length>0};});
+  return{name,c,P,r,rows};}
+function drawOverlay(res){const c=document.createElement("canvas");c.width=res.c.width;c.height=res.c.height;const x=c.getContext("2d");x.drawImage(res.c,0,0);
+  if(res.r){x.lineWidth=Math.max(2,res.r.pxIn*0.02);res.rows.forEach(row=>row.dots.forEach(([cx,cy,on])=>{const [px,py]=res.r.T(cx,cy);x.beginPath();x.arc(px,py,res.r.pxIn*0.11,0,7);x.strokeStyle=on?"#1d8a4a":"rgba(160,160,160,.5)";x.stroke();}));
+    res.r.M.forEach(m=>{x.beginPath();x.arc(m.x,m.y,res.r.pxIn*0.25,0,7);x.strokeStyle="#c2397f";x.stroke();});}
+  c.className="scanimg";return c;}
+function renderScan(){const b=$("scanBody");if(!scanRes.length){b.innerHTML="";return;}
+  b.innerHTML=scanRes.map((res,i)=>{if(res.err)return`<section class="scard"><h3>${esc(res.name)}</h3><p class="scanerr">${esc(res.err)}</p><p class="k">Retake it with all four corner squares in the frame, flat and well lit.</p><div class="scimg" data-i="${i}"></div></section>`;
+    const n=res.rows.filter(r=>r.chg.length||r.flags.length);
+    return`<section class="scard"><div class="rech"><h3>${esc(res.P.k)} ${esc(nameOf(res.P.k))} · Period ${res.P.p}${res.P.n>1?` · page ${res.P.page+1}`:""}</h3><span class="k">${esc(res.name)}</span></div>
+      ${n.length?`<table class="rost"><thead><tr><th style="width:40px">Save</th><th>Student</th><th>What changes</th></tr></thead><tbody>${n.map(r=>`<tr class="${r.flags.length?"scflag":""}"><td><input type="checkbox" class="scok" data-i="${i}" data-pid="${r.s.pid}" ${r.on?"checked":""} ${r.chg.length?"":"disabled"} aria-label="Save ${esc(stuName(r.s.pid))}"></td><td><b>${esc(stuName(r.s.pid))}</b></td><td>${esc(r.chg.join(", ")||"–")}${r.flags.length?`<div class="scfl">${esc(r.flags.join("; "))}. Check the paper and enter it by hand.</div>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="k">Nothing new on this sheet.</p>`}
+      <details><summary class="k" style="cursor:pointer;margin-top:10px">See what was read</summary><div class="scimg" data-i="${i}"></div></details></section>`;}).join("")+
+    (scanRes.some(r=>r.rows&&r.rows.some(x=>x.chg.length))?`<div class="scsave"><button class="go" id="scSave">Save checked</button><span class="msg" id="scMsg"></span></div>`:"");
+  b.querySelectorAll(".scimg").forEach(d=>d.appendChild(drawOverlay(scanRes[+d.dataset.i])));}
+async function doScan(files){const m=$("scanMsg");scanRes=[];$("scanBody").innerHTML="";m.textContent="Reading…";
+  try{for(const f of files){let cs;if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){try{cs=await pdfPages(f);}catch(_){scanRes.push({name:f.name,c:document.createElement("canvas"),err:"Couldn't open this PDF here. Save the scan as a JPG or PNG, or take a photo, and try again."});continue;}}else cs=[await imgCanvas(f)];
+      cs.forEach((c,j)=>scanRes.push(scanPage(c,cs.length>1?`${f.name} · page ${j+1}`:f.name)));}
+    const ok=scanRes.filter(r=>!r.err).length;m.textContent=`${ok} of ${scanRes.length} sheet${scanRes.length===1?"":"s"} read.`;}
+  catch(e){m.textContent="Something went wrong reading that file.";}
+  renderScan();}
+
+function renderPrint(){if(!obj){view="teacher";render();return;}
+  document.querySelectorAll("[data-pm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pm===printMode));$("holeBtn").hidden=printMode==="bubble";
+  if(printMode==="bubble"){renderBubble();$("pmsg").textContent="";return;}$("sheet").classList.remove("bmode");const g=groupOf(curP),rows=STU.map(s=>stuName(s.pid));while(rows.length<28)rows.push("");
   const req=learnOf(obj).map(x=>({n:short(x.name),sh:false,sub:""}));
   const opt=actsOf(obj).map(a=>({n:short(a.name),sh:true,sub:a.counts?"counts":"record only"})).concat(extsOf(obj).map(x=>({n:short(x.name).replace(/^Extension$/,"Extension"),sh:true,sub:"record only"})));
   const cols=req.concat(opt);
@@ -1172,6 +1301,13 @@ function renderPrint(){if(!obj){view="teacher";render();return;}const g=groupOf(
   <p class="key">Learn: ✓ when you've seen it. Shaded columns (activities and extension): ✓ done, E excused; record-only columns don't affect the score. Revise: ✓ = done, NY = not yet. Quiz and Retake: raw score 0–4. Ready: fixed their quiz and passed the retake ticket. One retake.</p>`;
   $("pmsg").textContent="";}
 $("holeBtn").addEventListener("click",()=>{holes=!holes;renderPrint();});
+document.querySelectorAll("[data-pm]").forEach(x=>x.addEventListener("click",()=>{printMode=x.dataset.pm;ls.set("printMode",printMode);renderPrint();}));
+$("scanFile").addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";if(!f.length)return;$("scanBox").hidden=false;doScan(f);});
+$("scanClose").addEventListener("click",()=>{$("scanBox").hidden=true;scanRes=[];$("scanBody").innerHTML="";});
+$("scanBody").addEventListener("click",e=>{if(e.target.id!=="scSave")return;let n=0;
+  document.querySelectorAll(".scok:checked").forEach(cb=>{const res=scanRes[+cb.dataset.i],row=res.rows.find(r=>r.s.pid===cb.dataset.pid);if(!row||!row.chg.length)return;setMark(res.P.k,row.s.pid,row.patch);n++;});
+  if(n){scanRes=scanRes.map(res=>res.err?res:scanPage(res.c,res.name));renderScan();}
+  const m=$("scMsg")||$("scanMsg");m.textContent=n?`Saved ${n} student${n===1?"":"s"}.`:"Nothing checked.";});
 $("backT").addEventListener("click",()=>{view="teacher";render();});
 $("doPrint").addEventListener("click",()=>{try{window.print();}catch(_){$("pmsg").textContent="Printing was blocked. Try Ctrl+P.";}});
 
