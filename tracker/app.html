@@ -541,6 +541,8 @@ td.needslip input{border-color:#d08a00!important;box-shadow:0 0 0 2px var(--warn
 .misswork{grid-column:1/-1}.mwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.mwgrid ul{margin:4px 0 0;padding-left:18px}
 @media print{body.printdocs .docs.hwblank{gap:0.15in}body.printdocs .hwb{height:3.2in;overflow:hidden}}
 @media(max-width:760px){.slipneed,.slipst,.slipf{margin-left:0}}
+
+.rf .objsel{display:block;width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit;margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -1094,11 +1096,13 @@ function reflForm(type,wk,sid,asStudent,preview){const key=type+":"+wk,tp=TPL[ty
       if(p.type==="grades"){if(!Array.isArray(d[i])){const gg=nowGrade(sid);d[i]=[{c:"Algebra 3/4",g:gg===null?"":letter(gg),m:""},{c:"",g:"",m:""},{c:"",g:"",m:""}];}
         return`<label>${esc("1. "+p.q)}</label><div class="gtab"><div class="gh"><span>Class</span><span>Grade</span><span>Missing / next steps</span></div>${d[i].map((x,r)=>`<div class="gr"><input data-i="${i}" data-r="${r}" data-f="c" value="${esc(x.c)}" placeholder="Class" aria-label="Class"><input data-i="${i}" data-r="${r}" data-f="g" value="${esc(x.g)}" placeholder="B" aria-label="Grade"><input data-i="${i}" data-r="${r}" data-f="m" value="${esc(x.m)}" placeholder="What's missing" aria-label="Missing or next steps"></div>`).join("")}</div><button type="button" class="chip addg" data-i="${i}">+ Add class</button>`;}
       if(p.type==="dest")return`<label for="${id}">${esc(p.q)}</label><p class="appr">Requests are subject to ${esc(TNAME)}'s approval.</p><select id="${id}" class="dsel" data-i="${i}"><option value="" ${d[i]?"":"selected"} disabled>Choose where you want to go</option>${DEST.map(([gr,list])=>`<optgroup label="${esc(gr)}">${list.map(o=>`<option value="${esc(o)}" ${d[i]===o?"selected":""}>${esc(o)}</option>`).join("")}</optgroup>`).join("")}</select>`;
-      const opts=p.type==="obj"?objOpts:p.opts;return lab+`<div class="opts">${opts.length?opts.map(o=>`<button type="button" class="chip opt" data-i="${i}" data-v="${esc(o)}" aria-pressed="${d[i]===o}">${esc(p.type==="obj"?o+" "+nameOf(o):o)}</button>`).join(""):`<span class="k">No objectives are counting yet.</span>`}</div>`;}).join("")+
+      if(p.type==="obj")return lab+(objOpts.length?`<select class="vsel objsel" data-i="${i}" aria-label="${esc(p.q)}"><option value="">Choose an objective</option>${objOpts.map(o=>`<option value="${esc(o)}" ${d[i]===o?"selected":""}>${esc(o+" "+nameOf(o))}</option>`).join("")}</select>`:`<span class="k">No objectives are counting yet.</span>`);
+      const opts=p.opts;return lab+`<div class="opts">${opts.length?opts.map(o=>`<button type="button" class="chip opt" data-i="${i}" data-v="${esc(o)}" aria-pressed="${d[i]===o}">${esc(p.type==="obj"?o+" "+nameOf(o):o)}</button>`).join(""):`<span class="k">No objectives are counting yet.</span>`}</div>`;}).join("")+
     `<p class="err" hidden>Answer every question first.</p>`+(preview?`<button class="sub2" type="button" disabled>Preview only</button>`:`<button class="sub2" type="submit">${asStudent?"Turn in":"Save for student"}</button>`)+`</form>`;}
 function summarize(tp,a){return tp.prompts.map((p,i)=>a[i]&&fmtAns(p,a[i])?p.q+" "+fmtAns(p,a[i]):"").filter(Boolean).join(" / ");}
 function formEvents(el){
   el.addEventListener("click",e=>{const ag=e.target.closest(".rf .addg");if(ag){const f=ag.closest(".rf");draftAns[f.dataset.key+"|"+f.dataset.sid][+ag.dataset.i].push({c:"",g:"",m:""});render();return;}const b=e.target.closest(".rf .opt");if(!b)return;const f=b.closest(".rf"),d=draftAns[f.dataset.key+"|"+f.dataset.sid];d[+b.dataset.i]=b.dataset.v;render();});
+  el.addEventListener("change",e=>{const sel=e.target.closest(".rf .objsel");if(!sel)return;const f=sel.closest(".rf");draftAns[f.dataset.key+"|"+f.dataset.sid][+sel.dataset.i]=sel.value;});
   el.addEventListener("submit",e=>{const f=e.target.closest(".rf");if(!f)return;e.preventDefault();const key=f.dataset.key,sid=f.dataset.sid,[type,wk]=key.split(":"),tp=TPL[type],d=draftAns[key+"|"+sid];
     const missing=tp.prompts.some((p,i)=>{if(p.showIf&&d[p.showIf[0]]!==p.showIf[1])return false;if(p.type==="grades")return!(Array.isArray(d[i])&&d[i].some(x=>x.c.trim()&&x.g.trim()));return!String(d[i]).trim();});
     if(missing){f.querySelector(".err").hidden=false;return;}
