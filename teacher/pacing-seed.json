@@ -858,7 +858,7 @@
     {
      "d": "2027-03-08",
      "obj": "",
-     "plan": "Remote learning day (PD) – no class",
+     "plan": "Remote day: set your Term 4 goal in the tracker · optional: watch the pp. 56–57 lesson video",
      "grade": "",
      "note": "",
      "off": true,
@@ -2954,7 +2954,7 @@
     {
      "d": "2027-03-08",
      "obj": "",
-     "plan": "Remote learning day (PD) – no class",
+     "plan": "Remote day: keep working on 3.3 Core",
      "grade": "",
      "note": "",
      "off": true,
@@ -4244,6 +4244,6 @@
  ],
  "retakeDays": 10,
  "extDays": 5,
- "version": 5,
- "note": "Periods 3 & 4 can do two notebook spreads on full-length days (not Mondays or Flex Wednesdays), so every objective now has two days with no new notes before its quiz (Period 1 keeps its slower pace)."
+ "version": 6,
+ "note": "Mar 8 (remote day) now has a plan: Term 4 goal + optional 56–57 video for Vista, keep working on 3.3 Core for SFS."
 }

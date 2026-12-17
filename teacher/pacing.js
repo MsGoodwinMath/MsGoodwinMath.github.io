@@ -63,7 +63,7 @@
       if (!SEED.classes[k] || !D.classes[k]) return;
       var by = {}; SEED.classes[k].rows.forEach(function (r) { by[r.d] = r; });
       D.classes[k].rows.forEach(function (r) {
-        var n = by[r.d]; if (!n || r.off || n.off) return;
+        var n = by[r.d]; if (!n || !!r.off !== !!n.off) return;
         if (n.obj === r.obj && n.plan === r.plan) return;
         var wl = n.was ? (Array.isArray(n.was[0]) ? n.was : [n.was]) : [];
         if (wl.some(function (w) { return w && r.obj === w[0] && r.plan === w[1]; })) { r.obj = n.obj; r.plan = n.plan; changed++; } else kept++;
