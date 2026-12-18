@@ -43,6 +43,8 @@
           <li>Rename modules and assignments so they all follow one pattern</li>
           <li>Set points, grading type, or submission type on many assignments at once</li>
           <li>Build rubrics from your proficiency scales and attach them to assignments</li>
+          <li>Set due dates from your pacing calendar, skipping days off, and close everything ("Until") after your makeup window</li>
+          <li>Give students with a differentiation tag (like "Extended time") later due dates on every assignment at once</li>
         </ul>
       </div>
       <div>
@@ -50,6 +52,7 @@
         <ul>
           <li>Set an external tool (like MyOpenMath) on an assignment. Do that in Canvas.</li>
           <li>Add questions to New Quizzes item banks. Use a QTI file import instead.</li>
+          <li>Create differentiation tags or put students in them. Do that on the People page; the tool can then use the tag.</li>
           <li>Undo. Changes happen right away, so make the tool preview first (step 3).</li>
         </ul>
       </div>
@@ -98,6 +101,18 @@
       <div class="row" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><button class="btn btn-primary btn-sm" id="copy" type="button">Copy prompt</button><span id="cm" class="hint" aria-live="polite"></span></div>
       <label class="sr" for="out">Prompt</label><textarea id="out" readonly></textarea>
     </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge b5">★</span>Ideas to copy into "What should the tool do?"</h2>
+    <ul>
+      <li><b>Weekly agenda pages:</b> Copy my page "[homepage name]" into a page for each week of the semester, named "Week 3 Agenda (01/25 - 01/29)". Use only days we have school (skip spring break), fill in the "Week X: MM/DD - MM/DD" heading, and add each page to the top of my "[module name]" module. Pages that already exist are skipped.</li>
+      <li><b>Fill the agenda from a schedule:</b> On each weekly page, each day card has rows for Essential Question, SLO and ELP Focus. Fill them from my pacing calendar [link or attached file], and only change those rows so I can sync again after I move lessons.</li>
+      <li><b>Due dates:</b> My assignments are named like "1.1 Skill Builder", "1.1 Core" and "1.1 Notes 4-7". Using my pacing calendar [link or attached file], make each Skill Builder or Core due the class day before the next one starts, the last one due the day before the quiz, and set "Until" to 2 school weeks after the quiz. Skip days with no school.</li>
+      <li><b>Extra time:</b> I have a differentiation tag named "Extended time". For every assignment with a due date, add an override for that tag with the due date set to the close date. Update the override if it's already there instead of adding a second one.</li>
+      <li><b>Clean up:</b> Rename my modules to "1.1: Title", set every notes assignment to On paper, Complete/Incomplete, 0 points, and show me the list before changing anything.</li>
+    </ul>
+    <p class="hint">Point the AI to your pacing calendar as a link it can read (a published sheet or a JSON file) or describe the dates in the chat. Never include student names.</p>
   </div>
 
   <div class="card">
