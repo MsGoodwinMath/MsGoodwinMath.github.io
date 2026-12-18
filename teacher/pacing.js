@@ -623,6 +623,38 @@
       '<p><b>Discourse:</b> ' + esc(t.talk) + '</p>' + voc +
       '<table class="eld3 sup"><tr><td><b>Pre-Emergent/Emergent</b><br>' + esc(E.supports['PE/E']) + '</td><td><b>Basic</b><br>' + esc(E.supports.Basic) + '</td><td><b>Intermediate</b><br>' + esc(E.supports.Intermediate) + '</td></tr></table>';
   }
+  var EQ = {
+    '1.1': 'How can I undo operations, step by step, to find the value that makes an equation true?',
+    '1.2': 'How is solving an inequality like solving an equation, and when does the answer change direction?',
+    '1.3': 'Why can an absolute value equation have two solutions, one solution, or none?',
+    '1.4': 'How do I undo a square root, and how do I know if an answer really works?',
+    '1.5': 'How can I clear the fractions from an equation, and which answers have to be thrown out?',
+    '2.1': 'How do the slope and y-intercept tell me what a line looks like?',
+    '2.2': 'What information do I need to write the equation of a line?',
+    '2.3': 'What does the solution to a system mean, and how do I choose the best method to find it?',
+    '2.4': 'How does a graph show every solution to an inequality?',
+    '3.1': 'How can I break a polynomial into simpler factors, and how do I choose the right method?',
+    '3.2': 'How does factoring or taking a square root help me solve a quadratic equation?',
+    '3.3': 'How can I solve any quadratic, even one that will not factor?',
+    '3.4': 'What do the parts of a quadratic equation tell me about its graph?',
+    '4.1': 'How can I tell if a relation is a function, and what inputs and outputs does it allow?',
+    '4.2': 'What does f(x) mean, and how do I find a function value from an equation, a table, or a graph?',
+    '4.3': 'How can a table of values help me graph a function?',
+    '4.4': 'How do changes to a function\'s equation move or reshape its graph?'
+  };
+  function canvasBox(r, sc) {
+    if (!r.obj) return '';
+    var t = ELD[dayType(r.plan)] || ELD.other, E = (RES.scales && RES.scales._elp) || null;
+    var u = unitOf(r.obj), acc = UNITA[u] || '#2f5d9e', lt = UNITL[u] || '#eef1f6';
+    var elpT = E ? t.std.map(function (k) { return E.standards[k] ? E.standards[k].title.replace(/\.\s*$/, '') : ''; }).filter(Boolean).join('; ') : '';
+    var h = '<div style="border-left: 10px solid ' + acc + '; background: ' + lt + '; padding: 14px 20px; border-radius: 10px; margin: 0 0 16px 0; font-family: Lato, Helvetica, Arial, sans-serif; color: #263238; line-height: 1.5;">' +
+      '<h3 style="margin: 0 0 8px 0; color: #30213f;">Today: ' + esc(fmt(r.d)) + ' &middot; ' + esc(r.obj) + (sc ? ' ' + esc(sc.name) : '') + '</h3>' +
+      '<p style="margin: 0 0 6px 0;"><strong>Essential question:</strong> ' + esc(EQ[r.obj] || '') + '</p>' +
+      (sc ? '<p style="margin: 0 0 6px 0;"><strong>SLO ' + esc(r.obj) + ':</strong> ' + esc(sc.ican) + '</p>' : '') +
+      '<p style="margin: 0;"><strong>Language goal:</strong> ' + esc(t.obj) + (elpT ? ' <span style="color: #625a6c;">(ELP: ' + esc(elpT) + ')</span>' : '') + '</p></div>';
+    return '<div class="cv noprint"><div class="cvh"><b>For Canvas</b><button type="button" class="cpy">Copy for Canvas</button><span class="cpm"></span></div><div class="cvb">' + h + '</div>' +
+      '<details><summary>HTML (for the &lt;/&gt; editor)</summary><textarea readonly>' + esc(h) + '</textarea></details></div>';
+  }
   function planSection(k, i) {
     var c = D.classes[k], r = c.rows[i], sc = RES.scales[r.obj], u = unitOf(r.obj), acc = UNITA[u] || '#2f5d9e', lt = UNITL[u] || '#eef1f6';
     var sm = summary(k).find(function (x) { return x.obj === r.obj; }) || {};
@@ -636,7 +668,8 @@
     return '<section class="lp" style="--acc:' + acc + ';--lt:' + lt + '">' +
       '<header><div><div class="unit">' + esc(r.obj ? (RES.units[u] || 'Unit ' + u) : 'Algebra 3/4') + '</div><h1>' + esc(r.obj ? r.obj + ' ' + (sc ? sc.name : '') : (r.plan || 'Lesson plan')) + '</h1></div>' +
       '<div class="meta"><b>' + esc(fmt(r.d)) + '</b><br>' + esc(c.label) + (r.obj && sm.days ? '<br>Day ' + dayN + ' of ' + sm.days : '') + (wed ? '<br>Flex day schedule' : '') + '</div></header>' +
-      (sc ? '<div class="slo"><div><b>SLO ' + esc(r.obj) + '</b> · ' + esc(sc.std) + '</div><div class="ican">' + esc(sc.ican) + '</div><table class="lv"><tr>' + sc.levels.map(function (l, j) { return '<td><b>' + (j + 1) + '</b> ' + esc(l) + '</td>'; }).join('') + '</tr></table></div>' : '') +
+      canvasBox(r, sc) +
+      (sc ? '<div class="slo"><div><b>SLO ' + esc(r.obj) + '</b> · ' + esc(sc.std) + '</div><div class="ican">' + esc(sc.ican) + '</div>' + (EQ[r.obj] ? '<div class="eq"><b>Essential question:</b> ' + esc(EQ[r.obj]) + '</div>' : '') + '<table class="lv"><tr>' + sc.levels.map(function (l, j) { return '<td><b>' + (j + 1) + '</b> ' + esc(l) + '</td>'; }).join('') + '</tr></table></div>' : '') +
       '<h2>Today</h2><p class="today">' + esc(r.plan || '') + '</p>' +
       '<table class="ag"><thead><tr><th>Time</th><th>What</th><th>Details</th></tr></thead><tbody>' + ag.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td></tr>'; }).join('') + '</tbody></table>' + introX +
       eldSection(r, sc) +
@@ -659,11 +692,17 @@
       '.elps{margin:4px 0 6px}.eld3{width:100%;border-collapse:collapse;font-size:11px;margin-top:3px}.eld3 td{vertical-align:top;padding:4px 6px;background:var(--lt);border-left:2px solid #fff;width:33%}.eld3 td b{color:var(--acc)}.eld3.sup td{background:#f6f7fa}.voc{background:var(--lt);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px}.voc i{color:#556073}' +
       '.links{margin:0;padding-left:18px}.links li{margin-bottom:4px}.links span{color:#556073;font-size:11px;word-break:break-all}.grade{color:#2f5d9e;font-weight:600}' +
       '.notes{min-height:1.2in;border:1px dashed #d9dee8;border-radius:8px;padding:8px;white-space:pre-wrap}[contenteditable]:focus{outline:2px solid #f2c94c}' +
-      '@page{size:letter;margin:.4in}@media print{body{background:#fff}.bar{display:none}.lp{box-shadow:none;margin:0;padding:0;max-width:none;border-top-width:8px}}';
+      '.eq{margin:0 0 6px}.cv{border:1.5px dashed #b9c2d3;border-radius:10px;padding:10px 12px;margin:12px 0;background:#fbfcfe}.cvh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.cvh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#556073}.cpy{font:inherit;font-weight:600;border:1px solid #2f5d9e;background:#2f5d9e;color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}.cpm{font-size:12px;color:#1d7a4a}.cv details{margin-top:6px;font-size:12px;color:#556073}.cv textarea{width:100%;height:90px;font:11px/1.35 Consolas,monospace;margin-top:4px}' +
+      '@page{size:letter;margin:.4in}@media print{body{background:#fff}.bar{display:none}.noprint{display:none!important}.lp{box-shadow:none;margin:0;padding:0;max-width:none;border-top-width:8px}}';
     w.document.open();
     w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + esc(title) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Lexend:wght@400;600&display=swap"><style>' + cssP + '</style></head><body>' +
       '<div class="bar"><button onclick="window.print()">Print</button><span>Click any text to change it before printing. Changes here aren\'t saved.</span></div><div contenteditable="true">' +
-      list.map(function (x) { return planSection(x.k, x.i); }).join('') + '</div></body></html>');
+      list.map(function (x) { return planSection(x.k, x.i); }).join('') + '</div>' +
+      '<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;var box=b.closest(".cv"),el=box.querySelector(".cvb"),html=el.innerHTML,txt=el.innerText,m=box.querySelector(".cpm");' +
+      'function ok(){m.textContent="Copied. Paste it into the Canvas editor.";setTimeout(function(){m.textContent=""},3000)}' +
+      'try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]).then(ok,fb);return}}catch(_){}fb();' +
+      'function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(_){m.textContent="Select the box and press Ctrl+C."}s.removeAllRanges()}});<\/script>' +
+      '</body></html>');
     w.document.close();
   }
   function openLinks(title, list, done) {
