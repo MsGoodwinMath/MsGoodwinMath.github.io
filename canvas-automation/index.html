@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate Canvas | Teacher Resources</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/resources/builder.css">
+<style>
+  ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  ol.steps > li{counter-increment:s;position:relative;padding:0 0 16px 48px}
+  ol.steps > li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--peach);color:var(--peach-d);font:800 1rem "League Spartan",sans-serif}
+  ol.steps h3{font-size:1.15rem;margin-bottom:4px}
+  .can{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .can ul{margin:0;padding-left:20px}
+  code{background:#f3efff;border-radius:6px;padding:1px 6px;font-size:.92em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <h1>Automate Canvas</h1>
+    <p>Have an AI build you a small Google Apps Script tool that makes changes in Canvas for you: dozens of pages at once instead of one at a time. You don't need to know how to code.</p>
+    <span class="by">Made by Ms. Goodwin · Algebra 3/4 · Vista High School</span>
+  </div>
+</header>
+<main id="main" class="wrap" style="padding:28px 20px 60px">
+  <a class="back" href="/resources/">← Teacher Resources</a>
+
+  <div class="card">
+    <h2><span class="badge b4">1</span>What it can do</h2>
+    <div class="can">
+      <div>
+        <h3>Good jobs for it</h3>
+        <ul>
+          <li>Copy your homepage into a page for every week, named and dated, and add them to a module</li>
+          <li>Fill in parts of many pages from a schedule (essential question, SLO, language goal)</li>
+          <li>Find and replace a link or a phrase on every page in a course</li>
+          <li>Rename modules and assignments so they all follow one pattern</li>
+          <li>Set points, grading type, or submission type on many assignments at once</li>
+          <li>Build rubrics from your proficiency scales and attach them to assignments</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it can't do</h3>
+        <ul>
+          <li>Set an external tool (like MyOpenMath) on an assignment. Do that in Canvas.</li>
+          <li>Add questions to New Quizzes item banks. Use a QTI file import instead.</li>
+          <li>Undo. Changes happen right away, so make the tool preview first (step 3).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge b6">!</span>Before you start</h2>
+    <ul class="limits">
+      <li><b>Your Canvas token is a password.</b> Anyone who has it can act as you in Canvas. Never paste it into an AI chat, an email, or the code itself. The tool saves it in your own private script settings.</li>
+      <li><b>Keep the tool to yourself.</b> Deploy it so only you can open it, and give the token an expiration date.</li>
+      <li><b>Check your district's rules</b> about Canvas tokens and AI tools first.</li>
+      <li><b>No student information.</b> These tools only touch pages, assignments, modules, and rubrics, not grades or students.</li>
+      <li><b>Try it small first.</b> Run it on one page and check it in Canvas before you run it on everything.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge b2">2</span>Set it up</h2>
+    <ol class="steps">
+      <li><h3>Make a Canvas token</h3>
+        <p>In Canvas: <b>Account → Settings → + New Access Token</b>. Name it something like "Uploader", set an expiration date, and copy the token somewhere safe for a minute. You'll only see it once.</p></li>
+      <li><h3>Ask the AI for the tool</h3>
+        <p>Fill in the prompt below, copy it into a new chat, and say what you want the tool to do. Ask for complete files back.</p></li>
+      <li><h3>Paste the code into Apps Script</h3>
+        <p>Go to <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> (opens in a new tab) → <b>New project</b>. Paste the AI's <code>Code.gs</code> over what's there. Click <b>+</b> → <b>HTML</b>, name it <code>Index</code>, and paste the HTML file.</p></li>
+      <li><h3>Deploy it</h3>
+        <p><b>Deploy → New deployment → Web app</b>. Execute as: <b>Me</b>. Who has access: <b>Only myself</b>. Click Deploy, allow the permissions, and open the web app link. Bookmark it.</p></li>
+      <li><h3>Paste your token and test</h3>
+        <p>Paste the token into the tool's token box, pick your course, and preview. Run it on one item, check it in Canvas, then run the rest.</p></li>
+      <li><h3>Changing it later</h3>
+        <p>Ask for changes in the same chat. Paste the new files in, then <b>Deploy → Manage deployments → pencil → Version: New version → Deploy</b>. The link stays the same.</p></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge b1">3</span>Your prompt</h2>
+    <div class="grid g2">
+      <div><label class="f" for="cv">Your Canvas address</label><input type="url" id="cv" placeholder="https://yourdistrict.instructure.com"><div class="hint">The start of any Canvas link at your school.</div></div>
+      <div><label class="f" for="subj">What you teach (optional)</label><input type="text" id="subj" placeholder="e.g., Algebra 3/4, two courses"></div>
+    </div>
+    <div style="margin-top:12px"><label class="f" for="job">What should the tool do?</label>
+      <textarea id="job" placeholder="e.g., Copy my page &quot;Homepage Template&quot; into a new page for each week of the semester, named &quot;Week 3 Agenda (01/25 - 01/29)&quot;, skip spring break, and add each one to the top of my &quot;Previous Weeks&quot; module."></textarea>
+      <div class="hint">Use the exact names of your pages and modules. Say what should be skipped or left alone.</div></div>
+    <div class="output">
+      <div class="row" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><button class="btn btn-primary btn-sm" id="copy" type="button">Copy prompt</button><span id="cm" class="hint" aria-live="polite"></span></div>
+      <label class="sr" for="out">Prompt</label><textarea id="out" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge b3">4</span>Tips</h2>
+    <ul>
+      <li>If something breaks, copy the exact error message from the tool into the same chat.</li>
+      <li>Want it to do more later? Ask for a new tab in the same tool instead of a second tool, so you only paste your token once.</li>
+      <li>Done for the year? Delete the token in Canvas (Account → Settings). Make a new one when you need it again.</li>
+    </ul>
+  </div>
+</main>
+<footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin.</div></footer>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function build() {
+    var cv = ($('#cv').value.trim() || 'https://yourdistrict.instructure.com').replace(/\/+$/, '');
+    var subj = $('#subj').value.trim(), job = $('#job').value.trim() || '[Describe what the tool should do]';
+    $('#out').value =
+'I am a teacher' + (subj ? ' (' + subj + ')' : '') + '. Build me a Google Apps Script web app that uses the Canvas LMS REST API to make changes in my Canvas courses. I do not code, so give me complete files and simple setup steps.\n\n' +
+'WHAT THE TOOL SHOULD DO:\n' + job + '\n\n' +
+'MY SETUP:\n' +
+'- Canvas address: ' + cv + ' (API base: ' + cv + '/api/v1)\n' +
+'- I will deploy it as a web app: Execute as Me, Who has access: Only myself.\n' +
+'- I paste code into the Apps Script editor by hand (no clasp, no Node).\n\n' +
+'REQUIREMENTS:\n' +
+'1. Give me exactly two complete files: Code.gs and Index.html. No partial snippets.\n' +
+'2. My Canvas token: the page has a box where I paste my Canvas access token once. Save it with PropertiesService.getUserProperties(). Never put a token in the code, and never show it on the page again. Include a "Forget token" button.\n' +
+'3. Course picker: list my courses (where I am a teacher) in a dropdown and remember my last choice.\n' +
+'4. Preview first: show a table of exactly what will change (each page or assignment, what it is now, what it will become), with a checkbox on each row. Nothing changes in Canvas until I press a button.\n' +
+'5. Run changes one at a time and show the status on each row (done, skipped, or the exact error).\n' +
+'6. Skip anything that already exists or is already done, so running it twice is safe.\n' +
+'7. Handle Canvas pagination (the Link header, per_page=100) and show Canvas error messages in plain words.\n' +
+'8. Make the page clean, readable, and accessible: high-contrast text, labels on every input, keyboard friendly.\n\n' +
+'After the code, give me numbered setup steps: making a Canvas token (Account > Settings > New Access Token), pasting the files into Apps Script, deploying the web app, and updating it later with Manage deployments > New version.\n' +
+'Ask me any questions you need answered before you write the code.';
+  }
+  ['#cv', '#subj', '#job'].forEach(function (s) { $(s).addEventListener('input', build); });
+  $('#copy').addEventListener('click', function () {
+    var t = $('#out'); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { document.execCommand('copy'); })
+      .then(function () { $('#cm').textContent = 'Copied. Paste it into a new AI chat.'; });
+  });
+  build();
+})();
+</script>
+</body>
+</html>
