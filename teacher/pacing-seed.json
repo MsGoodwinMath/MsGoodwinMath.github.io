@@ -471,7 +471,7 @@
     {
      "d": "2027-02-10",
      "obj": "1.4",
-     "plan": "Activity: Root Run / Tug of War, or Radical Ready practice quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -578,7 +578,7 @@
     {
      "d": "2027-02-17",
      "obj": "2.1",
-     "plan": "Activity: Mojo's Line Lab · finish Skill Builder + Core · Extension (optional)",
+     "plan": "finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -662,7 +662,7 @@
     {
      "d": "2027-02-23",
      "obj": "2.2",
-     "plan": "Activity: 2.2 Jeopardy",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -677,6 +677,10 @@
       [
        "2.2",
        "pp. 46–47 · start Core"
+      ],
+      [
+       "2.2",
+       "Activity: 2.2 Jeopardy"
       ]
      ]
     },
@@ -901,7 +905,7 @@
     {
      "d": "2027-03-10",
      "obj": "3.1",
-     "plan": "Activity: Factoring Check-In",
+     "plan": "Work time: Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -922,7 +926,7 @@
     {
      "d": "2027-03-11",
      "obj": "3.1",
-     "plan": "Activity: Factor Rush",
+     "plan": "Work time: Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -937,6 +941,10 @@
       [
        "3.1",
        "pp. 58–59 (GCF) · Skill Builder 1"
+      ],
+      [
+       "3.1",
+       "Activity: Factor Rush"
       ]
      ]
     },
@@ -985,7 +993,7 @@
     {
      "d": "2027-03-16",
      "obj": "3.1",
-     "plan": "Activity: Split the Middle",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1027,7 +1035,7 @@
     {
      "d": "2027-03-18",
      "obj": "3.1",
-     "plan": "Activity: The Vanishing Middle",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1069,7 +1077,7 @@
     {
      "d": "2027-03-22",
      "obj": "3.1",
-     "plan": "Activity: Factor Territory",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1132,7 +1140,7 @@
     {
      "d": "2027-03-25",
      "obj": "3.1",
-     "plan": "Activity: Factor Ready practice quiz",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1348,7 +1356,7 @@
     {
      "d": "2027-04-08",
      "obj": "3.2",
-     "plan": "Activity: Pumpkin Chunkin",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1390,7 +1398,7 @@
     {
      "d": "2027-04-12",
      "obj": "3.2",
-     "plan": "Activity: Fossil Trail",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1411,7 +1419,7 @@
     {
      "d": "2027-04-13",
      "obj": "3.2",
-     "plan": "Activity: 3.2 Jeopardy",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1495,7 +1503,7 @@
     {
      "d": "2027-04-19",
      "obj": "3.3",
-     "plan": "Activity: Fetch the Roots",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1663,7 +1671,7 @@
     {
      "d": "2027-04-29",
      "obj": "4.1",
-     "plan": "pp. 94–95 (discrete vs. continuous) + intro activity · Skill Builder",
+     "plan": "pp. 94–95 (discrete vs. continuous) · Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1705,7 +1713,7 @@
     {
      "d": "2027-05-03",
      "obj": "4.1",
-     "plan": "Activity: 4.1 Jeopardy",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2153,7 +2161,7 @@
     {
      "d": "2027-01-13",
      "obj": "3.1",
-     "plan": "Activity: Factoring Check-In",
+     "plan": "Work time: Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -2195,7 +2203,7 @@
     {
      "d": "2027-01-15",
      "obj": "3.1",
-     "plan": "Activity: Factor Rush",
+     "plan": "Work time: Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -2259,7 +2267,7 @@
     {
      "d": "2027-01-20",
      "obj": "3.1",
-     "plan": "Activity: Split the Middle",
+     "plan": "Work time: Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -2301,7 +2309,7 @@
     {
      "d": "2027-01-22",
      "obj": "3.1",
-     "plan": "Activity: The Vanishing Middle",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -2343,7 +2351,7 @@
     {
      "d": "2027-01-26",
      "obj": "3.1",
-     "plan": "Activity: Factor Territory",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -2385,7 +2393,7 @@
     {
      "d": "2027-01-28",
      "obj": "3.1",
-     "plan": "Activity: Hopper's Great Escape",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -2427,7 +2435,7 @@
     {
      "d": "2027-02-01",
      "obj": "3.1",
-     "plan": "Activity: Factor Camp study guide",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2469,7 +2477,7 @@
     {
      "d": "2027-02-03",
      "obj": "3.1",
-     "plan": "Activity: Factoring Jeopardy",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2490,7 +2498,7 @@
     {
      "d": "2027-02-04",
      "obj": "3.1",
-     "plan": "Activity: Factor Ready practice quiz · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
+     "plan": "finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -2574,7 +2582,7 @@
     {
      "d": "2027-02-10",
      "obj": "3.2",
-     "plan": "Activity: Pumpkin Chunkin",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -2595,7 +2603,7 @@
     {
      "d": "2027-02-11",
      "obj": "3.2",
-     "plan": "Activity: Fossil Trail",
+     "plan": "Work time: Skill Builder",
      "grade": "Vista GP6 progress",
      "note": "",
      "was": [
@@ -2681,7 +2689,7 @@
     {
      "d": "2027-02-17",
      "obj": "3.2",
-     "plan": "Activity: Professor Parabola mystery",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2702,7 +2710,7 @@
     {
      "d": "2027-02-18",
      "obj": "3.2",
-     "plan": "Activity: 3.2 study guide",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2744,7 +2752,7 @@
     {
      "d": "2027-02-22",
      "obj": "3.2",
-     "plan": "Activity: 3.2 Jeopardy",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2870,7 +2878,7 @@
     {
      "d": "2027-03-02",
      "obj": "3.3",
-     "plan": "Activity: Fetch the Roots",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3528,7 +3536,7 @@
     {
      "d": "2027-04-14",
      "obj": "4.1",
-     "plan": "pp. 94–95 (discrete vs. continuous) + intro activity · start Core",
+     "plan": "pp. 94–95 (discrete vs. continuous) · start Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3612,7 +3620,7 @@
     {
      "d": "2027-04-20",
      "obj": "4.1",
-     "plan": "Activity: 4.1 Jeopardy",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -4244,6 +4252,6 @@
  ],
  "retakeDays": 10,
  "extDays": 5,
- "version": 6,
- "note": "Mar 8 (remote day) now has a plan: Term 4 goal + optional 56–57 video for Vista, keep working on 3.3 Core for SFS."
+ "version": 7,
+ "note": "Named class activities are taken off the plan so you can add your own. Those days are now work time on the current practice."
 }
