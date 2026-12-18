@@ -1,0 +1,76 @@
+{
+ "note": "Used by the Canvas Uploader to fill Essential Question, SLO and ELP Focus on weekly agenda pages. Keep in step with EQ and ELD in teacher/pacing.js.",
+ "eq": {
+  "1.1": "How can I undo operations, step by step, to find the value that makes an equation true?",
+  "1.2": "How is solving an inequality like solving an equation, and when does the answer change direction?",
+  "1.3": "Why can an absolute value equation have two solutions, one solution, or none?",
+  "1.4": "How do I undo a square root, and how do I know if an answer really works?",
+  "1.5": "How can I clear the fractions from an equation, and which answers have to be thrown out?",
+  "2.1": "How do the slope and y-intercept tell me what a line looks like?",
+  "2.2": "What information do I need to write the equation of a line?",
+  "2.3": "What does the solution to a system mean, and how do I choose the best method to find it?",
+  "2.4": "How does a graph show every solution to an inequality?",
+  "3.1": "How can I break a polynomial into simpler factors, and how do I choose the right method?",
+  "3.2": "How does factoring or taking a square root help me solve a quadratic equation?",
+  "3.3": "How can I solve any quadratic, even one that will not factor?",
+  "3.4": "What do the parts of a quadratic equation tell me about its graph?",
+  "4.1": "How can I tell if a relation is a function, and what inputs and outputs does it allow?",
+  "4.2": "What does f(x) mean, and how do I find a function value from an equation, a table, or a graph?",
+  "4.3": "How can a table of values help me graph a function?",
+  "4.4": "How do changes to a function's equation move or reshape its graph?"
+ },
+ "eld": {
+  "notes": {
+   "std": [
+    "2",
+    "9"
+   ],
+   "obj": "Students will explain the steps for today's notes example to a partner using sequence words (first, next, then) and today's vocabulary."
+  },
+  "work": {
+   "std": [
+    "6"
+   ],
+   "obj": "Students will ask a partner or the teacher a question to clarify a step, using a question stem."
+  },
+  "act": {
+   "std": [
+    "6d"
+   ],
+   "obj": "Students will discuss their reasoning with their group using academic vocabulary and agree/disagree stems."
+  },
+  "review": {
+   "std": [
+    "9",
+    "5"
+   ],
+   "obj": "Students will explain how to solve a quiz-level problem out loud using transition words and domain-specific vocabulary."
+  },
+  "quiz": {
+   "std": [
+    "8"
+   ],
+   "obj": "After the quiz, students will identify an error in a worked solution and explain the correct step in writing."
+  },
+  "catch": {
+   "std": [
+    "8",
+    "6"
+   ],
+   "obj": "Students will explain a correction or teach a problem to a partner using a sentence frame (Fix it / Teach it)."
+  },
+  "intro": {
+   "std": [
+    "6",
+    "9"
+   ],
+   "obj": "Students will introduce themselves and explain their reasoning about a classmate's numbers using sentence frames."
+  },
+  "other": {
+   "std": [
+    "6d"
+   ],
+   "obj": "Students will share an idea with a partner using a sentence frame."
+  }
+ }
+}
