@@ -869,7 +869,7 @@ function slipForm(it,k,pid,g,sl){const d=slipDraft[it.id]||(slipDraft[it.id]={re
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="go slsend" data-k="${k}" data-id="${it.id}">Turn in slip</button><button class="chip slx">Cancel</button><span class="msg slm"></span></div></div>`;}
 
 /* ───────── student view ───────── */
-const RVM=[{n:"Summarize",d:"Summarize and annotate each notes spread.",w:"every spread has a summary in your own words, one worked example, and the mistake to watch out for."},{n:"Fix it",d:"Redo the problems you missed on the Skill Builder, Core or quiz.",w:"each missed problem is corrected, with a sentence on what went wrong."},{n:"Teach it",d:"Explain one problem to a classmate or tutor.",w:"they sign or initial it, and you write down the question they asked."}];
+const RVM=[{n:"Summarize",d:"Summarize and annotate each notes spread.",w:"every spread has a summary in your own words, one worked example, and the mistake to watch out for."},{n:"Fix it",d:"Redo the problems you missed on the Skill Builder, Core or quiz.",w:"each missed problem is corrected, with a sentence on what went wrong."},{n:"Teach it",d:"Explain one problem to a classmate or tutor.",w:"they sign or initial it, and you write down the question they asked."},{n:"One-pager",d:"Make a one-page summary of the objective by hand. No AI.",w:"you show it to "+TNAME+" and explain it in your own words."}];
 function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
 function ring(fr,c,k){
   const C=180,R=116,segs=[["Learn","var(--learn)","var(--learnT)",fr[0],0],["Revise","var(--rev)","var(--revT)",fr[1],120],["Assess","var(--as)","var(--asT)",fr[2],240]];
@@ -932,7 +932,7 @@ function renderStudent(){
   const rp=t.R==="P"?`<span class="pill" style="background:var(--okB);color:var(--ok)">Done</span>`:t.R==="R"?`<span class="pill" style="background:var(--warnB);color:var(--warn)">Not yet</span>`:`<span class="pill" style="background:var(--revB);color:var(--revT)">Not checked yet</span>`;
   let R=`<section class="stage" style="border-color:var(--revB)"><header><h3><span class="num" style="background:var(--revB);color:var(--revT)">2</span>Revise</h3>${rp}</header>`;
   if(t.R==="R"&&t.note)R+=`<div class="note"><b>${esc(TNAME)}:</b> ${esc(t.note)}</div>`;
-  R+=`<p class="menu" style="margin-bottom:8px">Do 2 of these 3. Check the ones you did. <b>Fix it on your quiz is required before a retake.</b></p>`+RVM.map((m,i)=>`<div class="rvo${st.rv&&st.rv[i]?" on":""}"><label class="rvh"><input type="checkbox" data-k="RV" data-i="${i}" ${st.rv&&st.rv[i]?"checked":""} ${dis}> <b>${esc(m.n)}</b></label><p>${esc(m.d)}</p><p class="dw">Done when: ${esc(m.w)}</p></div>`).join("")+`<p class="spc" style="margin:8px 0 0">${picked} of 2 picked${picked>2?" (2 is enough)":""}</p></section>`;
+  R+=`<p class="menu" style="margin-bottom:8px">Do 2 of these 4. Check the ones you did. <b>Fix it on your quiz is required before a retake.</b></p>`+RVM.map((m,i)=>`<div class="rvo${st.rv&&st.rv[i]?" on":""}"><label class="rvh"><input type="checkbox" data-k="RV" data-i="${i}" ${st.rv&&st.rv[i]?"checked":""} ${dis}> <b>${esc(m.n)}</b></label><p>${esc(m.d)}</p><p class="dw">Done when: ${esc(m.w)}</p></div>`).join("")+`<p class="spc" style="margin:8px 0 0">${picked} of 2 picked${picked>2?" (2 is enough)":""}</p></section>`;
   const qn=qz?linkOr(qz.name,qz.link):"Quiz";
   let As=`<section class="stage" style="border-color:var(--asB)"><header><h3><span class="num" style="background:var(--asB);color:var(--asT)">3</span>Assess</h3><span class="pill" style="background:var(--asB);color:var(--asT)">${qd?`Quiz ${esc(fmtD(qd))}`:""}${qd&&cl?" · ":""}${cl?`Retakes close ${esc(fmtS(cl))}`:""}</span></header>
     ${qz&&qz.link?`<p class="menu" style="margin:-4px 0 10px">${qn}</p>`:""}<div class="scores"><div class="sc"><small>Quiz</small><strong>${t.q===""?"–":esc(t.q)}</strong></div><div class="sc"><small>Retake</small><strong>${t.rt===""?"–":esc(t.rt)}</strong></div><div class="sc"><small>Cap</small><strong>${c.cap}</strong></div><div class="sc"><small>Score</small><strong>${show(c.slo)}</strong></div></div>${retakeBox(k,t,c,cl)}</section>`;
@@ -959,7 +959,7 @@ $("stages").addEventListener("change",e=>{const x=e.target;if(!x.dataset.k||isT)
   const g=groupOf(curP),ch=objChoices(g),k=sObj&&ch.includes(sObj)?sObj:(currentObj(g)||ch[ch.length-1]);const st=recS(k,who);
   if(x.dataset.k==="SP"){const id=x.dataset.id,it=ITEMS.find(i=>i.id===id);const sp=((st.sp&&st.sp[id])||it.spreads.map(()=>st.c[id]?1:0)).slice();sp[+x.dataset.j]=x.checked?1:0;setCheck(k,{sp:{[id]:sp},c:{[id]:sp.every(Boolean)?1:0}});}
   else if(x.dataset.k==="L"){const id=x.dataset.id,it=ITEMS.find(i=>i.id===id),p={c:{[id]:x.checked?1:0}};if(it&&it.spreads)p.sp={[id]:it.spreads.map(()=>x.checked?1:0)};setCheck(k,p);}
-  else if(x.dataset.k==="RV"){const rv=(st.rv||[0,0,0]).slice();rv[+x.dataset.i]=x.checked?1:0;setCheck(k,{rv});}
+  else if(x.dataset.k==="RV"){const rv=(st.rv||[0,0,0,0]).slice();while(rv.length<RVM.length)rv.push(0);rv[+x.dataset.i]=x.checked?1:0;setCheck(k,{rv});}
   renderStudent();});
 
 /* ───────── grade panel ───────── */
@@ -1189,7 +1189,7 @@ let printMode=ls.get("printMode")||"bubble",curPrint=null;
 const BS={W:10.2,H:7.7,mk:0.3,top:1.6,rowH:0.27,rows:20,blanks:3,bub:0.17,step:0.235,nameX:0.45,nameW:2.0};
 const stuFor=p=>{const tm=curTerm(groupOf(p));return sortStu(D.students.filter(s=>s.period===p&&s.status!=="Left"&&inTerm(s,tm)));};
 const specOf=k=>learnOf(k).map(i=>({id:i.id,kind:"L"})).concat(actsOf(k).map(i=>({id:i.id,kind:"A"})),extsOf(k).map(i=>({id:i.id,kind:"X"})));
-const itemName=id=>{const it=(D.items||[]).find(i=>i.id===id);return it?short(it.name):"(removed)";};
+const itemName=id=>{const it=ITEMS.find(i=>i.id===id);return it?short(it.name):"(removed)";};
 function bsGroups(spec){const g=[];
   spec.forEach(s=>g.push({key:"m",id:s.id,v:[s.kind==="A"?"D":1],lab:[""],n:itemName(s.id),sh:s.kind!=="L"?1:0,sec:"L"}));
   g.push({key:"R",v:["P","R"],lab:["✓","NY"],n:"Revise",sec:"R"});
@@ -1540,7 +1540,7 @@ const tutOpen=pid=>D.tutoring.filter(t=>t.pid===pid&&t.status==="Open");
 function workOf(pid,g){const G=gradeFor(pid,g);return G.rows.map(r=>{const t=r.t,k=r.k;
   const learnMiss=learnOf(k).filter(i=>t.m[i.id]!=1).map(i=>short(i.name)).concat(actsOf(k).filter(a=>a.counts&&!actOk(t.m[a.id])).map(a=>short(a.name)));
   const rev=t.R==="P"?"Done":t.R==="R"?"Not yet":"Not started";const open=r.cl&&r.cl>=TODAY;
-  const steps=[];if(learnMiss.length)steps.push("Finish Learn: "+learnMiss.join(", "));if(t.R!=="P")steps.push(t.R==="R"?"Fix Revise"+(t.note?": "+t.note:""):"Do Revise (2 of: Summarize, Fix it, Teach it)");
+  const steps=[];if(learnMiss.length)steps.push("Finish Learn: "+learnMiss.join(", "));if(t.R!=="P")steps.push(t.R==="R"?"Fix Revise"+(t.note?": "+t.note:""):"Do Revise (2 of: Summarize, Fix it, Teach it, One-pager)");
   if(r.c.done&&t.R==="P"&&r.given&&r.now<3&&t.rt==="")steps.push(t.ready?"Ready to retake":"Retake: fix the quiz by hand, then get a retake ticket");
   return{...r,learnMiss,rev,open,steps};});}
 const docStyle=`<style>@page docs{size:letter portrait;margin:0.45in}</style>`;
