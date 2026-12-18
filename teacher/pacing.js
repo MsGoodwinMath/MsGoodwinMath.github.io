@@ -737,7 +737,6 @@
     a.download = 'Pacing ' + D.classes[k].short + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
   var mainEl = view.closest('main'), oldMax = mainEl ? mainEl.style.maxWidth : '';
-  if (mainEl) mainEl.style.maxWidth = '1180px';
   view.innerHTML = '<p class="muted">Loading pacing…</p>';
   start();
   return { destroy: function () { if (listener) REF.off('value', listener); if (mainEl) mainEl.style.maxWidth = oldMax; } };

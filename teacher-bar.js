@@ -52,7 +52,7 @@
 
   var root = null;
 
-  function remove() { if (root) { root.remove(); root = null; } }
+  function remove() { if (root) { root.remove(); root = null; } document.documentElement.classList.remove('tb-docked'); }
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -66,6 +66,9 @@
     if (root) return;
     root = document.createElement('div');
     root.className = 'tb-root' + (/^\/lessons(\/|$)/.test(location.pathname) ? ' tb-side' : '');
+    /* Teacher pages: the menu stays docked on the left (unless you unpin it). */
+    var dockable = /^\/(teacher|go\/admin)(\/|$)/.test(location.pathname);
+    var pinned = function () { try { return localStorage.getItem('tb-dock') !== '0'; } catch (e) { return true; } };
     var groups = {};
     PAGES.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
 
@@ -92,13 +95,20 @@
       '.tb-a small{display:block;color:#556073;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '.tb-foot{padding:10px 18px 16px;font-size:12px;color:#556073;border-top:1px solid #d9dee8}' +
       '.tb-root button:focus-visible,.tb-a:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}' +
-      '@media print{.tb-root{display:none}}' +
+      '.tb-pin{border:1px solid #c9d2e3;background:#fff;font:600 12px "Lexend",system-ui,sans-serif;cursor:pointer;color:#556073;padding:4px 10px;border-radius:8px;margin-left:auto;margin-right:6px}' +
+      '@media (min-width:1000px){' +
+        'html.tb-docked body{padding-left:280px}' +
+        '.tb-dock .tb-panel{width:280px;transform:none;box-shadow:none;transition:none}' +
+        '.tb-dock .tb-btn,.tb-dock .tb-shade,.tb-dock .tb-x{display:none}' +
+      '}' +
+      '@media (max-width:999px){.tb-pin{display:none}}' +
+      '@media print{.tb-root{display:none}html.tb-docked body{padding-left:0!important}}' +
       '</style>' +
       '<button class="tb-btn" type="button" aria-label="Teacher menu" aria-expanded="false" aria-controls="tb-panel" title="Teacher menu (Alt+T)">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tb-lab">Teacher</span></button>' +
       '<div class="tb-shade"></div>' +
       '<nav class="tb-panel" id="tb-panel" aria-label="Teacher pages" hidden>' +
-      '<div class="tb-head"><b>My pages</b><button class="tb-x" type="button" aria-label="Close menu">&times;</button></div>' +
+      '<div class="tb-head"><b>My pages</b>' + (dockable ? '<button class="tb-pin" type="button"></button>' : '') + '<button class="tb-x" type="button" aria-label="Close menu">&times;</button></div>' +
       '<div class="tb-body">';
 
     Object.keys(groups).forEach(function (g) {
@@ -128,6 +138,23 @@
       if (refocus) btn.focus();
     }
     btn.addEventListener('click', open);
+    function setDock(on) {
+      if (!dockable) return;
+      root.classList.toggle('tb-dock', on);
+      document.documentElement.classList.toggle('tb-docked', on);
+      var pb = root.querySelector('.tb-pin');
+      if (pb) { pb.textContent = on ? 'Hide' : 'Keep open'; pb.title = on ? 'Hide this menu (Alt+T brings it back)' : 'Keep this menu open on teacher pages'; }
+      if (on) { panel.hidden = false; root.classList.remove('tb-open'); btn.setAttribute('aria-expanded', 'true'); }
+      else { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    }
+    if (dockable) {
+      setDock(pinned());
+      root.querySelector('.tb-pin').addEventListener('click', function () {
+        var on = !root.classList.contains('tb-dock');
+        try { localStorage.setItem('tb-dock', on ? '1' : '0'); } catch (e) {}
+        setDock(on); if (!on) btn.focus();
+      });
+    }
     root.querySelector('.tb-x').addEventListener('click', function () { close(true); });
     root.querySelector('.tb-shade').addEventListener('click', function () { close(false); });
     document.addEventListener('keydown', function (e) {
@@ -135,6 +162,7 @@
       if (e.key === 'Escape' && root.classList.contains('tb-open')) close(true);
       if (e.altKey && (e.key === 't' || e.key === 'T' || e.code === 'KeyT')) {
         e.preventDefault();
+        if (root.classList.contains('tb-dock') && window.innerWidth >= 1000) { var f = panel.querySelector('.tb-a'); if (f) f.focus(); return; }
         root.classList.contains('tb-open') ? close(true) : open();
       }
     });
