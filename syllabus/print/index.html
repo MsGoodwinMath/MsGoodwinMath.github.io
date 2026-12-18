@@ -94,7 +94,6 @@
   <div id="objs"><p>Loading…</p></div>
   <h2>Important Dates</h2>
   <div id="dates"><p>Loading…</p></div>
-  <p class="small"><i>All dates, including quiz and retake dates, are subject to change. Check Canvas or the tracker for the latest.</i></p>
 
 </section>
 
@@ -250,7 +249,7 @@
         h += '<tr><td></td><td>' + esc(o.obj) + '</td><td>' + esc(objName(o.obj)) + '</td><td>' + (o.quiz ? esc(fmtS(o.quiz)) : '–') + '</td><td>' + (o.close ? esc(fmtS(o.close)) : '–') + '</td></tr>';
       });
     });
-    $('#objs').innerHTML = h + '</table><p class="small">Dates can change. The tracker and Canvas always show the current dates.</p>';
+    $('#objs').innerHTML = h + '</table><p class="small"><i>Quiz and retake dates are subject to change. Check Canvas or the tracker for the latest.</i></p>';
     var off = offMap(), d = '<table><tr><th>' + (cls === 'p1' ? 'Semester' : 'Term') + '</th><th>Dates</th><th>No class</th></tr>';
     keys.forEach(function (k) {
       var s = summarize(D.classes[k]);
