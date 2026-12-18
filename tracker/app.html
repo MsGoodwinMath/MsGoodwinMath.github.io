@@ -920,7 +920,7 @@ function renderStudent(){
   const fr=[lTot?lGot/lTot:1,t.R==="P"?1:(t.R==="R"?0.5:Math.min(picked,2)/2*0.6),c.best===null?0:1];
   $("ringBox").innerHTML=`<h2>${k} ${esc(nameOf(k))}</h2><p class="sub">${cl?"Closes "+esc(fmtS(cl)):"&nbsp;"}</p>${ring(fr,c,k)}<p class="next">${esc(nextStep(k,t,c,g))}</p>`;
   const dis=preview?"disabled":"";
-  const lp=lGot===lTot?`<span class="pill" style="background:var(--okB);color:var(--ok)">Complete</span>`:`<span class="pill" style="background:var(--learnB);color:var(--learnT)">${lGot} of ${lTot} recorded</span>`;
+  const lp=lGot===lTot?`<span class="pill" style="background:var(--okB);color:var(--ok)">Complete</span>`:"";
   let Lh=`<section class="stage" style="border-color:var(--learnB)"><header><h3><span class="num" style="background:var(--learnB);color:var(--learnT)">1</span>Learn</h3>${lp}</header>`;
   L.forEach(it=>{const sc=!!st.c[it.id],rec=t.m[it.id]==1;
     if(it.spreads&&it.spreads.length){const sp=(st.sp&&st.sp[it.id])||it.spreads.map(()=>sc?1:0),got=sp.filter(Boolean).length;
