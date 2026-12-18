@@ -1,0 +1,292 @@
+{
+ "updated": "2026-12-18",
+ "items": [
+  {
+   "kind": "page",
+   "title": "1.1 Notes pages 4-7",
+   "obj": "1.1",
+   "file": "canvas/pages/1.1 Notes pages 4-7.html",
+   "hash": "0d81ae04c4c2"
+  },
+  {
+   "kind": "page",
+   "title": "1.1 Notes pages 8-11",
+   "obj": "1.1",
+   "file": "canvas/pages/1.1 Notes pages 8-11.html",
+   "hash": "ec1461425ab3"
+  },
+  {
+   "kind": "page",
+   "title": "1.1 Notes pages 12-13",
+   "obj": "1.1",
+   "file": "canvas/pages/1.1 Notes pages 12-13.html",
+   "hash": "7bc134722d80"
+  },
+  {
+   "kind": "page",
+   "title": "1.1 Notes pages 14-15",
+   "obj": "1.1",
+   "file": "canvas/pages/1.1 Notes pages 14-15.html",
+   "hash": "8fefb6a2a0ae"
+  },
+  {
+   "kind": "page",
+   "title": "1.1 Notes pages 16-17",
+   "obj": "1.1",
+   "file": "canvas/pages/1.1 Notes pages 16-17.html",
+   "hash": "31904da01674"
+  },
+  {
+   "kind": "page",
+   "title": "1.2 Notes pages 18-21",
+   "obj": "1.2",
+   "file": "canvas/pages/1.2 Notes pages 18-21.html",
+   "hash": "6e28e665f804"
+  },
+  {
+   "kind": "page",
+   "title": "1.2 Notes pages 22-25",
+   "obj": "1.2",
+   "file": "canvas/pages/1.2 Notes pages 22-25.html",
+   "hash": "1b0250c09541"
+  },
+  {
+   "kind": "page",
+   "title": "1.3 Notes pages 26-27",
+   "obj": "1.3",
+   "file": "canvas/pages/1.3 Notes pages 26-27.html",
+   "hash": "0aeeb9757586"
+  },
+  {
+   "kind": "page",
+   "title": "1.3 Notes pages 28-29",
+   "obj": "1.3",
+   "file": "canvas/pages/1.3 Notes pages 28-29.html",
+   "hash": "2f4b206a1f23"
+  },
+  {
+   "kind": "page",
+   "title": "1.4 Notes pages 30-31",
+   "obj": "1.4",
+   "file": "canvas/pages/1.4 Notes pages 30-31.html",
+   "hash": "c2195243ce97"
+  },
+  {
+   "kind": "page",
+   "title": "1.4 Notes pages 32-33",
+   "obj": "1.4",
+   "file": "canvas/pages/1.4 Notes pages 32-33.html",
+   "hash": "b9b6f955ebed"
+  },
+  {
+   "kind": "page",
+   "title": "1.5 Notes pages 34-35",
+   "obj": "1.5",
+   "file": "canvas/pages/1.5 Notes pages 34-35.html",
+   "hash": "1b32086cc1a8"
+  },
+  {
+   "kind": "page",
+   "title": "1.5 Notes pages 36-37",
+   "obj": "1.5",
+   "file": "canvas/pages/1.5 Notes pages 36-37.html",
+   "hash": "53153a241e42"
+  },
+  {
+   "kind": "page",
+   "title": "1.5 Notes pages 38-39",
+   "obj": "1.5",
+   "file": "canvas/pages/1.5 Notes pages 38-39.html",
+   "hash": "95829a7f4dbe"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 56-57",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 56-57.html",
+   "hash": "ad82124d4809"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 58-59",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 58-59.html",
+   "hash": "98e02c2f72b5"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 60-61",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 60-61.html",
+   "hash": "b8d4ff279df2"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 62-63",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 62-63.html",
+   "hash": "3507c30196a7"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 64-65",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 64-65.html",
+   "hash": "d225e3a4cf3f"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 66-67",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 66-67.html",
+   "hash": "7ff092017378"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 68-69",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 68-69.html",
+   "hash": "120f7aa5a895"
+  },
+  {
+   "kind": "page",
+   "title": "3.1 Notes pages 70-71",
+   "obj": "3.1",
+   "file": "canvas/pages/3.1 Notes pages 70-71.html",
+   "hash": "3229600d2b38"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.1 Core",
+   "obj": "1.1",
+   "file": "canvas/assignments/1.1 Core.html",
+   "hash": "a8b1b2d3e626"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.1 Extension",
+   "obj": "1.1",
+   "file": "canvas/assignments/1.1 Extension.html",
+   "hash": "0c9522221808"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.1 Skill Builder",
+   "obj": "1.1",
+   "file": "canvas/assignments/1.1 Skill Builder.html",
+   "hash": "a20b11114cc1"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.2 Core",
+   "obj": "1.2",
+   "file": "canvas/assignments/1.2 Core.html",
+   "hash": "a83e41334ea5"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.2 Extension",
+   "obj": "1.2",
+   "file": "canvas/assignments/1.2 Extension.html",
+   "hash": "0368415ab5e1"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.2 Skill Builder",
+   "obj": "1.2",
+   "file": "canvas/assignments/1.2 Skill Builder.html",
+   "hash": "4f8b4a6b1b1a"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.3 Core",
+   "obj": "1.3",
+   "file": "canvas/assignments/1.3 Core.html",
+   "hash": "2ab1bc0da5a4"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.3 Extension",
+   "obj": "1.3",
+   "file": "canvas/assignments/1.3 Extension.html",
+   "hash": "cc6b4556ed45"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.3 Skill Builder",
+   "obj": "1.3",
+   "file": "canvas/assignments/1.3 Skill Builder.html",
+   "hash": "7b912da9fb69"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.4 Core",
+   "obj": "1.4",
+   "file": "canvas/assignments/1.4 Core.html",
+   "hash": "fa2d6881f8da"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.4 Extension",
+   "obj": "1.4",
+   "file": "canvas/assignments/1.4 Extension.html",
+   "hash": "00da3fffacc5"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.4 Skill Builder",
+   "obj": "1.4",
+   "file": "canvas/assignments/1.4 Skill Builder.html",
+   "hash": "a17dd26ed839"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.5 Core",
+   "obj": "1.5",
+   "file": "canvas/assignments/1.5 Core.html",
+   "hash": "602bab0ad464"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.5 Extension",
+   "obj": "1.5",
+   "file": "canvas/assignments/1.5 Extension.html",
+   "hash": "0efcdf267445"
+  },
+  {
+   "kind": "assignment",
+   "title": "1.5 Skill Builder",
+   "obj": "1.5",
+   "file": "canvas/assignments/1.5 Skill Builder.html",
+   "hash": "2d95eabaa488"
+  },
+  {
+   "kind": "assignment",
+   "title": "3.1 Core",
+   "obj": "3.1",
+   "file": "canvas/assignments/3.1 Core.html",
+   "hash": "0a401cc47c44"
+  },
+  {
+   "kind": "assignment",
+   "title": "3.1 Extension",
+   "obj": "3.1",
+   "file": "canvas/assignments/3.1 Extension.html",
+   "hash": "a677405e41de"
+  },
+  {
+   "kind": "assignment",
+   "title": "3.1 Skill Builder 1",
+   "obj": "3.1",
+   "file": "canvas/assignments/3.1 Skill Builder 1.html",
+   "hash": "cb2b13711a21"
+  },
+  {
+   "kind": "assignment",
+   "title": "3.1 Skill Builder 2",
+   "obj": "3.1",
+   "file": "canvas/assignments/3.1 Skill Builder 2.html",
+   "hash": "99becc54a68a"
+  }
+ ]
+}
