@@ -16,7 +16,8 @@
     { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Add lessons and notebook pages' },
     { group: 'Teacher', label: 'Pacing',        href: '/teacher/?tab=pacing', note: 'Spring 2027 pacing guide' },
     { group: 'Teacher', label: 'Record a lesson', href: '/teacher/record.html', note: 'Screen and voice recorder' },
-    { group: 'Teacher', label: 'Short links',   href: '/go/admin/',           note: 'Make /go/ redirect links' }
+    { group: 'Teacher', label: 'Short links',   href: '/go/admin/',           note: 'Make /go/ redirect links' },
+    { group: 'Teacher', label: 'Teacher resources', href: '/resources/',      note: 'AI prompt builders and how-tos' }
     // { group: 'Teacher', label: 'Class board', href: 'https://script.google.com/...', note: 'Projector board' },
   ];
 
