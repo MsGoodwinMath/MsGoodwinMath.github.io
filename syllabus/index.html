@@ -190,7 +190,7 @@
     <button type="button" role="tab" id="tab-grading" aria-controls="grading" aria-selected="false" tabindex="-1">Grades &amp; retakes</button>
     <button type="button" role="tab" id="tab-dates" aria-controls="dates" aria-selected="false" tabindex="-1">Dates</button>
     <button type="button" role="tab" id="tab-policies" aria-controls="policies" aria-selected="false" tabindex="-1">Policies</button>
-    <button type="button" class="print" id="printBtn">Print the whole syllabus</button>
+    <button type="button" class="print" id="printBtn">Printable syllabus ↗</button>
   </nav>
 
   <!-- ================= COURSE ================= -->
@@ -419,7 +419,7 @@
   var startTab = (q.get('tab') || location.hash.slice(1) || '').toLowerCase();
   if (startTab === 'grades') startTab = 'grading';
   if (['course', 'cycle', 'grading', 'dates', 'policies'].indexOf(startTab) >= 0) show(startTab);
-  $('#printBtn').addEventListener('click', function () { window.print(); });
+  $('#printBtn').addEventListener('click', function () { window.open('/syllabus/print/?class=' + (typeof cls === 'string' ? cls : 'p34'), '_blank'); });
 
   /* ---------- learning cycle ---------- */
   var PHASES = {
