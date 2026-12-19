@@ -8,7 +8,9 @@
   'use strict';
 
   var PAGES = [
-    { group: 'Class', label: 'Notebook',        href: '/',                    note: 'Interactive notebook' },
+    { group: 'Teacher', label: 'Command center', href: '/command/',          note: 'Every shortcut in one place' },
+    { group: 'Class', label: 'Notebook',        href: '/?nb',                 note: 'Interactive notebook' },
+    { group: 'Class', label: 'Start page',      href: '/start/',              note: 'For students and families' },
     { group: 'Class', label: 'Lessons',         href: '/lessons/',            note: 'Lesson videos' },
     { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Learning Cycle tracker' },
     { group: 'Class', label: 'Syllabus',        href: '/syllabus/',           note: 'Course syllabus with live dates' },
@@ -60,7 +62,7 @@
   function here(href) {
     if (/^https?:/.test(href)) return false;
     var p = location.pathname.replace(/index\.html$/, '');
-    return p === href;
+    return p === href.replace(/\?nb$/, '');
   }
 
   function build() {

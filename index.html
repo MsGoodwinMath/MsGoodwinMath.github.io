@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Algebra 3/4 Notebook</title>
+  <script>
+    /* Ms. Goodwin's devices: open the command center when the plain address is typed.
+       Turned on with the switch at /command/. Links with ?obj=, ?spread= etc. always open the notebook. */
+    try { if (!location.search && !location.hash && localStorage.getItem('mg-home') === 'command') location.replace('/command/'); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Lexend:wght@400;500;600&family=Patrick+Hand&family=Questrial&family=STIX+Two+Text:ital@0;1&display=swap">
@@ -17,6 +22,6 @@
   <script src="firebase-config.js"></script>
   <script src="backend.js"></script>
   <script src="app.js"></script>
-<script src="/teacher-bar.js?v=3"></script>
+<script src="/teacher-bar.js?v=4"></script>
 </body>
 </html>
