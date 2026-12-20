@@ -337,7 +337,7 @@
         '<td class="nt"><input data-f="note" value="' + esc(r.note) + '" aria-label="Notes ' + fmt(r.d) + '"></td>' +
         '<td class="acts">' + (r.off
           ? '<button class="mini" data-a="on" title="Make this a school day again (every class)">School day</button>'
-          : '<button class="mini" data-a="down" title="Push this day\'s plan and everything after it one day later">Push ↓</button><button class="mini" data-a="up" title="Remove this day\'s plan and pull everything after it one day earlier">Pull ↑</button><button class="mini" data-a="off" title="No school this day for every class; plans get pushed back">No school</button><button class="mini" data-a="links" title="Add links for this day (activity, Canvas page, worksheet)">Links</button><button class="mini" data-a="lp" title="Printable lesson plan for this day">Plan</button>') + '</td></tr>';
+          : '<button class="mini" data-a="down" title="Push this day\'s plan and everything after it one day later">Push ↓</button><button class="mini" data-a="up" title="Remove this day\'s plan and pull everything after it one day earlier">Pull ↑</button><button class="mini" data-a="off" title="No school this day for every class; plans get pushed back">No school</button><button class="mini" data-a="links" title="Add links for this day (activity, Canvas page, worksheet)">Links</button><button class="mini" data-a="lp" title="Printable lesson plan for this day">Plan</button><button class="mini" data-a="sub" title="Sub plans for this day: one-page cover with procedures, then each class">Sub</button>') + '</td></tr>';
     });
     h += '</tbody></table></div><p class="legend">Quiz days (Plan starts with "Quiz") are highlighted, and they set the retake dates on the Quiz dates tab. <b>Push ↓</b> moves this day and everything after it one school day later. <b>Pull ↑</b> removes this day\'s plan and moves everything after it one day earlier. <b>No school</b> marks the day off for all three classes and pushes their plans back. Grade dates stay put. Pages like "pp. 4–5" link to that notebook spread and its lesson video on their own. <b>Vocab</b> chips mark the days students add terms to their vocabulary pages (pp. 160–177); it opens the printable pages. Use <b>Links</b> to add an activity or Canvas page for a day, and <b>+ Assignment links</b> above for an objective\'s Skill Builder, Core and Extension.</p>';
     return h;
@@ -436,6 +436,7 @@
     var tr = b.closest('tr[data-i]'); if (!tr) return;
     var i = +tr.dataset.i, rows = D.classes[tab].rows, r = rows[i];
     if (b.dataset.a === 'lp') { printPlans([{ k: tab, i: i }], 'Lesson plan · ' + fmt(r.d)); return; }
+    if (b.dataset.a === 'sub') { printSub(r.d); return; }
     if (b.dataset.a === 'links') { openLinks('Links for ' + fmt(r.d), cleanLinks(r.links).length ? cleanLinks(r.links) : [{ t: '', u: '' }], function (l) { r.links = cleanLinks(l); if (!r.links.length) delete r.links; saveClass(tab); render(); }); return; }
     if (b.dataset.a === 'down') {
       snapshot('push ' + fmtS(r.d));
@@ -678,7 +679,7 @@
       (r.grade ? '<p class="grade">' + esc(r.grade) + '</p>' : '') +
       '<h2>Notes</h2><div class="notes">' + esc(r.note || '') + '</div></section>';
   }
-  function printPlans(list, title) {
+  function printPlans(list, title, html) {
     var w = window.open('', '_blank');
     if (!w) { alert('Your browser blocked the new tab. Allow pop-ups for this site and try again.'); return; }
     var cssP = 'body{font:13px/1.45 Lexend,system-ui,sans-serif;color:#1d2433;margin:0;background:#f3f5f9}' +
@@ -693,17 +694,71 @@
       '.links{margin:0;padding-left:18px}.links li{margin-bottom:4px}.links span{color:#556073;font-size:11px;word-break:break-all}.grade{color:#2f5d9e;font-weight:600}' +
       '.notes{min-height:1.2in;border:1px dashed #d9dee8;border-radius:8px;padding:8px;white-space:pre-wrap}[contenteditable]:focus{outline:2px solid #f2c94c}' +
       '.eq{margin:0 0 6px}.cv{border:1.5px dashed #b9c2d3;border-radius:10px;padding:10px 12px;margin:12px 0;background:#fbfcfe}.cvh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.cvh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#556073}.cpy{font:inherit;font-weight:600;border:1px solid #2f5d9e;background:#2f5d9e;color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}.cpm{font-size:12px;color:#1d7a4a}.cv details{margin-top:6px;font-size:12px;color:#556073}.cv textarea{width:100%;height:90px;font:11px/1.35 Consolas,monospace;margin-top:4px}' +
+      '.cov h2{margin-top:12px}.cov ul{margin:2px 0 0;padding-left:18px}.cov li{margin-bottom:3px}.pin{font:inherit;font-weight:600;font-size:15px;width:9em;border:0;border-bottom:1.5px solid #1d2433;padding:1px 4px;background:transparent}.sn{min-height:.55in;border:1px dashed #d9dee8;border-radius:8px;padding:6px 8px;white-space:pre-wrap;margin:3px 0 8px}.sn:empty::before{content:"Type notes here (allergies, IEP/504 supports, who to seat apart, who can help).";color:#8a93a3}.sn b{display:block}.snl{font-weight:600;font-size:12px;margin-top:6px}.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.who div{background:var(--lt);border-radius:10px;padding:8px 12px}.who b{display:block;color:var(--acc);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.who ul{margin:4px 0 0;padding-left:18px}.ag.sub td:nth-child(2){width:120px}.ag.sub td:nth-child(3),.ag.sub td:nth-child(4){width:38%}.blog{width:100%;border-collapse:collapse;margin-top:6px}.blog th{text-align:left;font-size:11px;color:#556073;border-bottom:1.5px solid #d9dee8;padding:4px 6px}.blog td{border-bottom:1px solid #c9d0dc;height:.32in}.how{min-height:1in;border:1px dashed #d9dee8;border-radius:8px;padding:8px;white-space:pre-wrap}' +
       '@page{size:letter;margin:.4in}@media print{body{background:#fff}.bar{display:none}.noprint{display:none!important}.lp{box-shadow:none;margin:0;padding:0;max-width:none;border-top-width:8px}}';
     w.document.open();
     w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + esc(title) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Lexend:wght@400;600&display=swap"><style>' + cssP + '</style></head><body>' +
       '<div class="bar"><button onclick="window.print()">Print</button><span>Click any text to change it before printing. Changes here aren\'t saved.</span></div><div contenteditable="true">' +
-      list.map(function (x) { return planSection(x.k, x.i); }).join('') + '</div>' +
+      (html || list.map(function (x) { return planSection(x.k, x.i); }).join('')) + '</div>' +
       '<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;var box=b.closest(".cv"),el=box.querySelector(".cvb"),html=el.innerHTML,txt=el.innerText,m=box.querySelector(".cpm");' +
       'function ok(){m.textContent="Copied. Paste it into the Canvas editor.";setTimeout(function(){m.textContent=""},3000)}' +
       'try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]).then(ok,fb);return}}catch(_){}fb();' +
       'function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(_){m.textContent="Select the box and press Ctrl+C."}s.removeAllRanges()}});<\/script>' +
+      '<script>(function(){var K="sub-notes-v1";document.addEventListener("input",function(){var ns=document.querySelectorAll(".sn");if(!ns.length)return;try{var o=JSON.parse(localStorage.getItem(K)||"{}");ns.forEach(function(n){o[n.dataset.k]=n.innerText.trim();});localStorage.setItem(K,JSON.stringify(o));var m=document.getElementById("snm");if(m)m.textContent="Student notes saved on this computer.";}catch(_){}});})();<\/script>' +
       '</body></html>');
     w.document.close();
+  }
+  /* ---------- sub plans ---------- */
+  var SUBK = 'sub-notes-v1';
+  function subNotes() { try { return JSON.parse(localStorage.getItem(SUBK) || '{}'); } catch (e) { return {}; } }
+  function subRows(ag) {
+    return ag.map(function (a) {
+      var w = a[1], wl = w.toLowerCase(), d = a[2] || '', t, s;
+      if (/^bell work/.test(wl)) { t = 'Put bell work on the projector (msgoodwinmath.github.io/go/bellwork) and give students time to answer.' + (/vocab/.test(wl) ? ' Then show which vocabulary terms to add.' : ''); s = 'Answer bell work in their notebook.' + (/vocab/.test(wl) ? ' ' + d : ''); }
+      else if (/^vocabulary/.test(wl)) { t = 'Show which terms to add.'; s = d; }
+      else if (wl === 'notes') { t = 'Play the lesson video for these pages (Links below). Pause so students can copy each example.'; s = 'Copy the notes and examples into their notebook: ' + d + '.'; }
+      else if (/after the quiz/.test(wl)) { t = 'Students who finish work quietly. No retakes today.'; s = 'Revise work from earlier objectives, or preview the next notes.'; }
+      else if (/quiz/.test(wl)) { t = 'Hand out the quizzes I left. Collect every one, and let extended-time students use the full period.'; s = d; }
+      else if (/mini-lesson|reteach/.test(wl)) { t = 'Skip this. Students start work time instead.'; s = 'Start work time.'; }
+      else if (/practice|finish learn|work time/.test(wl)) { t = 'Hand out paper copies to anyone who wants one. Walk around and keep students working.'; s = (d ? d + '. ' : '') + 'On MyOpenMath (Canvas) or the paper copy.'; }
+      else if (/review/.test(wl)) { t = 'Walk around and keep students on task.'; s = d; }
+      else if (/catch-up/.test(wl)) { t = 'Students work on anything missing. No retakes today.'; s = d.replace(/,? and retakes for students who are ready/, ''); }
+      else if (/wrap|reflection/.test(wl)) { t = 'Remind students to check off finished work and do the end-of-class reflection.'; s = 'Check off finished work in the tracker and do the reflection.'; }
+      else { t = 'Students open the activity from Canvas on their own devices. You don\'t need the teacher side. Walk around and keep groups working.'; s = d || w; }
+      return [a[0], w, t, s];
+    });
+  }
+  function subSection(k, i) {
+    var c = D.classes[k], r = c.rows[i], sc = RES.scales[r.obj], u = unitOf(r.obj), acc = UNITA[u] || '#2f5d9e', lt = UNITL[u] || '#eef1f6';
+    var links = autoLinks(r.plan).concat(cleanLinks(r.links)).concat(r.obj ? objLinks(r.obj) : []);
+    var rows = subRows(withVocab(agendaFor(r, sc, k), vocabDays(k)[i] || null)), sfs = k === 'sfs';
+    return '<section class="lp" style="--acc:' + acc + ';--lt:' + lt + '">' +
+      '<header><div><div class="unit">Sub plan · ' + esc(c.label) + '</div><h1>' + esc(r.obj ? r.obj + ' ' + (sc ? sc.name : '') : (r.plan || 'Class')) + '</h1></div>' +
+      '<div class="meta"><b>' + esc(fmt(r.d)) + '</b><br>' + esc(c.label) + (P(r.d).getDay() === 3 ? '<br>Flex day schedule' : '') + '</div></header>' +
+      '<h2>Today</h2><p class="today">' + esc(r.plan || '') + '</p>' +
+      '<div class="who"><div><b>You (the sub)</b><ul><li>Run the projector: bell work and videos.</li><li>Hand out paper copies and walk around.</li><li>You don\'t need to sign in to the tracker or activities. The teacher side needs my account.</li></ul></div>' +
+      '<div><b>Students</b><ul><li>Sign in with their school Google account (Canvas, tracker, activities).</li><li>Check off their own work in the tracker.</li><li>Nothing for you to grade.</li></ul></div></div>' +
+      '<table class="ag sub"><thead><tr><th>Time</th><th>What</th><th>You</th><th>Students</th></tr></thead><tbody>' + rows.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td><td>' + esc(a[3]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      (links.length ? '<h2>Links</h2><ul class="links">' + links.map(function (l) { var u2 = /^https?:/.test(l.u) ? l.u : location.origin + l.u; return '<li><b>' + esc(l.title ? l.title.replace(/^Notebook: /, 'Notebook pp. ' + l.t.replace(/^pp\. /, '') + ': ') : l.t) + '</b><br><span>' + esc(u2) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (sfs ? '<h2>Behavior log</h2><p style="margin:0">Write down behaviors (good and bad) so points can be given fairly.</p><table class="blog"><thead><tr><th style="width:30%">Student</th><th>What happened</th><th style="width:15%">Time</th></tr></thead><tbody>' + '<tr><td></td><td></td><td></td></tr>'.repeat(7) + '</tbody></table>' : '') +
+      '<h2>How it went</h2><div class="how"></div></section>';
+  }
+  function subCover(d, list) {
+    var notes = subNotes(), has = function (k) { return list.some(function (x) { return x.k === k; }); }, vhs = has('t3') || has('t4');
+    return '<section class="lp cov" style="--acc:#30213f;--lt:#efeaf6">' +
+      '<header><div><div class="unit">Algebra 3/4 · Ms. Goodwin</div><h1>Sub plans</h1></div><div class="meta"><b>' + esc(fmt(d)) + '</b><br>' + list.map(function (x) { return esc(D.classes[x.k].label); }).join('<br>') + '</div></header>' +
+      '<p style="margin:10px 0 0">Thank you for covering my classes. Each class has its own page after this one with what you do and what students do.</p>' +
+      '<h2>All classes</h2><ul><li>Backpacks go on the wall hooks.</li></ul>' +
+      (has('sfs') ? '<h2>Period 1 (SFS)</h2><ul><li><b>Phones:</b> no phones. If a phone comes out, send it to the office to be locked up.</li><li><b>Bathroom breaks:</b> 9:20 on Tuesday, Thursday and Friday. 9:10 on Monday and Flex Wednesday.</li><li><b>Behavior:</b> write behaviors on the behavior log (on the Period 1 page) so points can be given fairly.</li></ul>' : '') +
+      (vhs ? '<h2>Periods 3 and 4 (VHS)</h2><ul><li><b>Phones:</b> one warning, then the phone gets locked up.</li><li><b>Bathroom:</b> students use e-hallpass. PIN: <span contenteditable="false"><input class="pin" aria-label="e-hallpass PIN" placeholder="type PIN"></span></li></ul>' : '') +
+      '<h2>Important student notes</h2>' + list.map(function (x) { return '<div class="snl">' + esc(D.classes[x.k].label) + '</div><div class="sn" data-k="' + esc(x.k) + '">' + esc(notes[x.k] || '') + '</div>'; }).join('') +
+      '<p class="noprint" id="snm" style="font-size:11px;color:#556073;margin:0">Student notes are saved on this computer only, not online. The PIN isn\'t saved.</p></section>';
+  }
+  function printSub(d) {
+    var list = [];
+    ['sfs', 't3', 't4'].forEach(function (k) { var c = D.classes[k]; if (!c) return; var i = (c.rows || []).findIndex(function (x) { return x.d === d && !x.off; }); if (i >= 0) list.push({ k: k, i: i }); });
+    if (!list.length) { alert('No class meets on ' + fmt(d) + '.'); return; }
+    printPlans(list, 'Sub plans · ' + fmt(d), subCover(d, list) + list.map(function (x) { return subSection(x.k, x.i); }).join(''));
   }
   function openLinks(title, list, done) {
     var dlg = $('#lkd'); if (!dlg) return;
