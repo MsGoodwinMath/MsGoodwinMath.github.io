@@ -714,9 +714,9 @@
   function subRows(ag) {
     return ag.map(function (a) {
       var w = a[1], wl = w.toLowerCase(), d = a[2] || '', t, s;
-      if (/^bell work/.test(wl)) { t = 'Put bell work on the projector (msgoodwinmath.github.io/go/bellwork) and give students time to answer.' + (/vocab/.test(wl) ? ' Then show which vocabulary terms to add.' : ''); s = 'Answer bell work in their notebook.' + (/vocab/.test(wl) ? ' ' + d : ''); }
-      else if (/^vocabulary/.test(wl)) { t = 'Show which terms to add.'; s = d; }
-      else if (wl === 'notes') { t = 'Play the lesson video for these pages (Links below). Pause so students can copy each example.'; s = 'Copy the notes and examples into their notebook: ' + d + '.'; }
+      if (/^bell work/.test(wl)) { t = 'Students open bell work on their own device (msgoodwinmath.github.io/go/bellwork) and answer it.' + (/vocab/.test(wl) ? ' Write the vocabulary terms (in the Students column) on the whiteboard.' : ''); s = 'Open bell work on their device and answer it.' + (/vocab/.test(wl) ? ' ' + d : ''); }
+      else if (/^vocabulary/.test(wl)) { t = 'Write the terms (in the Students column) on the whiteboard.'; s = d; }
+      else if (wl === 'notes') { t = 'Students watch the lesson video on their own device (Links below, also on Canvas) and copy the notes. Walk around and check notebooks.'; s = 'Watch the lesson video for ' + d + ' on their device, pausing to copy each example into their notebook.'; }
       else if (/after the quiz/.test(wl)) { t = 'Students who finish work quietly. No retakes today.'; s = 'Revise work from earlier objectives, or preview the next notes.'; }
       else if (/quiz/.test(wl)) { t = 'Hand out the quizzes I left. Collect every one, and let extended-time students use the full period.'; s = d; }
       else if (/mini-lesson|reteach/.test(wl)) { t = 'Skip this. Students start work time instead.'; s = 'Start work time.'; }
@@ -736,8 +736,8 @@
       '<header><div><div class="unit">Sub plan · ' + esc(c.label) + '</div><h1>' + esc(r.obj ? r.obj + ' ' + (sc ? sc.name : '') : (r.plan || 'Class')) + '</h1></div>' +
       '<div class="meta"><b>' + esc(fmt(r.d)) + '</b><br>' + esc(c.label) + (P(r.d).getDay() === 3 ? '<br>Flex day schedule' : '') + '</div></header>' +
       '<h2>Today</h2><p class="today">' + esc(r.plan || '') + '</p>' +
-      '<div class="who"><div><b>You (the sub)</b><ul><li>Run the projector: bell work and videos.</li><li>Hand out paper copies and walk around.</li><li>You don\'t need to sign in to the tracker or activities. The teacher side needs my account.</li></ul></div>' +
-      '<div><b>Students</b><ul><li>Sign in with their school Google account (Canvas, tracker, activities).</li><li>Check off their own work in the tracker.</li><li>Nothing for you to grade.</li></ul></div></div>' +
+      '<div class="who"><div><b>You (the sub)</b><ul><li>No projector or sign-in needed. Students do everything on their own devices.</li><li>Hand out paper copies, walk around, and keep students working.</li><li>The teacher side of the tracker and activities needs my account, so you can skip it.</li></ul></div>' +
+      '<div><b>Students</b><ul><li>Use their own device, signed in with their school Google account (Canvas, bell work, videos, tracker, activities).</li><li>Check off their own work in the tracker.</li><li>Nothing for you to grade.</li></ul></div></div>' +
       '<table class="ag sub"><thead><tr><th>Time</th><th>What</th><th>You</th><th>Students</th></tr></thead><tbody>' + rows.map(function (a) { return '<tr><td>' + a[0] + ' min</td><td><b>' + esc(a[1]) + '</b></td><td>' + esc(a[2]) + '</td><td>' + esc(a[3]) + '</td></tr>'; }).join('') + '</tbody></table>' +
       (links.length ? '<h2>Links</h2><ul class="links">' + links.map(function (l) { var u2 = /^https?:/.test(l.u) ? l.u : location.origin + l.u; return '<li><b>' + esc(l.title ? l.title.replace(/^Notebook: /, 'Notebook pp. ' + l.t.replace(/^pp\. /, '') + ': ') : l.t) + '</b><br><span>' + esc(u2) + '</span></li>'; }).join('') + '</ul>' : '') +
       (sfs ? '<h2>Behavior log</h2><p style="margin:0">Write down behaviors (good and bad) so points can be given fairly.</p><table class="blog"><thead><tr><th style="width:30%">Student</th><th>What happened</th><th style="width:15%">Time</th></tr></thead><tbody>' + '<tr><td></td><td></td><td></td></tr>'.repeat(7) + '</tbody></table>' : '') +
