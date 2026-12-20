@@ -110,7 +110,7 @@
       $('#out').onclick = function () { auth.signOut(); };
       return;
     }
-    who.innerHTML = '<span>Signed in as <b>' + esc(email) + '</b></span><a href="/">Notebook</a><a href="/lessons/">Lessons</a><button class="btn small" id="out">Sign out</button>';
+    who.innerHTML = '<span>Signed in as <b>' + esc(email) + '</b></span><a href="/">Notebook</a><a href="/lessons/">Lessons</a><a href="/go/contact/" target="_blank" rel="noopener">Family contact</a><button class="btn small" id="out">Sign out</button>';
     $('#out').onclick = function () { auth.signOut(); };
     start();
   });
