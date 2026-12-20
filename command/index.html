@@ -50,6 +50,9 @@
     border: 2px solid #e58bab; background: #fff; color: #a8325c; font: 700 16px/1 "Lexend", sans-serif; cursor: pointer;
   }
   .add-tile { border-style: dashed; background: #fffbea; cursor: pointer; font: inherit; text-align: left; width: 100%; }
+  .ill { width: 100%; height: 100%; display: block; }
+  .tile .ic { width: 54px; height: 54px; padding: 4px; }
+  .section-head .ic { width: 32px; height: 32px; }
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #23283a; color: #fff;
     padding: 9px 16px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s;
@@ -86,10 +89,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/pixel/icons.js?v=1"></script>
+<script src="/pixel/illus.js?v=1"></script>
 <script>
 (function () {
   'use strict';
-  var PX = window.PixelIcons;
+  var PX = window.PixelIcons, IL = window.Illus;
 
   /* ---- Your shortcuts. Add a line to any group to add a tile. ----
      icon names: notebook clapper checklist scroll target bell note chat house calendar mic link
@@ -142,7 +146,7 @@
 
   /* Header */
   document.getElementById('mojo').innerHTML = PX.svg('mojo');
-  document.getElementById('searchIc').innerHTML = PX.svg('star');
+  document.getElementById('searchIc').innerHTML = IL.svg('star');
   var now = new Date(), hr = now.getHours();
   document.getElementById('hello').textContent =
     (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + ', Ms. Goodwin';
@@ -162,12 +166,12 @@
     return '<a class="tile" href="' + esc(t.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') +
       ' data-find="' + esc((t.label + ' ' + (t.note || '') + ' ' + (t.keys || '')).toLowerCase()) + '"' +
       ' style="--accent:' + g.accent + ';--tint:' + g.tint + '">' +
-      '<span class="ic">' + PX.svg(t.icon) + '</span><span><b>' + esc(t.label) + '</b>' +
+      '<span class="ic">' + IL.svg(t.icon) + '</span><span><b>' + esc(t.label) + '</b>' +
       (t.note ? '<small>' + esc(t.note) + '</small>' : '') + (ext ? '<span class="tag">New tab</span>' : '') +
       '</span></a>';
   }
   function sectionHead(g, extra) {
-    return '<div class="section-head"><span class="ic">' + PX.svg(g.icon) + '</span><h2>' + esc(g.title) + '</h2>' + (extra || '') + '</div>';
+    return '<div class="section-head"><span class="ic">' + IL.svg(g.icon) + '</span><h2>' + esc(g.title) + '</h2>' + (extra || '') + '</div>';
   }
 
   var main = document.getElementById('main');
@@ -211,7 +215,7 @@
       return tileHTML(t, MINE).replace('</a>', editing ? '<button class="del" type="button" data-del="' + i + '" aria-label="Remove ' + esc(t.label) + '">&times;</button></a>' : '</a>');
     }).join('') +
       '<button class="tile add-tile" type="button" id="addBtn" style="--accent:#f2bf5a;--tint:#fff4d6" data-find="add link">' +
-      '<span class="ic">' + PX.svg('plus') + '</span><span><b>Add a link</b><small>Canvas, Synergy, anything</small></span></button>';
+      '<span class="ic">' + IL.svg('plus') + '</span><span><b>Add a link</b><small>Canvas, Synergy, anything</small></span></button>';
     document.getElementById('editMine').hidden = !mine.length;
     document.getElementById('editMine').textContent = editing ? 'Done' : 'Edit';
     document.getElementById('addBtn').addEventListener('click', function () {

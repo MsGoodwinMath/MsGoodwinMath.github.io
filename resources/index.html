@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/resources/builder.css">
+<link rel="stylesheet" href="/resources/builder.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,25 +23,25 @@
 <main id="main" class="wrap" style="padding:28px 20px 60px">
   <div class="hub">
     <a class="tool" href="/activity-builder/">
-      <span class="badge b1">1</span>
+      <span class="art t-lav" aria-hidden="true"><span class="ill-main" data-ill="star"></span><span class="ill-side" data-ill="calc"></span><span class="badge b1">1</span></span>
       <h2>Activity Prompt Builder</h2>
       <p>Interactive math activities on Google Apps Script, with a student side, a teacher dashboard, and work saved to your own Google Sheet. Pick levels, features, and reflections.</p>
       <span class="go">Build an activity →</span>
     </a>
     <a class="tool" href="/canvas-builder/">
-      <span class="badge b2">2</span>
+      <span class="art t-sky" aria-hidden="true"><span class="ill-main" data-ill="page"></span><span class="ill-side" data-ill="palette"></span><span class="badge b2">2</span></span>
       <h2>Canvas Page Prompt Builder</h2>
       <p>Clean, accessible Canvas pages in one of four styles. Describe what students do, add your links, and paste the result into the Canvas HTML editor.</p>
       <span class="go">Build a Canvas page →</span>
     </a>
     <a class="tool" href="/prompt-guide/">
-      <span class="badge b3">3</span>
+      <span class="art t-mint" aria-hidden="true"><span class="ill-main" data-ill="pencil"></span><span class="ill-side" data-ill="chat"></span><span class="badge b3">3</span></span>
       <h2>Write Your Own Prompt</h2>
       <p>For anything else. A step-by-step guide to saying exactly what you need, who it's for, which tools and limits you have, and what you want back. Your prompt builds as you go.</p>
       <span class="go">Start writing →</span>
     </a>
     <a class="tool" href="/canvas-automation/">
-      <span class="badge b4">4</span>
+      <span class="art t-peach" aria-hidden="true"><span class="ill-main" data-ill="gear"></span><span class="ill-side" data-ill="calendar"></span><span class="badge b4">4</span></span>
       <h2>Automate Canvas</h2>
       <p>Have AI build you a private tool that changes many Canvas pages at once: weekly agenda pages, due dates from your pacing calendar, extra time for tagged students, find and replace, rubrics. Includes the setup steps and a starter prompt.</p>
       <span class="go">Automate Canvas →</span>
@@ -74,5 +74,7 @@
   </div>
 </main>
 <footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin.</div></footer>
+<script src="/pixel/illus.js?v=1"></script>
+<script>document.querySelectorAll('[data-ill]').forEach(function (el) { el.innerHTML = window.Illus.svg(el.getAttribute('data-ill')); });</script>
 </body>
 </html>
