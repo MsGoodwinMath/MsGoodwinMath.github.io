@@ -21,7 +21,7 @@
   .muted { color: var(--muted); }
   .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; justify-content: space-between; margin-bottom: 18px; }
   .who { font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .tabs { display: flex; gap: 6px; margin: 0 0 16px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; border-bottom: 1px solid var(--line); }
   .tabs button { font: inherit; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; color: var(--muted); cursor: pointer; }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
@@ -75,7 +75,7 @@
 <main id="main">
   <div class="top">
     <div><span class="eyebrow">Algebra 3/4</span><h1>Teacher hub</h1>
-      <p class="muted" style="margin:0">Add or replace lesson videos and notebook pages, and keep your pacing guide. Changes show up for students right away, no deploy needed.</p></div>
+      <p class="muted" style="margin:0">Add or replace lesson videos and notebook pages, keep your pacing guide, and print intervention pages. Lesson and notebook changes show up for students right away, no deploy needed.</p></div>
     <div class="who" id="who"></div>
   </div>
   <div id="view"><p class="muted">Loading…</p></div>
@@ -153,7 +153,7 @@
   var S = { tab: 'lessons', hostedLessons: [], dbLessons: {}, hostedCfg: null, dbSpreads: {} };
   try { S.tab = sessionStorage.getItem('hub-tab') || 'lessons'; } catch (e) {}
   var qTab = new URLSearchParams(location.search).get('tab');
-  if (qTab === 'pacing' || qTab === 'lessons' || qTab === 'pages') S.tab = qTab;
+  if (qTab === 'pacing' || qTab === 'interventions' || qTab === 'lessons' || qTab === 'pages') S.tab = qTab;
   var pacing = null;   // the mounted Pacing tab, if open
 
   function start() {
@@ -288,18 +288,20 @@
     var keep = document.activeElement && document.activeElement.id;
     var pending = $('#lessonForm') && $('#lessonForm').dataset.busy === '1' || $('#pageForm') && $('#pageForm').dataset.busy === '1';
     if (pending) return;   // don't wipe a form while it's uploading
-    if (S.tab === 'pacing' && pacing && document.body.contains(pacing.el)) return;   // pacing updates itself
+    if ((S.tab === 'pacing' || S.tab === 'interventions') && pacing && pacing.tab === S.tab && document.body.contains(pacing.el)) return;   // these tabs update themselves
     var draftL = S.draftLesson, draftP = S.draftPage;
     view.innerHTML = '<div class="tabs" role="tablist">' +
       '<button role="tab" data-tab="lessons" aria-selected="' + (S.tab === 'lessons') + '">Lesson videos</button>' +
       '<button role="tab" data-tab="pages" aria-selected="' + (S.tab === 'pages') + '">Notebook pages</button>' +
-      '<button role="tab" data-tab="pacing" aria-selected="' + (S.tab === 'pacing') + '">Pacing</button></div>' +
+      '<button role="tab" data-tab="pacing" aria-selected="' + (S.tab === 'pacing') + '">Pacing</button>' +
+      '<button role="tab" data-tab="interventions" aria-selected="' + (S.tab === 'interventions') + '">Interventions</button></div>' +
       '<div id="panel"></div>';
     view.querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { S.tab = b.dataset.tab; try { sessionStorage.setItem('hub-tab', S.tab); } catch (e) {} render(); };
     });
     if (pacing) { pacing.api.destroy(); pacing = null; }
-    if (S.tab === 'pacing') { var el = $('#panel'); pacing = { el: el, api: window.PacingTab(el, db) }; }
+    if (S.tab === 'pacing') { var el = $('#panel'); pacing = { tab: 'pacing', el: el, api: window.PacingTab(el, db) }; }
+    else if (S.tab === 'interventions') { var ie = $('#panel'); pacing = { tab: 'interventions', el: ie, api: window.InterventionsTab(ie) }; }
     else if (S.tab === 'lessons') renderLessons(draftL); else renderPages(draftP);
     if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
   }
@@ -643,6 +645,8 @@
 })();
 </script>
 <script src="/teacher/pacing.js?v=16"></script>
+<script src="/teacher/interventions-skills.js?v=1"></script>
+<script src="/teacher/interventions.js?v=1"></script>
 <script src="/teacher-bar.js?v=4"></script>
 </body>
 </html>
