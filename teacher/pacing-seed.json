@@ -177,7 +177,7 @@
     {
      "d": "2027-01-21",
      "obj": "1.1",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -303,7 +303,7 @@
     {
      "d": "2027-01-29",
      "obj": "1.2",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "Vista GP5 progress",
      "note": "",
      "was": [
@@ -387,7 +387,7 @@
     {
      "d": "2027-02-04",
      "obj": "1.3",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -662,7 +662,7 @@
     {
      "d": "2027-02-23",
      "obj": "2.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "Stations · Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -681,6 +681,10 @@
       [
        "2.2",
        "Activity: 2.2 Jeopardy"
+      ],
+      [
+       "2.2",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -771,7 +775,7 @@
     {
      "d": "2027-03-02",
      "obj": "2.3",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -926,7 +930,7 @@
     {
      "d": "2027-03-11",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 1",
+     "plan": "pp. 60–61 (Factor by Grouping) · Skill Builder 1",
      "grade": "",
      "note": "",
      "was": [
@@ -945,13 +949,17 @@
       [
        "3.1",
        "Activity: Factor Rush"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 1"
       ]
      ]
     },
     {
      "d": "2027-03-12",
      "obj": "3.1",
-     "plan": "pp. 60–61 (Factor by Grouping) · Skill Builder 1",
+     "plan": "pp. 62–63 (Factor by Box Method) · start Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -966,13 +974,17 @@
       [
        "3.1",
        "Activity: Factor Rush"
+      ],
+      [
+       "3.1",
+       "pp. 60–61 (Factor by Grouping) · Skill Builder 1"
       ]
      ]
     },
     {
      "d": "2027-03-15",
      "obj": "3.1",
-     "plan": "pp. 62–63 (Factor by Box Method) · start Skill Builder 2",
+     "plan": "Stations · Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -987,13 +999,17 @@
       [
        "3.1",
        "pp. 60–61 (Factor by Grouping) + pp. 62–63 (Factor by Box Method) · start Skill Builder 2"
+      ],
+      [
+       "3.1",
+       "pp. 62–63 (Factor by Box Method) · start Skill Builder 2"
       ]
      ]
     },
     {
      "d": "2027-03-16",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 2",
+     "plan": "pp. 64–65 (Factoring Trinomials (a=1)) · Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1008,13 +1024,17 @@
       [
        "3.1",
        "Activity: Split the Middle"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 2"
       ]
      ]
     },
     {
      "d": "2027-03-17",
      "obj": "3.1",
-     "plan": "pp. 64–65 (Factoring Trinomials (a=1)) · Skill Builder 2",
+     "plan": "Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1035,7 +1055,7 @@
     {
      "d": "2027-03-18",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 2",
+     "plan": "pp. 66–67 (Factoring Trinomials (a≠1)) · Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -1050,13 +1070,17 @@
       [
        "3.1",
        "Activity: The Vanishing Middle"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 2"
       ]
      ]
     },
     {
      "d": "2027-03-19",
      "obj": "3.1",
-     "plan": "pp. 66–67 (Factoring Trinomials (a≠1)) · Skill Builder 2",
+     "plan": "pp. 68–69 (Factoring Trinomials (a≠1), Methods 2 & 3) · start Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1077,7 +1101,7 @@
     {
      "d": "2027-03-22",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 2",
+     "plan": "pp. 70–71 (Difference of Squares & Higher Order) · Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1092,13 +1116,17 @@
       [
        "3.1",
        "Activity: Factor Territory"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 2"
       ]
      ]
     },
     {
      "d": "2027-03-23",
      "obj": "3.1",
-     "plan": "pp. 68–69 (Factoring Trinomials (a≠1), Methods 2 & 3) · start Core",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1119,7 +1147,7 @@
     {
      "d": "2027-03-24",
      "obj": "3.1",
-     "plan": "pp. 70–71 (Difference of Squares & Higher Order) · Core",
+     "plan": "Review for quiz · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -1140,7 +1168,7 @@
     {
      "d": "2027-03-25",
      "obj": "3.1",
-     "plan": "Work time: Core",
+     "plan": "Quiz",
      "grade": "",
      "note": "",
      "was": [
@@ -1155,6 +1183,10 @@
       [
        "3.1",
        "Activity: Factor Ready practice quiz"
+      ],
+      [
+       "3.1",
+       "Work time: Core"
       ]
      ]
     },
@@ -1292,8 +1324,8 @@
     },
     {
      "d": "2027-04-05",
-     "obj": "3.1",
-     "plan": "Review for quiz · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
+     "obj": "3.2",
+     "plan": "pp. 72–73 (square root property) + radicals bookmark · start Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1313,8 +1345,8 @@
     },
     {
      "d": "2027-04-06",
-     "obj": "3.1",
-     "plan": "Quiz",
+     "obj": "3.2",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1335,7 +1367,7 @@
     {
      "d": "2027-04-07",
      "obj": "3.2",
-     "plan": "pp. 72–73 (square root property) + radicals bookmark · start Skill Builder",
+     "plan": "pp. 74–75 (Solve by Factoring) · Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -1377,7 +1409,7 @@
     {
      "d": "2027-04-09",
      "obj": "3.2",
-     "plan": "pp. 74–75 (Solve by Factoring) + pp. 76–77 · Skill Builder",
+     "plan": "pp. 76–77 · start Core",
      "grade": "Vista GP7 + SFS GP4 progress",
      "note": "",
      "was": [
@@ -1392,13 +1424,17 @@
       [
        "3.2",
        "pp. 74–75 (Solve by Factoring) · Skill Builder"
+      ],
+      [
+       "3.2",
+       "pp. 74–75 (Solve by Factoring) + pp. 76–77 · Skill Builder"
       ]
      ]
     },
     {
      "d": "2027-04-12",
      "obj": "3.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1413,13 +1449,17 @@
       [
        "3.2",
        "pp. 76–77 · start Core"
+      ],
+      [
+       "3.2",
+       "Work time: Skill Builder"
       ]
      ]
     },
     {
      "d": "2027-04-13",
      "obj": "3.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -1434,6 +1474,10 @@
       [
        "3.2",
        "Activity: 3.2 Jeopardy"
+      ],
+      [
+       "3.2",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -1587,7 +1631,7 @@
     {
      "d": "2027-04-23",
      "obj": "3.3",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -1734,7 +1778,7 @@
     {
      "d": "2027-05-04",
      "obj": "4.1",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -1902,7 +1946,7 @@
     {
      "d": "2027-05-14",
      "obj": "4.2",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -2007,7 +2051,7 @@
     {
      "d": "2027-05-21",
      "obj": "4.3",
-     "plan": "Work time: Core",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2022,6 +2066,10 @@
       [
        "4.3",
        "pp. 110–111 · Core"
+      ],
+      [
+       "4.3",
+       "Work time: Core"
       ]
      ]
     },
@@ -2393,7 +2441,7 @@
     {
      "d": "2027-01-28",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 2",
+     "plan": "Stations · Work time: Skill Builder 2",
      "grade": "",
      "note": "",
      "was": [
@@ -2408,6 +2456,10 @@
       [
        "3.1",
        "Activity: Hopper's Great Escape"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 2"
       ]
      ]
     },
@@ -2498,7 +2550,7 @@
     {
      "d": "2027-02-04",
      "obj": "3.1",
-     "plan": "finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
+     "plan": "Stations · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -2513,6 +2565,10 @@
       [
        "3.1",
        "Activity: Factor Ready practice quiz · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)"
+      ],
+      [
+       "3.1",
+       "finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)"
       ]
      ]
     },
@@ -2752,7 +2808,7 @@
     {
      "d": "2027-02-22",
      "obj": "3.2",
-     "plan": "Work time: Core",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -2767,6 +2823,10 @@
       [
        "3.2",
        "Activity: 3.2 Jeopardy"
+      ],
+      [
+       "3.2",
+       "Work time: Core"
       ]
      ]
     },
@@ -2941,7 +3001,7 @@
     {
      "d": "2027-03-05",
      "obj": "3.3",
-     "plan": "Work time: Core",
+     "plan": "Stations · Work time: Core",
      "grade": "Term 3 grades post",
      "note": "",
      "was": [
@@ -3026,7 +3086,7 @@
     {
      "d": "2027-03-11",
      "obj": "3.3",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3110,7 +3170,7 @@
     {
      "d": "2027-03-17",
      "obj": "3.4",
-     "plan": "Work time: Skill Builder",
+     "plan": "pp. 86–87 · Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3131,7 +3191,7 @@
     {
      "d": "2027-03-18",
      "obj": "3.4",
-     "plan": "pp. 86–87 · Skill Builder",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3152,7 +3212,7 @@
     {
      "d": "2027-03-19",
      "obj": "3.4",
-     "plan": "Work time: Skill Builder",
+     "plan": "pp. 88–89 · start Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3173,7 +3233,7 @@
     {
      "d": "2027-03-22",
      "obj": "3.4",
-     "plan": "Work time: start Core",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3194,7 +3254,7 @@
     {
      "d": "2027-03-23",
      "obj": "3.4",
-     "plan": "pp. 88–89 · Core",
+     "plan": "pp. 90–91 · Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3215,7 +3275,7 @@
     {
      "d": "2027-03-24",
      "obj": "3.4",
-     "plan": "Work time: Core",
+     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3236,7 +3296,7 @@
     {
      "d": "2027-03-25",
      "obj": "3.4",
-     "plan": "pp. 90–91 · Core",
+     "plan": "Quiz",
      "grade": "",
      "note": "",
      "was": [
@@ -3388,8 +3448,8 @@
     },
     {
      "d": "2027-04-05",
-     "obj": "3.4",
-     "plan": "Work time: Extension (optional)",
+     "obj": "",
+     "plan": "Catch-up / retakes",
      "grade": "",
      "note": "",
      "was": [
@@ -3409,8 +3469,8 @@
     },
     {
      "d": "2027-04-06",
-     "obj": "3.4",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "obj": "4.1",
+     "plan": "pp. 92–93 (what is a function?) · start Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3430,8 +3490,8 @@
     },
     {
      "d": "2027-04-07",
-     "obj": "3.4",
-     "plan": "Quiz",
+     "obj": "4.1",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3452,7 +3512,7 @@
     {
      "d": "2027-04-08",
      "obj": "4.1",
-     "plan": "pp. 92–93 (what is a function?) · start Skill Builder",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3494,7 +3554,7 @@
     {
      "d": "2027-04-12",
      "obj": "4.1",
-     "plan": "Work time: Skill Builder",
+     "plan": "pp. 94–95 (discrete vs. continuous) · start Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3515,7 +3575,7 @@
     {
      "d": "2027-04-13",
      "obj": "4.1",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3536,7 +3596,7 @@
     {
      "d": "2027-04-14",
      "obj": "4.1",
-     "plan": "pp. 94–95 (discrete vs. continuous) · start Core",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3551,13 +3611,17 @@
       [
        "4.1",
        "pp. 94–95 (discrete vs. continuous) + intro activity · start Core"
+      ],
+      [
+       "4.1",
+       "pp. 94–95 (discrete vs. continuous) · start Core"
       ]
      ]
     },
     {
      "d": "2027-04-15",
      "obj": "4.1",
-     "plan": "Work time: Core",
+     "plan": "pp. 96–97 (domain & range) · Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3578,7 +3642,7 @@
     {
      "d": "2027-04-16",
      "obj": "4.1",
-     "plan": "Work time: Core",
+     "plan": "Stations · Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3599,7 +3663,7 @@
     {
      "d": "2027-04-19",
      "obj": "4.1",
-     "plan": "pp. 96–97 (domain & range) · Core",
+     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3620,7 +3684,7 @@
     {
      "d": "2027-04-20",
      "obj": "4.1",
-     "plan": "Work time: Core",
+     "plan": "Quiz",
      "grade": "",
      "note": "",
      "was": [
@@ -3635,13 +3699,17 @@
       [
        "4.1",
        "Activity: 4.1 Jeopardy"
+      ],
+      [
+       "4.1",
+       "Work time: Core"
       ]
      ]
     },
     {
      "d": "2027-04-21",
-     "obj": "4.1",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "obj": "",
+     "plan": "Catch-up / retakes",
      "grade": "",
      "note": "",
      "was": [
@@ -3661,8 +3729,8 @@
     },
     {
      "d": "2027-04-22",
-     "obj": "4.1",
-     "plan": "Quiz",
+     "obj": "4.2",
+     "plan": "pp. 98–99 (Level 1) + Mojo's Function Machine · start Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3683,7 +3751,7 @@
     {
      "d": "2027-04-23",
      "obj": "4.2",
-     "plan": "pp. 98–99 (Level 1) + Mojo's Function Machine · start Skill Builder",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3725,7 +3793,7 @@
     {
      "d": "2027-04-27",
      "obj": "4.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "pp. 100–101 (Level 2) · Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3746,7 +3814,7 @@
     {
      "d": "2027-04-28",
      "obj": "4.2",
-     "plan": "pp. 100–101 (Level 2) · Skill Builder",
+     "plan": "Work time: Skill Builder",
      "grade": "",
      "note": "",
      "was": [
@@ -3767,7 +3835,7 @@
     {
      "d": "2027-04-29",
      "obj": "4.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: start Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3788,7 +3856,7 @@
     {
      "d": "2027-04-30",
      "obj": "4.2",
-     "plan": "Work time: start Core",
+     "plan": "pp. 102–103 (Level 3) · Core",
      "grade": "Vista GP8 progress",
      "note": "",
      "was": [
@@ -3809,7 +3877,7 @@
     {
      "d": "2027-05-03",
      "obj": "4.2",
-     "plan": "pp. 102–103 (Level 3) · Core",
+     "plan": "Work time: Core",
      "grade": "",
      "note": "",
      "was": [
@@ -3830,7 +3898,7 @@
     {
      "d": "2027-05-04",
      "obj": "4.2",
-     "plan": "Work time: Core",
+     "plan": "pp. 104–105 (Level 4) · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3851,7 +3919,7 @@
     {
      "d": "2027-05-05",
      "obj": "4.2",
-     "plan": "pp. 104–105 (Level 4) · Extension (optional)",
+     "plan": "Work time: Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3872,7 +3940,7 @@
     {
      "d": "2027-05-06",
      "obj": "4.2",
-     "plan": "Work time: Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -3887,13 +3955,17 @@
       [
        "4.2",
        "Work time: Extension (optional)"
+      ],
+      [
+       "4.2",
+       "Review for quiz · finish Skill Builder + Core · Extension (optional)"
       ]
      ]
     },
     {
      "d": "2027-05-07",
      "obj": "4.2",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Quiz",
      "grade": "",
      "note": "",
      "was": [
@@ -3913,8 +3985,8 @@
     },
     {
      "d": "2027-05-10",
-     "obj": "4.2",
-     "plan": "Quiz",
+     "obj": "",
+     "plan": "Catch-up / retakes",
      "grade": "",
      "note": "",
      "was": [
@@ -4103,7 +4175,7 @@
     {
      "d": "2027-05-21",
      "obj": "4.3",
-     "plan": "Work time: Extension (optional)",
+     "plan": "Stations · Work time: Extension (optional)",
      "grade": "",
      "note": "",
      "was": [
@@ -4252,6 +4324,6 @@
  ],
  "retakeDays": 10,
  "extDays": 5,
- "version": 7,
- "note": "Named class activities are taken off the plan so you can add your own. Those days are now work time on the current practice."
+ "version": 8,
+ "note": "The 3.1 quiz (Periods 3 and 4) and the 3.4 quiz (Period 1) move to Thu, Mar 25, before break. Periods 3 and 4 get two more days on 3.2. Period 1 gets three catch-up days: Apr 5, Apr 21 and May 10. Station days are added."
 }

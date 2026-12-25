@@ -581,6 +581,10 @@
     if (isIntro(p) && k && D.classes[k]) return introAgenda(r, k);
     var work = pr ? pr.replace(/^start /, 'Start ').replace(/^finish /, 'Finish ') : 'Skill Builder / Core';
     if (/^\s*quiz/i.test(p)) return [[10, 'Bell work', 'Quick warm-up on ' + obj + ' (one problem per level).'], [55, obj + ' quiz', 'Quiz on ' + obj + (sc ? ' (' + sc.name + ')' : '') + '. Extended-time students get the full period.'], [25, 'After the quiz', 'Revise work from earlier objectives, or preview the next notes. Retakes need Fix it on this quiz plus a retake ticket.']];
+    if (/^stations/i.test(head)) {
+      var fin = pr.replace(/^(Work time:\s*|Review for quiz · )/i, '').replace(/^finish /, '');
+      return [[8, 'Bell work', 'Then go over the stations and send groups to their first one.'], [72, 'Stations', '4 stations, 18 minutes each: small group with the teacher (intervention pages); personalized worksheet; finish ' + fin + '; game or task cards.'], [10, 'Wrap-up', 'Students check off finished work.' + (/review for quiz/i.test(pr) ? ' Quiz is next class.' : '')]];
+    }
     if (/^activity:/i.test(head)) return [[10, 'Bell work', ''], [55, head.replace(/^activity:\s*/i, ''), 'Class activity (recorded as Learn; record only unless set to count).'], [20, 'Practice', work], [5, 'Wrap-up', 'Quick reflection or exit check.']];
     if (/^work time/i.test(head)) return [[10, 'Bell work', ''], [15, 'Mini-lesson / reteach', 'Small group at the board on the last notes spread.'], [55, 'Work time', pr.replace(/^Work time:\s*/i, '') || head.replace(/^work time:\s*/i, '')], [10, 'Wrap-up', 'Check-in on progress. Students check off finished work.']];
     if (/^review for quiz|^review/i.test(head)) return [[10, 'Bell work', ''], [40, 'Review', 'Quiz-style practice at levels 1–4' + (sc ? ' for ' + obj + '.' : '.')], [35, 'Finish Learn work', work], [5, 'Wrap-up', 'Quiz is next class.']];
@@ -592,7 +596,7 @@
     var h = String(p || '').split(' · ')[0];
     if (isIntro(h)) return 'intro';
     if (/^\s*quiz/i.test(h)) return 'quiz';
-    if (/^activity:/i.test(h)) return 'act';
+    if (/^(activity:|stations)/i.test(h)) return 'act';
     if (/^work time/i.test(h)) return 'work';
     if (/^review/i.test(h)) return 'review';
     if (/catch-up|retake/i.test(h)) return 'catch';
@@ -717,6 +721,7 @@
       if (/^bell work/.test(wl)) { t = 'Students open bell work on their own device (msgoodwinmath.github.io/go/bellwork) and answer it.' + (/vocab/.test(wl) ? ' Write the vocabulary terms (in the Students column) on the whiteboard.' : ''); s = 'Open bell work on their device and answer it.' + (/vocab/.test(wl) ? ' ' + d : ''); }
       else if (/^vocabulary/.test(wl)) { t = 'Write the terms (in the Students column) on the whiteboard.'; s = d; }
       else if (wl === 'notes') { t = 'Students watch the lesson video on their own device (Links below, also on Canvas) and copy the notes. Walk around and check notebooks.'; s = 'Watch the lesson video for ' + d + ' on their device, pausing to copy each example into their notebook.'; }
+      else if (wl === 'stations') { t = 'Skip the teacher station and the rotation. Students work quietly instead. Hand out paper copies to anyone who wants one.'; s = (d.match(/finish ([^;]*)/) ? 'Finish ' + d.match(/finish ([^;]*)/)[1] + '. ' : '') + 'On MyOpenMath (Canvas) or the paper copy.'; }
       else if (/after the quiz/.test(wl)) { t = 'Students who finish work quietly. No retakes today.'; s = 'Revise work from earlier objectives, or preview the next notes.'; }
       else if (/quiz/.test(wl)) { t = 'Hand out the quizzes I left. Collect every one, and let extended-time students use the full period.'; s = d; }
       else if (/mini-lesson|reteach/.test(wl)) { t = 'Skip this. Students start work time instead.'; s = 'Start work time.'; }
