@@ -31,7 +31,7 @@
     '.ft{margin-top:auto;padding-top:5px;font-size:10.5px;display:flex;justify-content:space-between}.k td,.k th{border:.8px solid #000;padding:5px 8px;font-size:14px;text-align:left;vertical-align:middle}.k{border-collapse:collapse;width:100%;margin-bottom:9px}.k th{font-size:12px}.k .fr{font-size:.82em}.k .gr{width:1.15in;margin:2px 0}.k .nl{width:2.3in;margin:2px 0}.bk{text-decoration:underline;font-weight:600}' +
     '.kg{display:grid;grid-template-columns:repeat(var(--c),1fr);border-top:.8px solid #000;border-left:.8px solid #000;margin-bottom:9px;font-size:14px}.kg>div{border-right:.8px solid #000;border-bottom:.8px solid #000;padding:4px 8px}.kg b.n{font-size:12px;margin-right:5px}.kg .gr{width:1.05in}.kg .kf{display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.35}.kg .kf .gr{flex:0 0 1.06in;margin:2px 0}.kg .tb{font-size:11px;margin:2px 0}.kg .tb th,.kg .tb td{padding:1px 5px;min-width:.26in}.st.tight{gap:5px 12px!important}' +
     '.cv{flex:1;border:2.5px solid #000;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5in}.cv h1{font:700 56px/1.05 "League Spartan",Lexend,sans-serif;margin:0 0 14px}.cv h2{font:700 38px/1.1 "League Spartan",Lexend,sans-serif;margin:0 0 20px}.cv p{font-size:18px;margin:0}.cv ul{list-style:none;padding:0;margin:0;text-align:left;font-size:17px;line-height:1.9}.big{font:700 120px/1 "League Spartan",Lexend,sans-serif}' +
-    '.log{border-collapse:collapse;width:100%;table-layout:fixed}.log th{font-size:11.5px;text-align:left;border:.9px solid #000;padding:4px 6px}.log td{border:.8px solid #000;padding:2px 6px;font-size:12px}.log .c{text-align:center;padding:3px 0;font-size:10.5px}.toc{columns:2;column-gap:.35in;font-size:13px}.toc h3{font-size:14px;margin:0 0 3px;border-bottom:1px solid #000;break-after:avoid}.toc div{break-inside:avoid;margin-bottom:12px}.toc p{margin:0;display:flex;gap:8px;padding:2px 0}.toc p b{flex:0 0 .6in}.lbs{display:grid;grid-template-columns:1fr 1fr;border-top:.8px solid #000;border-left:.8px solid #000}.lbs>div{height:.61in;border-right:.8px solid #000;border-bottom:.8px solid #000;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px;line-height:1.15}.lbs b{font:700 21px "League Spartan",Lexend,sans-serif;white-space:nowrap}.sp{border:1.2px solid #000;display:flex;align-items:center;justify-content:center;font:700 26px "League Spartan",Lexend,sans-serif;height:1.3in;margin-bottom:.25in}[contenteditable]:focus{outline:2px solid #f2c94c}' +
+    '.log{border-collapse:collapse;width:100%;table-layout:fixed}.log th{font-size:11.5px;text-align:left;border:.9px solid #000;padding:4px 6px}.log td{border:.8px solid #000;padding:2px 6px;font-size:12px}.log .c{text-align:center;padding:3px 0;font-size:10.5px}.toc{columns:2;column-gap:.35in;font-size:13px}.toc h3{font-size:14px;margin:0 0 3px;border-bottom:1px solid #000;break-after:avoid}.toc div{break-inside:avoid;margin-bottom:12px}.toc p{margin:0;display:flex;gap:8px;padding:2px 0}.toc p b{flex:0 0 .6in}.lbs{display:grid;grid-template-columns:1fr 1fr;border-top:.8px solid #000;border-left:.8px solid #000}.lbs>div{height:.61in;border-right:.8px solid #000;border-bottom:.8px solid #000;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px;line-height:1.15}.lbs b{font:700 21px "League Spartan",Lexend,sans-serif;white-space:nowrap}.stp{border:1.3px solid #000;border-radius:6px;margin:0 0 9px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.stp.ex{border:3px double #000}.bq{display:flex;align-items:center;gap:16px;padding:3px 12px;border-bottom:1.3px solid #000;min-height:.36in}.bq>b{font-size:13px;white-space:nowrap}.bq .q{font-size:22px;margin:0}.bq .wp{font-size:15px;line-height:1.35;display:block}.bs{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}.br{flex:1 1 auto;display:flex;align-items:stretch;border-bottom:.9px solid #000;min-height:.36in}.br:last-child{border-bottom:0}.br>b{flex:0 0 .4in;display:flex;align-items:center;justify-content:center;font-size:17px;border-right:.9px solid #000}.br>span{flex:0 0 1.75in;display:flex;align-items:center;padding:2px 9px;font-size:13px;font-weight:600;line-height:1.2;border-right:.9px solid #000}.br .mt{flex:1;display:flex;align-items:center;justify-content:center;padding:2px 10px;font-size:22px;min-width:0}.mt{white-space:nowrap}.mt>*{margin:0}.mt .fr,.bq .fr{font-size:.76em;line-height:1.12}.stp .bl{min-width:.75in;height:1.05em}.stp sup .bl{min-width:.3in}.stp .fr .bl{min-width:.5in}.mt>div{text-align:center}.stp .bl.lg{min-width:2.4in}.bg .bl.lg{min-width:1.7in}.stp.lg .mt{font-size:25px}.stp.lg .br>span{font-size:14.5px}.stp.sm .mt{font-size:19px}.stp.sm .br{min-height:.3in}.stp.sm .br>span{font-size:12px;line-height:1.12;padding:1px 9px}.stp.sm .ck{font-size:14.5px;line-height:1.3}.ck{font-size:17px;text-align:center;line-height:1.45}.ck .fr{font-size:.92em}.ck .bl{min-width:.42in!important}.bg{flex:1;display:flex;min-height:0}.bf{flex:0 0 2.15in;border-left:.9px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}.bf .gr{width:1.95in;margin:0}.bf .tb{font-size:11px;margin:0 0 4px}.bf .tb th,.bf .tb td{padding:2px 4px;min-width:.25in}.bf .xm{width:1.6in}.bg .br>span{flex-basis:1.5in}.bn{border-top:.9px solid #000;padding:2px 60px}.sp{border:1.2px solid #000;display:flex;align-items:center;justify-content:center;font:700 26px "League Spartan",Lexend,sans-serif;height:1.3in;margin-bottom:.25in}[contenteditable]:focus{outline:2px solid #f2c94c}' +
     '@page{size:letter;margin:.5in}@page land{size:letter landscape;margin:.5in}@media print{body{background:#fff}.bar{display:none}.pg{margin:0;outline:0}.pg:last-child{break-after:auto;page-break-after:auto}}';
 
   function blanks(h, show) {
@@ -39,14 +39,41 @@
   }
   function qOf(x, L) { return L === 'es' && x.qes ? x.qes : x.q; }
   function aOf(x, L) { return L === 'es' && x.aes ? x.aes : x.a; }
-  function steps(x, L, show) { return '<div class="st' + (x.w.length > 6 ? ' tight' : '') + '">' + x.w.map(function (s) { return '<div>' + blanks(L === 'es' ? s[0].replace('no solution', 'sin solución').replace('infinitely many', 'infinitas').replace(/ and /g, ' y ').replace('width', 'ancho').replace('length', 'largo').replace('GCF', 'MCD').replace(/^rise/, 'subida').replace(/^run/, 'avance').replace(/^LCD/, 'Denominador') : s[0], show) + '</div><small>' + (L === 'es' ? s[2] : s[1]) + '</small>'; }).join('') + '</div>'; }
+  function tr(h, L) { return L === 'es' ? h.replace('Restricted?', '¿Restringida?').replace('no solution', 'sin solución').replace('infinitely many', 'infinitas').replace(/ and /g, ' y ').replace(/ or /g, ' o ').replace('no real solutions', 'sin soluciones reales').replace('width', 'ancho').replace('length', 'largo').replace('GCF', 'MCD').replace(/^rise/, 'subida').replace(/^run/, 'avance').replace(/^LCD/, 'Denominador').replace(', not ', ', no ') : h; }
   function lvl(k, L) { return k.lv ? ' · ' + (/–/.test(k.lv) ? T[L].lvls : T[L].lvl) + ' ' + k.lv : ''; }
   function head(k, L, o, sub) { return '<div class="tt"><h1>' + k.t[L === 'es' ? 1 : 0] + '</h1><p>' + T[L].skill + ' ' + k.id.replace(/-L.*/, '') + lvl(k, L) + (sub ? ' · ' + sub : '') + '</p></div>'; }
   function foot(k, L, o, side) { return '<div class="ft"><span>Algebra 3/4 · ' + k.id + (side ? ' · ' + side : '') + '</span><span>' + T[L].ver + ' ' + o.seed + (o.easy ? '-S' : '') + '</span></div>'; }
   function isGrid(k) { return k.fig && (k.cols === 3 || k.gr); }
-  function box(k, x, L, label, show) {
-    var g = isGrid(k), f = x.fig ? (show && x.afig ? x.afig : x.fig) : '';
-    return '<div class="' + (show ? 'exb' : 'gdb') + '"><b>' + label + '</b>' + (qOf(x, L) ? '<div class="q">' + qOf(x, L) + '</div>' : '') + (g ? '<div class="gfx">' + (x.tb ? '<div>' + (show ? x.tbA : x.tb) + f + '</div>' : f) + steps(x, L, show) + '</div>' : steps(x, L, show) + f) + '</div>';
+
+  /* last row of the big steps on equation pages: plug the answer back in */
+  var CHECKS = /^(E[1-4]|1\.1-L(1[abc]|3a)|1\.4-L[123]|1\.5-L[1-4])$/, IX = /<i>x<\/i>/g;
+  function sideVal(h, v) {
+    var e = h.replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, '(($1)/($2))').replace(/<span class="rt">√<span>(.*?)<\/span><\/span>/g, 'S($1)').replace(IX, '(' + v + ')').replace(/−/g, '-').replace(/ · /g, '*').replace(/\s/g, '').replace(/(\d|\))(?=\(|S)/g, '$1*');
+    return /^[\dS().+*\/-]+$/.test(e) ? Function('S', 'return ' + e.replace(/--/g, '- -'))(Math.sqrt) : NaN;
+  }
+  function checkRow(k, x) {
+    if (!CHECKS.test(k.id)) return null;
+    var v = x.c[0] === 'sol' ? x.c[2] : x.c[1].length === 1 ? x.c[1][0] : null, q = x.q.split(' = ');
+    if (typeof v !== 'number' || q.length !== 2) return null;
+    if (/^1\.5-L[234]$/.test(k.id)) return ['Restricted? {{No}}', 'Check the restriction.', 'Revisa la restricción.'];
+    var l = sideVal(q[0], v), r = sideVal(q[1], v), m = function (z) { return String(z).replace('-', '−'); };
+    if (!(Math.abs(l - r) < 1e-9)) return null;
+    var whole = Math.abs(l - Math.round(l)) < 1e-9;
+    return ['<span class="ck">' + x.q.replace(IX, function (_, at) { return v < 0 || /[\d)]$/.test(x.q.slice(0, at)) ? '({{' + m(v) + '}})' : '{{' + m(v) + '}}'; }) + (whole ? '<br>{{' + m(Math.round(l)) + '}} = {{' + m(Math.round(r)) + '}}' : '') + ' ✓</span>', 'Check your answer.', 'Comprueba tu respuesta.'];
+  }
+  function rowsOf(k, x) { var c = checkRow(k, x); return c ? x.w.concat([c]) : x.w; }
+  function units(k, x) { var n = rowsOf(k, x).length + 1 + (/class="fr"/.test(x.q) ? .4 : 0) + (checkRow(k, x) ? .5 : 0); return isGrid(k) ? Math.max(n, 5) : n + (x.fig && !/class="xm"/.test(x.fig) ? 1 : 0) + (/class="(wp|sy|tb)"/.test(x.q) ? .6 : 0); }
+  /* one worked example and one to fill in, then as many more as fit with big rows */
+  function shown(k, b) {
+    var ex = [b.ex[0]], gd = [b.gd[0]], used = units(k, b.ex[0]) + units(k, b.gd[0]), room = 13.5 - (k.tool || k.ref ? 1.2 : 0) - Math.max(0, k.s[0].length - 3) * .4;
+    [[gd, b.gd[1]], [ex, b.ex[1]], [gd, b.gd[2]], [gd, b.gd[3]]].forEach(function (z) { if (z[1] && used + units(k, z[1]) <= room) { z[0].push(z[1]); used += units(k, z[1]); } });
+    return { ex: ex, gd: gd };
+  }
+  function big(k, x, L, label, show) {
+    var g = isGrid(k), f = x.fig ? (show && x.afig ? x.afig : x.fig) : '', xm = /class="xm"/.test(f);
+    var rows = rowsOf(k, x).map(function (s, i) { return '<div class="br"><b>' + (i + 1) + '</b><span>' + (L === 'es' ? s[2] : s[1]) + '</span><div class="mt"><div>' + blanks(tr(show ? s[0] : s[0].replace(' ✓', ''), L), show).replace(/^<span class="bl"><\/span>$/, '<span class="bl lg"></span>') + '</div></div></div>'; }).join('');
+    return '<div class="stp' + (show ? ' ex' : '') + (rows.split('class="br"').length > 7 ? ' sm' : rows.split('class="br"').length < 6 ? ' lg' : '') + '" style="flex:' + units(k, x) + ' 1 0"><div class="bq"><b>' + label + '</b><div class="q">' + qOf(x, L) + '</div></div>' +
+      (g || xm ? '<div class="bg"><div class="bs">' + rows + '</div><div class="bf">' + (x.tb ? (show ? x.tbA : x.tb) : '') + f + '</div></div>' : '<div class="bs">' + rows + '</div>' + (f ? '<div class="bn">' + f + '</div>' : '')) + '</div>';
   }
   function prob(k, x, L, i) {
     var q = '<div class="pr"><div class="q"><b class="n">' + (i + 1) + '.</b>' + qOf(x, L) + '</div>';
@@ -56,24 +83,24 @@
   }
 
   function sheet(k, o, L) {
-    var b = IV.build(k, o.seed, o.easy), t = T[L], es = L === 'es' ? 1 : 0, wide = k.g === '1.2' || k.fig || k.id === 'D4' || k.slo.length === 0;
+    var b = IV.build(k, o.seed, o.easy), v = shown(k, b), t = T[L], es = L === 'es' ? 1 : 0, wide = k.g === '1.2' || k.fig || k.id === 'D4' || k.slo.length === 0;
     var tool = k.tool === 'nl' ? IV.numline(o.easy ? {} : { lo: -20, hi: 20 }) : k.ref ? '<div class="bx"><b>' + k.refT[es] + '</b><div style="padding:5px 12px;font-size:16px">' + (es && k.refES ? k.refES : k.ref) + '</div></div>' : '';
     var cols = k.cols || 2, ckn = b.ck.length;
     return '<section class="pg">' + head(k, L, o) +
       '<div class="nm">' + t.name + ' <span></span>' + t.per + ' <span class="s"></span>' + t.date + ' <span class="s"></span></div>' +
       '<div class="bx"><b>' + t.steps + '</b><ol>' + k.s[es].map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>' + tool +
-      '<div class="' + (b.ex.length > 1 && !isGrid(k) ? 'two' : 'one') + '" style="margin:3px 0 12px">' + b.ex.map(function (x, i) { return box(k, x, L, t.ex + ' ' + (i + 1), true); }).join('') + '</div>' +
-      '<div class="part">' + t.fill + '</div><div class="' + (b.gd.length > 1 && !isGrid(k) ? 'two' : 'one') + '">' + b.gd.map(function (x, i) { return box(k, x, L, t.ex + ' ' + (b.ex.length + i + 1), false); }).join('') + '</div>' + foot(k, L, o, '') + '</section>' +
+      v.ex.map(function (x, i) { return big(k, x, L, t.ex + ' ' + (i + 1), true); }).join('') +
+      '<div class="part" style="margin-top:2px">' + t.fill + '</div>' + v.gd.map(function (x, i) { return big(k, x, L, t.ex + ' ' + (v.ex.length + i + 1), false); }).join('') + foot(k, L, o, '') + '</section>' +
       '<section class="pg"><div class="part">' + t.prac + '<small>' + k.t[es] + '</small></div><p class="dir">' + k.d[es] + '</p>' + (k.tool === 'nl' ? IV.numline(o.easy ? {} : { lo: -20, hi: 20 }) : '') +
       '<div class="gp" style="--c:' + cols + '">' + b.pr.map(function (x, i) { return prob(k, x, L, i); }).join('') + '</div>' +
       '<div class="ckb" style="height:' + (isGrid(k) ? 2.95 : wide ? 2.1 : 1.9) + 'in"><div class="part">' + t.check + '<small>' + t.score + ': ____ / ' + ckn + '</small></div><div class="gp" style="--c:' + ckn + '">' + b.ck.map(function (x, i) { return prob(k, x, L, i); }).join('') + '</div></div>' + foot(k, L, o, '') + '</section>';
   }
   function key(k, o) {
-    var b = IV.build(k, o.seed, o.easy), c = k.gr ? 2 : isGrid(k) ? 3 : k.fig ? 2 : 4; if (k.id === 'D4' || k.id === 'F4' || /^(1.1-L4[cd]|3.1-L[34]|3.3|2.3-L4|1.4|2.2)/.test(k.id)) c = 2; else if ((k.slo.length === 0 && !k.fig)) c = 3;
+    var b = IV.build(k, o.seed, o.easy), v = shown(k, b), c = k.gr ? 2 : isGrid(k) ? 3 : k.fig ? 2 : 4; if (k.id === 'D4' || k.id === 'F4' || /^(1.1-L4[cd]|3.1-L[34]|3.3|2.3-L4|1.4|2.2)/.test(k.id)) c = 2; else if ((k.slo.length === 0 && !k.fig)) c = 3;
     var ans = function (l) { return '<div class="kg" style="--c:' + c + '">' + l.map(function (x, i) { return '<div><b class="n">' + (i + 1) + '.</b>' + (x.fl && x.afig ? '<div class="kf">' + x.afig + '<div>' + x.a + '</div></div>' : x.tb ? '<div class="kf">' + x.afig + x.a + '</div>' : x.a + (x.afig || '')) + '</div>'; }).join('') + '</div>'; };
     return '<section class="pg">' + head(k, 'en', o, 'Tutor page and answer key') + '<div style="height:10px"></div>' +
       '<div class="two"><div class="bx"><b>Ask</b><ul>' + k.ask.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div><div class="bx"><b>Watch for</b><ul>' + k.watch.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div>' +
-      '<div class="part">Fill In the Steps</div><div class="' + (b.gd.length > 1 ? 'two' : 'one') + '" style="margin-bottom:9px">' + b.gd.map(function (x, i) { return '<div class="gdb"><b>Example ' + (b.ex.length + i + 1) + '</b><div class="q">' + x.q + '</div>' + '<div class="st key">' + x.w.map(function (s) { return '<div>' + blanks(s[0], 'key') + '</div><small>' + s[1] + '</small>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
+      '<div class="part">Fill In the Steps</div><div class="' + (v.gd.length > 1 ? 'two' : 'one') + '" style="margin-bottom:9px">' + v.gd.map(function (x, i) { return '<div class="gdb"><b>Example ' + (v.ex.length + i + 1) + '</b><div class="q">' + x.q + '</div>' + '<div class="st key">' + rowsOf(k, x).map(function (s) { return '<div>' + blanks(s[0], 'key') + '</div><small>' + s[1] + '</small>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
       '<div class="part">Practice</div>' + ans(b.pr) + '<div class="part">Check</div>' + ans(b.ck) +
       '<p class="dir">' + (b.ck.length > 2 ? (b.ck.length - 1) + ' or more correct: move on. ' : 'Both correct: move on. ') + 'Fewer: print a new version and try again another day.</p>' + foot(k, 'en', o, 'Key') + '</section>';
   }
