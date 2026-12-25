@@ -1657,16 +1657,53 @@ function docStudents(){const g=groupOf(curP);
   if(docWho==="belowC")return STU.filter(s=>{const v=gradeFor(s.pid,g).now;return v!==null&&v<1.75;});
   if(docWho==="tutor")return STU.filter(s=>tutOpen(s.pid).length);
   return STU;}
-function renderDocs(){const g=groupOf(curP),modes=[["slips","Fix-it slips"],["hw","Homework slips"],["reports","Progress reports"],["tutor","Tutoring"],["family","Family messages"]];
-  const who=docMode==="slips"?[["notyet","Revise: not yet"],["learn","Learn not done"],["all","Everyone"]]:docMode==="tutor"||docMode==="hw"?[]:[["belowC","Below a C"],["tutor","Flagged for tutoring"],["all","Everyone"],["one","One student"]];
+/* personalized worksheets: problems come from the Teacher hub's Interventions files; scores never leave this page */
+const WSB="https://msgoodwinmath.github.io/teacher/";let wsLoad=null,wsSeed="",wsKs={},wsOff={},wsDoc="",wsP=null;
+let wsSet={n:8,pre:["",""],stu:{}};try{Object.assign(wsSet,JSON.parse(ls.get("ws")||"{}"));}catch(_){}
+const wsSave=()=>ls.set("ws",JSON.stringify(wsSet));
+const wsNew=()=>{const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";wsSeed=Array.from({length:4},()=>a[Math.floor(Math.random()*a.length)]).join("");};
+function loadWS(){if(!wsLoad){wsLoad=["interventions-skills.js?v=3","interventions.js?v=6","personal.js?v=1"].reduce((p,f)=>p.then(()=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=WSB+f;s.onload=res;s.onerror=()=>rej(new Error("Couldn't load the problems."));document.head.appendChild(s);})),Promise.resolve());wsLoad.catch(()=>{wsLoad=null;});}return wsLoad;}
+function wsScore(k,pid){const v=[calc(k,recT(k,pid)).best];D.recovery.forEach(r=>{if(r.pid===pid&&r.obj===k&&r.score!==""&&r.score!=null)v.push(+r.score);});const x=v.filter(z=>z!=null&&!isNaN(z));return x.length?Math.max(...x):null;}
+function wsList(){const ks=wsKs[curP];return STU.filter(s=>!wsOff[s.pid]).map(s=>({id:String(s.pid),name:stuName(s.pid),period:s.period,easy:!!(wsSet.stu[s.pid]||{}).e,lang:(wsSet.stu[s.pid]||{}).l||"en",scores:Object.fromEntries(ks.map(k=>[k,wsScore(k,s.pid)]))}));}
+function renderWork(b){
+  if(!window.WS){b.innerHTML=`<p class="k">Loading…</p>`;loadWS().then(()=>{if(docMode==="work"&&view==="docs")renderDocs();}).catch(e=>{b.innerHTML=`<p class="empty">${esc(errMsg(e))} Check your connection, then click Worksheets again.</p>`;});return;}
+  if(!wsSeed)wsNew();if(wsP!==curP){wsP=curP;wsDoc="";}
+  const all=WS.objs();if(!wsKs[curP]){const sc=all.filter(k=>STU.some(s=>wsScore(k,s.pid)!==null)),c=currentObj(groupOf(curP));wsKs[curP]=sc.length?sc:[all.includes(c)?c:all[0]];}
+  const ks=wsKs[curP],on=STU.filter(s=>!wsOff[s.pid]).length,preOpt=v=>`<option value="">None</option>`+WS.pre().map(k=>`<option value="${k.id}" ${k.id===v?"selected":""}>${k.id} ${esc(k.t[0])}</option>`).join("");
+  b.innerHTML=`<section class="scard"><h3>Personalized worksheets</h3><p class="k">Most problems are one level above each student's quiz score. The rest are review they should already know. No scores or levels print on the page.</p>
+   <div class="pick" style="margin-bottom:12px"><span>Objectives</span>${all.map(k=>`<button class="chip" data-wk="${k}" aria-pressed="${ks.includes(k)}" title="${esc(nameOf(k))}">${k}</button>`).join("")}</div>
+   <div class="addst" style="align-items:flex-end"><label class="fld">Length<select class="rsel" data-wn>${[[4,"1 side, 4 problems"],[8,"Front and back, 8 problems"],[12,"Front and back, 12 problems"]].map(([n,t])=>`<option value="${n}" ${wsSet.n===n?"selected":""}>${t}</option>`).join("")}</select></label>
+   ${[0,1].map(i=>`<label class="fld">Add a prerequisite<select class="rsel" data-wpre="${i}" style="max-width:230px">${preOpt(wsSet.pre[i])}</select></label>`).join("")}</div>
+   <div class="pick" style="margin:16px 0 0"><button class="go" id="wsMake" ${on&&ks.length?"":"disabled"}>Make ${on} worksheet${on===1?"":"s"}</button><button class="chip" id="wsNewB">New numbers</button><span>Version ${wsSeed}</span></div></section>
+   <section class="scard" id="wsOut" ${wsDoc?"":"hidden"}><div class="rech"><h3>Ready to print</h3><div class="pick" style="margin:0"><button class="go" id="wsPrint">Print worksheets</button><button class="chip" id="wsKey">Print answer key</button></div></div><p class="k">${wsSet.n===4?"Print one-sided.":"Print on both sides, flip on the long edge."} Scroll to look through them.</p><iframe id="wsF" title="Worksheet preview" style="width:100%;height:780px;border:2px solid var(--line);border-radius:12px;background:#e9ecf2"></iframe><iframe id="wsK" title="Answer key" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;border:0;opacity:0"></iframe></section>
+   <section class="scard"><h3>Students · ${on} of ${STU.length}</h3><p class="k">Simpler numbers and Spanish are remembered on this computer.</p>
+   <div style="overflow-x:auto"><table class="rost"><thead><tr><th><input type="checkbox" id="wsAll" aria-label="Include everyone" ${on===STU.length?"checked":""}></th><th>Student</th><th>Working on</th><th>Simpler numbers</th><th>Language</th></tr></thead><tbody>${STU.map(s=>{const p=wsSet.stu[s.pid]||{},nm=esc(stuName(s.pid));return`<tr><td><input type="checkbox" data-won="${s.pid}" aria-label="Include ${nm}" ${wsOff[s.pid]?"":"checked"}></td><td><b>${nm}</b></td><td>${ks.map(k=>{const v=wsScore(k,s.pid);return`<span style="white-space:nowrap;margin-right:12px"><b>${k}</b> ${v===null?"no score yet, Level 1":v>=4?"Level 4 (has a 4)":"Level "+WS.next(v)}</span>`;}).join(" ")}</td><td><input type="checkbox" data-we="${s.pid}" aria-label="Simpler numbers for ${nm}" ${p.e?"checked":""}></td><td><select class="rsel" data-wl="${s.pid}" aria-label="Language for ${nm}"><option value="en">English</option><option value="es" ${p.l==="es"?"selected":""}>Spanish</option></select></td></tr>`;}).join("")}</tbody></table></div></section>`;
+  if(wsDoc)$("wsF").srcdoc=wsDoc;
+}
+function wsPrintIn(f,html){f.onload=()=>{f.onload=null;const go=()=>setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();},150),fo=f.contentDocument.fonts;fo&&fo.ready?fo.ready.then(go):go();};f.srcdoc=html;}
+$("vDocs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||docMode!=="work"||!window.WS)return;
+  const o=only=>({objs:wsKs[curP],n:wsSet.n,pre:wsSet.pre.filter(Boolean),seed:wsSeed,only});
+  if(b.dataset.wk){const a=wsKs[curP],i=a.indexOf(b.dataset.wk);i<0?a.push(b.dataset.wk):a.splice(i,1);a.sort(cmpK);wsDoc="";renderDocs();}
+  else if(b.id==="wsNewB"){wsNew();wsDoc="";renderDocs();}
+  else if(b.id==="wsMake"){wsDoc=WS.make(wsList(),o("sheets"));renderDocs();$("wsOut").scrollIntoView({block:"start"});}
+  else if(b.id==="wsPrint"){const w=$("wsF").contentWindow;w.focus();w.print();}
+  else if(b.id==="wsKey")wsPrintIn($("wsK"),WS.make(wsList(),o("key")));});
+$("vDocs").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(docMode!=="work"||!window.WS)return;
+  if(d.wn!==undefined){wsSet.n=+t.value;}else if(d.wpre!==undefined){wsSet.pre[+d.wpre]=t.value;}
+  else if(d.won){wsOff[d.won]=!t.checked;}else if(t.id==="wsAll"){STU.forEach(s=>{wsOff[s.pid]=!t.checked;});}
+  else if(d.we){(wsSet.stu[d.we]=wsSet.stu[d.we]||{}).e=t.checked;}else if(d.wl){(wsSet.stu[d.wl]=wsSet.stu[d.wl]||{}).l=t.value;}else return;
+  wsSave();wsDoc="";const y=window.scrollY;renderDocs();window.scrollTo(0,y);});
+function renderDocs(){const g=groupOf(curP),modes=[["slips","Fix-it slips"],["hw","Homework slips"],["reports","Progress reports"],["tutor","Tutoring"],["family","Family messages"],["work","Worksheets"]];
+  const who=docMode==="slips"?[["notyet","Revise: not yet"],["learn","Learn not done"],["all","Everyone"]]:docMode==="tutor"||docMode==="hw"||docMode==="work"?[]:[["belowC","Below a C"],["tutor","Flagged for tutoring"],["all","Everyone"],["one","One student"]];
   if(who.length&&!who.some(w=>w[0]===docWho))docWho=who[0][0];
   const ks=visObjs(objWithItems(),g);if(!obj||!ks.includes(obj))obj=currentObj(g)||ks[ks.length-1]||null;
-  $("docBar").innerHTML=`<div class="pick">${modes.map(([v,l])=>`<button class="chip" data-dm="${v}" aria-pressed="${docMode===v}">${l}</button>`).join("")}</div>
-   <div class="pick">${docMode==="slips"?`<span>Objective</span><select class="rsel" id="docObj">${ks.map(k=>`<option value="${k}" ${k===obj?"selected":""}>${k} ${esc(nameOf(k))}</option>`).join("")}</select>`:""}
+  $("docBar").style.marginBottom=docMode==="work"?"0":"";$("docBar").innerHTML=`<div class="pick">${modes.map(([v,l])=>`<button class="chip" data-dm="${v}" aria-pressed="${docMode===v}">${l}</button>`).join("")}</div>
+   <div class="pick" ${docMode==="work"?'style="display:none"':""}>${docMode==="slips"?`<span>Objective</span><select class="rsel" id="docObj">${ks.map(k=>`<option value="${k}" ${k===obj?"selected":""}>${k} ${esc(nameOf(k))}</option>`).join("")}</select>`:""}
    ${who.length?`<span>Who</span>${who.map(([v,l])=>`<button class="chip" data-dw="${v}" aria-pressed="${docWho===v}">${l}</button>`).join("")}`:""}
    ${docWho==="one"&&docMode!=="slips"&&docMode!=="tutor"?`<select class="rsel" id="docOne"><option value="">Pick a student…</option>${STU.map(s=>`<option value="${s.pid}" ${s.pid===docOne?"selected":""}>${esc(stuName(s.pid))}</option>`).join("")}</select>`:""}
-   ${docMode!=="family"?`<button class="go" id="docPrint">Print</button>`:""}</div>`;
+   ${docMode!=="family"&&docMode!=="work"?`<button class="go" id="docPrint">Print</button>`:""}</div>`;
   const b=$("docBody");
+  if(docMode==="work"){renderWork(b);return;}
   if(docMode==="slips"){if(!obj){b.innerHTML=`<p class="k">No objectives yet.</p>`;return;}
     const list=STU.filter(s=>{const t=recT(obj,s.pid),c=calc(obj,t);return docWho==="all"||(docWho==="notyet"?t.R==="R":!c.done);});
     b.innerHTML=`<p class="k noprint">${list.length} slip${list.length===1?"":"s"} for ${obj}, four to a page. ${docWho==="notyet"?"Students marked Not yet on Revise.":docWho==="learn"?"Students with Learn work not recorded.":""}</p>`+(list.length?`<div class="docs slips">${list.map(s=>slipFor(s.pid,obj,g)).join("")}</div>`:`<p class="empty noprint">No one to print for.</p>`);return;}
@@ -1764,6 +1801,8 @@ function render(){document.body.classList.toggle("tpal",isT);if(isT)renderPerBar
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(view==="print"?"teacher":view)));
   ({over:renderOver,student:renderStudent,teacher:renderTeacher,stats:renderStats,refl:renderRefl,pace:renderPace,setup:renderSetup,roster:renderRoster,recovery:renderRecovery,docs:renderDocs,board:renderBoard,print:renderPrint})[view]();}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;if(view==="student")who=STU.find(s=>s.pid===who)?who:(STU[0]&&STU[0].pid);render();}});
+/* links from the Teacher hub can open a tab: …/exec?tab=worksheets */
+if(isT&&!boardOnly){try{google.script.url.getLocation(l=>{if(l&&l.parameter&&l.parameter.tab==="worksheets"){view="docs";docMode="work";render();}});}catch(_){}}
 render();
 }
 }

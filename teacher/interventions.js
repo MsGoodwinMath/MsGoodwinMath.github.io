@@ -188,6 +188,7 @@
       '<button class="btn" id="ivnew">New version</button><span class="muted">Version <b id="ivseed"></b></span></div>' +
       '<label class="chk"><input type="checkbox" id="ivkey" checked>Include tutor pages with answer keys</label>' +
       '<div class="actions" style="margin-top:6px"><button class="btn primary" id="ivprint">Print skill pages</button><button class="btn" id="ivquick">Print Quick Check</button><button class="btn small" id="ivall">Check all</button><button class="btn small" id="ivnone">Clear</button></div><div id="ivmsg" role="status"></div></section>' +
+      '<section class="card"><h2>Personalized worksheets</h2><p class="muted">Prints a different sheet for every student, based on their quiz scores. Opens in your tracker, where the scores are.</p><div class="actions"><a class="btn primary" id="ivws" href="/go/tracker/" target="_blank" rel="noopener">Open the worksheet maker</a></div></section>' +
       '<section class="card"><div class="gs">' + IV.groups.map(function (g) {
         return '<div><label class="gh"><input type="checkbox" data-g="' + g.id + '">' + (g.slo ? '' : g.id + '. ') + g.t[0].replace(/&/g, '&amp;') + '</label>' + IV.skills.filter(function (k) { return k.g === g.id; }).map(function (k) {
           return '<div class="sk" data-row="' + k.id + '"><input type="checkbox" data-k="' + k.id + '" aria-label="' + esc(k.t[0]) + '"><button data-v="' + k.id + '"><b>' + (k.lv ? 'L' + k.lv : k.id) + '</b> ' + k.t[0].replace(/&/g, '&amp;') + '</button></div>'; }).join('') + '</div>'; }).join('') + '</div></section>' +
@@ -224,8 +225,9 @@
       }
       else if (b.id === 'ivbind') { var bs = all('[data-b]').filter(function (c) { return c.checked; }); if (!bs.length) return msg('#ivbmsg', 'Check at least one page first.'); openDoc('Binder pages', bs.map(function (c) { return BINDER[c.dataset.b][1](); }).join('')); }
     };
+    fetch('/go/links.json').then(function (r) { return r.json(); }).then(function (d) { var u = (d.tracker || d.checklist || {}).url; if (u && q('#ivws')) q('#ivws').href = u + '?tab=worksheets'; }).catch(function () {});
     window.addEventListener('resize', fit); sync(); preview();
     return { destroy: function () { window.removeEventListener('resize', fit); el.onchange = el.onclick = null; } };
   };
-  window.IVT = { sheet: sheet, key: key, quick: quick, quickKey: quickKey, BINDER: BINDER, doc: doc };
+  window.IVT = { prob: prob, sheet: sheet, key: key, quick: quick, quickKey: quickKey, BINDER: BINDER, doc: doc };
 })();
