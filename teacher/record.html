@@ -89,8 +89,10 @@
   .modal input { width: 100%; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; }
   @media (max-width: 900px) { .main { grid-template-columns: 1fr; } .list { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); } .desk { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
+<body class="mg">
 <div id="app"><main class="pick"><p class="muted">Loading…</p></main></div>
 <script src="/vendor/firebase-app-compat.js"></script>
 <script src="/vendor/firebase-auth-compat.js"></script>
@@ -171,17 +173,17 @@
     });
   }
   function showPicker(missing) {
-    var html = '<main class="pick"><a href="./">← Teacher hub</a><h1>Record a lesson</h1>' +
-      '<p class="muted">Pick a lesson, then record each caption in your own voice. When you save, the lesson on the site plays your recordings.</p>' +
+    var html = '<main class="pick"><header class="mgbar"><a href="./">← Teacher hub</a><h1>Record a lesson</h1>' +
+      '<p class="muted">Pick a lesson, then record each caption in your own voice. When you save, the lesson on the site plays your recordings.</p></header>' +
       (missing ? '<div class="msg err">There\'s no lesson called “' + esc(missing) + '”.</div>' : '') +
-      '<div class="card"><b>New lesson file from Claude?</b><p class="muted" style="margin:2px 0 10px">Open the .html file. You can record it, then add it to the site from here.</p>' +
+      '<div class="folder tabbed" data-tab="Lessons"><div class="card"><b>New lesson file from Claude?</b><p class="muted" style="margin:2px 0 10px">Open the .html file. You can record it, then add it to the site from here.</p>' +
       '<input type="file" id="file" accept=".html,.htm,text/html" hidden><div class="drop" id="drop" tabindex="0" role="button"><b style="color:var(--accent)">Choose a lesson file</b> or drop it here</div><div id="ferr"></div></div>';
     var grp = null;
     LIST.forEach(function (l) {
       if (l.group !== grp) { if (grp !== null) html += '</ul>'; grp = l.group; html += '<h3>' + esc(grp) + '</h3><ul>'; }
       html += '<li><a href="?lesson=' + encodeURIComponent(l.slug) + '"><span class="pg">' + (l.pages ? 'p. ' + esc(l.pages) : '') + '</span><span>' + esc(l.title) + (l.hidden ? ' <span class="muted">(hidden)</span>' : '') + '</span></a></li>';
     });
-    app.innerHTML = html + (grp !== null ? '</ul>' : '') + '</main>';
+    app.innerHTML = html + (grp !== null ? '</ul>' : '') + '</div></main>';
     var input = $('#file'), zone = $('#drop');
     zone.onclick = function () { input.click(); };
     zone.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
@@ -695,6 +697,6 @@
   }
 })();
 </script>
-<script src="/teacher-bar.js?v=4"></script>
+<script src="/teacher-bar.js?v=5"></script>
 </body>
 </html>

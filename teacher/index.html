@@ -70,10 +70,12 @@
   .note { font-size: 13px; color: var(--muted); }
   @media (max-width: 720px) { td.acts { white-space: normal; text-align: left; } .hide-sm { display: none; } }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
+<body class="mg">
 <main id="main">
-  <div class="top">
+  <div class="top mgbar">
     <div><span class="eyebrow">Algebra 3/4</span><h1>Teacher hub</h1>
       <p class="muted" style="margin:0">Add or replace lesson videos and notebook pages, keep your pacing guide, and print intervention pages. Lesson and notebook changes show up for students right away, no deploy needed.</p></div>
     <div class="who" id="who"></div>
@@ -295,7 +297,7 @@
       '<button role="tab" data-tab="pages" aria-selected="' + (S.tab === 'pages') + '">Notebook pages</button>' +
       '<button role="tab" data-tab="pacing" aria-selected="' + (S.tab === 'pacing') + '">Pacing</button>' +
       '<button role="tab" data-tab="interventions" aria-selected="' + (S.tab === 'interventions') + '">Interventions</button></div>' +
-      '<div id="panel"></div>';
+      '<div id="panel" class="folder"></div>';
     view.querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { S.tab = b.dataset.tab; try { sessionStorage.setItem('hub-tab', S.tab); } catch (e) {} render(); };
     });
@@ -647,6 +649,6 @@
 <script src="/teacher/pacing.js?v=16"></script>
 <script src="/teacher/interventions-skills.js?v=3"></script>
 <script src="/teacher/interventions.js?v=6"></script>
-<script src="/teacher-bar.js?v=4"></script>
+<script src="/teacher-bar.js?v=5"></script>
 </body>
 </html>

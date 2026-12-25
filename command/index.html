@@ -59,20 +59,15 @@
   }
   .toast.on { opacity: 1; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
-<header class="sky">
-  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-  <div class="hero">
-    <div class="mojo" id="mojo"></div>
-    <div class="hero-text">
+<body class="mg command">
+<header class="mgbar">
+  <div>
+    <div>
       <h1 id="hello">Hi, Ms. Goodwin</h1>
       <p id="today"></p>
-      <label class="home-toggle" title="Only changes this device. Students never see this page.">
-        <input type="checkbox" id="homeToggle">
-        <span class="sw" aria-hidden="true"></span>
-        <span>Open this when I go to my site on this device</span>
-      </label>
     </div>
   </div>
   <div class="search" role="search">
@@ -81,19 +76,21 @@
     <kbd aria-hidden="true">/</kbd>
   </div>
 </header>
-<div class="grass" aria-hidden="true"></div>
 
 <main id="main"></main>
 
-<footer>Only your devices open this page automatically. Students and families use <a href="/start/">/start/</a>.</footer>
+<footer><label class="home-toggle" title="Only changes this device. Students never see this page.">
+        <input type="checkbox" id="homeToggle">
+        <span class="sw" aria-hidden="true"></span>
+        <span>Open this when I go to my site on this device</span>
+      </label><br>Only your devices open this page automatically. Students and families use <a href="/start/">/start/</a>.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/pixel/icons.js?v=1"></script>
 <script src="/pixel/illus.js?v=1"></script>
 <script>
 (function () {
   'use strict';
-  var PX = window.PixelIcons, IL = window.Illus;
+  var IL = window.Illus;
 
   /* ---- Your shortcuts. Add a line to any group to add a tile. ----
      icon names: notebook clapper checklist scroll target bell note chat house calendar mic link
@@ -146,7 +143,6 @@
   function isExt(h) { return /^https?:/i.test(h); }
 
   /* Header */
-  document.getElementById('mojo').innerHTML = PX.svg('mojo');
   document.getElementById('searchIc').innerHTML = IL.svg('star');
   var now = new Date(), hr = now.getHours();
   document.getElementById('hello').textContent =

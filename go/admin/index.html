@@ -91,11 +91,15 @@
     th.dest { display: none; }
   }
 </style>
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
-<main>
-  <h1>Short Links</h1>
-  <p class="sub">Make a redirect link on your site.</p>
+<body class="mg">
+<main id="main">
+<header class="mgbar">
+  <h1>Short links</h1>
+  <p>Make a redirect link on your site.</p>
+</header>
+<div class="folder tabbed mint" data-tab="Links"><div class="linkcols"><div>
 
   <section class="card">
     <details id="settings">
@@ -139,6 +143,7 @@
     </div>
   </section>
 
+  </div>
   <section class="card">
     <div class="listhead">
       <h2 style="margin:0">Your links</h2>
@@ -146,6 +151,7 @@
     </div>
     <div id="list"><p class="empty">Loading…</p></div>
   </section>
+</div></div>
 </main>
 
 <script>
@@ -493,6 +499,6 @@
   refresh();
 })();
 </script>
-<script src="/teacher-bar.js?v=4"></script>
+<script src="/teacher-bar.js?v=5"></script>
 </body>
 </html>

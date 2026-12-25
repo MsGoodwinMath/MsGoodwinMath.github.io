@@ -28,10 +28,11 @@
   .checklist .ok .dot{background:var(--mint-d);color:#fff}
   .checklist .no .dot{background:#fff;border:2px solid #b9b2d8;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
+<body class="mg">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero">
+<header class="hero mgbar">
   <div class="wrap wide">
     <a class="back" href="/resources/">← Teacher resources</a>
     <h1>Write Your Own Prompt</h1>
@@ -41,7 +42,7 @@
 </header>
 
 <main id="main" class="wrap wide">
-<div class="layout">
+<div class="folder tabbed" data-tab="Your prompt, step by step"><div class="layout" style="padding:0">
 <div>
   <div class="row" style="margin:0 0 16px">
     <button class="btn btn-soft btn-sm" id="loadExample" type="button">Fill in an example</button>
@@ -182,6 +183,7 @@
     </ul>
   </div>
 </aside>
+</div>
 </div>
 </main>
 <footer><div class="wrap wide">Questions or ideas? Ask Ms. Goodwin. · <a href="/resources/">More teacher resources</a></div></footer>

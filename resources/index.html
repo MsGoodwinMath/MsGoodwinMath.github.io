@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/resources/builder.css?v=2">
+<link rel="stylesheet" href="/teacher-theme.css?v=1">
 </head>
-<body>
+<body class="mg">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero">
+<header class="hero mgbar">
   <div class="wrap">
     <h1>Teacher Resources</h1>
     <p>Free tools for building your own math activities and Canvas pages with AI. You describe what you want, the tool writes a strong prompt, and the AI writes the code. You don't need to know how to code.</p>
@@ -21,7 +22,7 @@
 </header>
 
 <main id="main" class="wrap" style="padding:28px 20px 60px">
-  <div class="hub">
+  <div class="folder tabbed" data-tab="Tools"><div class="hub">
     <a class="tool" href="/activity-builder/">
       <span class="art t-lav" aria-hidden="true"><span class="ill-main" data-ill="star"></span><span class="ill-side" data-ill="calc"></span><span class="badge b1">1</span></span>
       <h2>Activity Prompt Builder</h2>
@@ -48,7 +49,8 @@
     </a>
   </div>
 
-  <div class="card" id="which-ai" style="margin-top:26px">
+  </div>
+  <div class="folder tabbed lav" data-tab="Choosing an AI"><div class="card" id="which-ai">
     <h2>Which AI should I use?</h2>
     <p><b>I recommend <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (claude.ai) (opens in a new tab).</b> In my experience it follows long, detailed prompts like these most closely, writes complete code files, and can show you a preview of an HTML page right in the chat. The prompts also work in ChatGPT and Gemini. If your district provides one of those, use it.</p>
     <h3 style="margin-top:18px">Know the limits first</h3>
@@ -72,6 +74,7 @@
       <li>Ask for changes in the same chat, and ask for complete files back, not pieces.</li>
     </ol>
   </div>
+</div>
 </main>
 <footer><div class="wrap">Questions or ideas? Ask Ms. Goodwin.</div></footer>
 <script src="/pixel/illus.js?v=1"></script>

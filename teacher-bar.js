@@ -77,29 +77,29 @@
     PAGES.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
 
     var html = '<style>' +
-      '.tb-root{font:15px/1.4 "Lexend",system-ui,sans-serif;color:#1d2433}' +
-      '.tb-btn{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:1px solid #c9d2e3;background:#fff;color:#1d2433;border-radius:999px;padding:8px 14px 8px 11px;font:600 14px "Lexend",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px #1d243322;opacity:.6;transition:opacity .15s}' +
+      '.tb-root{font:15px/1.4 Quicksand,"Lexend",system-ui,sans-serif;color:#1d1730}' +
+      '.tb-btn{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:1px solid #bfb2db;background:#fff;color:#1d1730;border-radius:999px;padding:8px 14px 8px 11px;font:600 14px Quicksand,"Lexend",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px #1d173022;opacity:.6;transition:opacity .15s}' +
       '.tb-btn:hover,.tb-btn:focus-visible{opacity:1}' +
       /* Lesson player: its controls fill the bottom bar, so the button becomes a small tab on the left edge. */
       '.tb-side .tb-btn{left:0;bottom:auto;top:50%;transform:translateY(-50%);border-left:0;border-radius:0 12px 12px 0;padding:10px 7px 10px 5px}' +
       '.tb-side .tb-lab{display:none}' +
       '.tb-btn svg{width:18px;height:18px}' +
-      '.tb-shade{position:fixed;inset:0;z-index:2147483001;background:#1d243333;opacity:0;pointer-events:none;transition:opacity .2s}' +
-      '.tb-panel{position:fixed;top:0;left:0;bottom:0;z-index:2147483002;width:300px;max-width:88vw;background:#f7f8fb;border-right:1px solid #d9dee8;box-shadow:8px 0 30px #1d243322;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;color-scheme:light}' +
+      '.tb-shade{position:fixed;inset:0;z-index:2147483001;background:#1d173055;opacity:0;pointer-events:none;transition:opacity .2s}' +
+      '.tb-panel{position:fixed;top:0;left:0;bottom:0;z-index:2147483002;width:300px;max-width:88vw;background:#fbf9fe;border-right:1px solid #d5cbe7;box-shadow:8px 0 30px #1d173022;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;color-scheme:light}' +
       '.tb-panel[hidden]{display:none}.tb-open .tb-panel{transform:none}.tb-open .tb-shade{opacity:1;pointer-events:auto}' +
       '.tb-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px}' +
-      '.tb-head b{font:700 22px "League Spartan","Lexend",sans-serif}' +
-      '.tb-x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#556073;padding:4px 8px;border-radius:8px}' +
+      '.tb-head b{font:700 22px "League Spartan",Quicksand,sans-serif}' +
+      '.tb-x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#4b4364;padding:4px 8px;border-radius:8px}' +
       '.tb-body{overflow:auto;padding:0 10px 18px;flex:1}' +
-      '.tb-g{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#556073;margin:16px 10px 6px}' +
-      '.tb-a{display:block;text-decoration:none;color:#1d2433;padding:9px 12px;border-radius:10px;margin:2px 0}' +
-      '.tb-a:hover{background:#e8eefb}' +
-      '.tb-a.tb-here{background:#2f5d9e;color:#fff}.tb-a.tb-here small{color:#dbe6f7}' +
+      '.tb-g{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4b4364;margin:16px 10px 6px}' +
+      '.tb-a{display:block;text-decoration:none;color:#1d1730;padding:9px 12px;border-radius:10px;margin:2px 0}' +
+      '.tb-a:hover{background:#e6defa}' +
+      '.tb-a.tb-here{background:#2d2142;color:#fff}.tb-a.tb-here small{color:#d6cce9}' +
       '.tb-a span{display:block;font-weight:600}' +
-      '.tb-a small{display:block;color:#556073;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-      '.tb-foot{padding:10px 18px 16px;font-size:12px;color:#556073;border-top:1px solid #d9dee8}' +
-      '.tb-root button:focus-visible,.tb-a:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}' +
-      '.tb-pin{border:1px solid #c9d2e3;background:#fff;font:600 12px "Lexend",system-ui,sans-serif;cursor:pointer;color:#556073;padding:4px 10px;border-radius:8px;margin-left:auto;margin-right:6px}' +
+      '.tb-a small{display:block;color:#4b4364;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.tb-foot{padding:10px 18px 16px;font-size:12px;color:#4b4364;border-top:1px solid #d5cbe7}' +
+      '.tb-root button:focus-visible,.tb-a:focus-visible{outline:3px solid #d6559a;outline-offset:2px}' +
+      '.tb-pin{border:1px solid #bfb2db;background:#fff;font:600 12px Quicksand,"Lexend",system-ui,sans-serif;cursor:pointer;color:#4b4364;padding:4px 10px;border-radius:8px;margin-left:auto;margin-right:6px}' +
       '@media (min-width:1000px){' +
         'html.tb-docked body{padding-left:280px}' +
         '.tb-dock .tb-panel{width:280px;transform:none;box-shadow:none;transition:none}' +

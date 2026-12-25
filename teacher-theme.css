@@ -1,0 +1,141 @@
+/* Shared look for Ms. Goodwin's teacher pages: the tracker's plum bar and lavender, with folder sections.
+   Used by /command/, /teacher/, /go/admin/ and the teacher resource pages. Add class="mg" to <body> to use it.
+   Screen only, so printed pages stay black and white. Student pages and the notebook don't load this file. */
+@media screen {
+html:has(body.mg) { background: #f4f1f9; }
+body.mg {
+  --bg:#f4f1f9; --card:#fff; --paper:#fff; --ink:#1d1730; --muted:#4b4364; --line:#d5cbe7; --soft:#f7f3fc;
+  --accent:#24508f; --accent-ink:#fff; --accent-soft:#e8f0fd; --chip:#e8f0fd; --focus:#d6559a;
+  --f1:#dfe9fb; --f2:#fbdfec; --f3:#e6defa; --f4:#d9efe3;            /* folder colors: blue, pink, lavender, mint */
+  --lav:#e8f0fd; --lav-d:#24508f; --radius:8px;
+  background: var(--bg); color: var(--ink); font-family: Quicksand, system-ui, sans-serif; font-weight: 500;
+}
+body.mg :is(h1, h2) { font-family: "League Spartan", system-ui, sans-serif; }
+body.mg :is(button, input, select, textarea, .btn, .tab, .chip, .chip button) { font-family: Quicksand, system-ui, sans-serif; }
+body.mg textarea { font-family: inherit; }
+body.mg :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+body.mg :is(.card, .drop, .output, .tw, .tl, .result) { border-radius: 8px; }
+body.mg :is(.btn, .tab, .ghost, .primary, .danger, .small, .msg, .note) { border-radius: 6px; }
+body.mg :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { border-radius: 8px; }
+
+/* ---- plum bar ---- */
+body.mg .mgbar { background: #2d2142; color: #fff; padding: 16px 28px; border: 0; margin: 0; }
+body.mg .mgbar h1 { color: #fff; font-size: 26px; line-height: 1.1; margin: 0; font-weight: 700; letter-spacing: 0; }
+body.mg .mgbar :is(p, .muted, .by, .who, .eyebrow) { color: #d6cce9; font-size: 14px; margin: 4px 0 0; max-width: 820px; }
+body.mg .mgbar .who { margin: 0; max-width: none; }
+body.mg .mgbar a:not(.btn) { color: #f7b3d6; font-weight: 700; }
+body.mg .mgbar .btn { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
+body.mg .mgbar .btn:hover { border-color: #fff; }
+body.mg .mgbar :is(a, button, input):focus-visible { outline-color: #f08cc0; }
+
+/* ---- folders ---- */
+body.mg .section { --f: var(--f1); background: var(--f); border-radius: 0 12px 12px 12px; padding: 16px; margin: 52px 0 0; position: relative; }
+body.mg .section:nth-of-type(4n+2) { --f: var(--f2); }
+body.mg .section:nth-of-type(4n+3) { --f: var(--f3); }
+body.mg .section:nth-of-type(4n+4) { --f: var(--f4); }
+body.mg .section-head { position: absolute; left: 0; top: -36px; height: 37px; margin: 0; padding: 0 20px; background: var(--f); border-radius: 12px 12px 0 0; gap: 12px; white-space: nowrap; }
+body.mg .section-head h2 { font-size: 19px; }
+body.mg .section-head .hint { color: var(--muted); font-size: 13px; margin: 0; }
+body.mg .section-head .btn { padding: 2px 10px; font-size: 13px; box-shadow: none; border-width: 1px; }
+
+/* folder tabs: on pages with tabs, the open tab joins the folder below it */
+body.mg :is(#view > .tabs, nav.tabs .wrap) { display: flex; flex-wrap: wrap; gap: 4px; border: 0; margin: 0; padding: 18px 28px 0; max-width: none; }
+body.mg nav.tabs { position: static; background: none; border: 0; backdrop-filter: none; }
+body.mg :is(#view > .tabs > button, nav.tabs .tab) { --f: var(--f1); font-weight: 700; font-size: 16px; color: var(--ink); background: color-mix(in srgb, var(--f) 72%, #fff); border: 0; border-radius: 12px 12px 0 0; padding: 10px 20px; }
+body.mg :is(#view > .tabs > button, nav.tabs .tab):nth-child(4n+2) { --f: var(--f2); }
+body.mg :is(#view > .tabs > button, nav.tabs .tab):nth-child(4n+3) { --f: var(--f3); }
+body.mg :is(#view > .tabs > button, nav.tabs .tab):nth-child(4n+4) { --f: var(--f4); }
+body.mg :is(#view > .tabs > button, nav.tabs .tab):is(:hover, [aria-selected="true"]) { background: var(--f); }
+body.mg :is(#view > .tabs > button, nav.tabs .tab)[aria-selected="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+body.mg :is(#view > .tabs > button, nav.tabs .tab):focus-visible { outline-offset: -3px; }
+body.mg .folder { --f: var(--f1); background: var(--f); border-radius: 0 12px 12px 12px; padding: 16px; margin: 0 28px 40px; }
+body.mg .folder > :last-child { margin-bottom: 0; }
+body.mg:has(#view > .tabs > button:nth-child(2)[aria-selected="true"]) .folder { --f: var(--f2); border-radius: 12px; }
+body.mg:has(#view > .tabs > button:nth-child(3)[aria-selected="true"]) .folder { --f: var(--f3); border-radius: 12px; }
+body.mg:has(#view > .tabs > button:nth-child(4)[aria-selected="true"]) .folder { --f: var(--f4); border-radius: 12px; }
+body.mg .folder .tabs { border-color: transparent; }
+body.mg .folder .tabs button { border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--muted); padding: 5px 13px; }
+body.mg .folder .tabs button[aria-selected="true"] { background: #fdeef6; border-color: #d6559a; color: var(--ink); }
+
+body.mg .folder .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 12px 0 14px; }
+body.mg .folder .bar .actions { margin: 0; }
+body.mg .folder .bar .save:empty { display: none; }
+
+/* a folder with a plain title tab, for pages without tabs */
+body.mg .tabbed { margin-top: 56px; position: relative; }
+body.mg .tabbed::before { content: attr(data-tab); position: absolute; left: 0; top: -36px; height: 37px; line-height: 38px; padding: 0 20px; background: var(--f); border-radius: 12px 12px 0 0; font: 700 19px/38px "League Spartan", system-ui, sans-serif; }
+body.mg .tabbed.pink { --f: var(--f2); } body.mg .tabbed.lav { --f: var(--f3); } body.mg .tabbed.mint { --f: var(--f4); }
+
+/* ---- command center ---- */
+body.mg.command .mgbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+body.mg.command .mgbar p { color: #f2a8cf; font-weight: 600; }
+body.mg.command .search { margin: 0; flex: 0 1 440px; border: 0; border-radius: 8px; color: var(--ink); }
+body.mg.command .search input:focus-visible { outline: 0; }
+body.mg.command .search:focus-within { outline: 3px solid #f08cc0; outline-offset: 2px; }
+body.mg.command main { padding: 6px 28px 24px; }
+body.mg.command .tile { border: 1px solid transparent; border-radius: 10px; box-shadow: none; background: #fff; }
+body.mg.command .tile:hover { border-color: #8d7fb0; box-shadow: none; transform: none; }
+body.mg.command .tile .ic { background: var(--f); }
+body.mg.command .tile .tag { background: var(--soft); color: var(--muted); }
+body.mg.command .add-tile { border: 1.5px dashed #8d7fb0; }
+body.mg.command .chips .chip { border: 0; border-radius: 8px; box-shadow: none; }
+body.mg.command .chips .chip button { background: #e8f0fd; color: #24508f; border-radius: 6px; }
+body.mg.command .addform { border: 0; border-radius: 10px; }
+body.mg.command .btn.primary { background: #24508f; border-color: #24508f; color: #fff; box-shadow: none; }
+body.mg.command .home-toggle { margin: 0 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; position: relative; }
+body.mg.command .home-toggle .sw { background: #8b83a3; }
+body.mg.command .home-toggle input:checked + .sw { background: #24508f; }
+body.mg.command footer { padding: 14px 28px 40px; }
+body.mg.command .toast { background: #2d2142; }
+
+/* ---- hub, recorder, first-day printables ---- */
+body.mg:not(.command) main#main:not(.wrap) { max-width: none; padding: 0; }
+body.mg .mgbar.top { align-items: center; }
+body.mg #view > :is(.card, .msg, p) { margin: 24px 28px; }
+body.mg .pick { max-width: none; padding: 0 0 40px; }
+body.mg .pick .folder .card:first-child { margin-top: 0; }
+body.mg .pick .folder ul { background: #fff; border-radius: 8px; padding: 6px; columns: 380px; }
+body.mg .pick .folder li { break-inside: avoid; }
+body.mg .pick .folder h3 { color: var(--ink); }
+body.mg .pick > .msg, body.mg .pick > p { margin: 24px 28px; }
+body.mg .rec .bar { background: #2d2142; }
+body.mg .rec .bar .btn:not(.primary) { background: transparent; border-color: rgba(255,255,255,.4); }
+body.mg .rec .bar .t small { color: #d6cce9; }
+body.mg .ui { max-width: none; padding: 0; }
+body.mg .ui .card:first-child { margin-top: 0; }
+
+/* ---- short links ---- */
+body.mg .linkcols { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+@media (max-width: 1100px) { body.mg .linkcols { grid-template-columns: minmax(0, 1fr); } }
+body.mg .linkcols .slugrow input { border-radius: 0 8px 8px 0; } body.mg .prefix { border-radius: 8px 0 0 8px; }
+
+/* ---- teacher resource pages ---- */
+body.mg .wrap { max-width: none; padding-left: 28px; padding-right: 28px; }
+body.mg header.hero.mgbar { padding: 16px 0; background: #2d2142; }
+body.mg header.hero.mgbar .wrap { padding-top: 0; padding-bottom: 0; }
+body.mg .hero .back { margin-bottom: 4px; }
+body.mg main#main.wrap { padding: 0 28px 50px !important; }
+body.mg main .panel { --f: var(--f1); background: var(--f); border-radius: 0 12px 12px 12px; padding: 16px; }
+body.mg main .panel:nth-of-type(2) { --f: var(--f2); border-radius: 12px; }
+body.mg main .panel:nth-of-type(3) { --f: var(--f3); border-radius: 12px; }
+body.mg main.wrap > .folder { margin-left: 0; margin-right: 0; }
+body.mg main.wrap > .folder:not(.tabbed) { margin-top: 24px; border-radius: 12px; }
+body.mg .chip input:checked + span { background: #fdeef6; border-color: #d6559a; color: var(--ink); }
+body.mg .chip span { border-radius: 6px; border-width: 1px; }
+body.mg :is(.opt, .level):has(input:checked) { border-color: #24508f; background: #f1f6fe; }
+body.mg .btn-primary:hover { background: #1a3d70; }
+body.mg .hub a.tool { border: 1px solid transparent; border-radius: 10px; }
+body.mg .hub a.tool:hover { border-color: #8d7fb0; }
+body.mg .badge.b1 { background: #dfe9fb; color: #24508f; }
+body.mg main > footer, body.mg footer .wrap { padding-left: 28px; }
+
+@media (max-width: 640px) {
+  body.mg .mgbar, body.mg header.hero .wrap { padding-left: 16px; padding-right: 16px; }
+  body.mg.command main, body.mg.command footer { padding-left: 12px; padding-right: 12px; }
+  body.mg .section { padding: 10px; } body.mg .section-head { padding: 0 14px; } body.mg .section-head .hint { display: none; }
+  body.mg .folder { margin-left: 10px; margin-right: 10px; padding: 10px; }
+  body.mg :is(#view > .tabs, nav.tabs .wrap) { padding: 14px 10px 0; }
+  body.mg :is(#view > .tabs > button, nav.tabs .tab) { padding: 8px 11px; font-size: 14px; }
+  body.mg main#main.wrap { padding: 0 10px 40px !important; }
+}
+}
