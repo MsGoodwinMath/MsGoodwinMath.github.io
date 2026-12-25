@@ -1,0 +1,15 @@
+/* Look for the Family contact page (Apps Script). Its doGet() loads this file, so changes here show up there.
+   No student information lives in this file. */
+:root{--ink:#1d1730;--muted:#4b4364;--paper:#f4f1f9;--card:#fff;--line:#d5cbe7;--accent:#24508f;--soft:#e8f0fd}
+header{background:#e6defa;color:var(--ink);padding:10px 16px;gap:8px 14px}
+header h1{font-size:19px;color:var(--ink)}
+header a{color:var(--accent)}
+nav{flex-wrap:wrap}
+nav button{background:#fff;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 13px}
+nav button.on{background:#fdeef6;border-color:#d6559a;color:var(--ink)}
+main{padding:14px 16px}
+.card{border-radius:8px}
+.btn{border-radius:6px}
+.sbtn[aria-pressed="true"] small,.sbtn[aria-pressed="true"] small span{color:#e8f0fd!important}
+.selchip{border-color:var(--line)}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #d6559a;outline-offset:2px}

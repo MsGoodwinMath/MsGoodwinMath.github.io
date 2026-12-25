@@ -61,6 +61,9 @@ body.mg .folder .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-item
 body.mg .folder .bar .actions { margin: 0; }
 body.mg .folder .bar .save:empty { display: none; }
 
+body.mg #fcFrame { display: block; width: 100%; height: max(640px, calc(100vh - 230px)); border: 0; border-radius: 8px; background: #fff; }
+body.mg .folder > .bar:first-child { margin-top: 0; justify-content: space-between; }
+
 /* a folder with a plain title tab, for pages without tabs */
 body.mg .tabbed { margin-top: 56px; position: relative; }
 body.mg .tabbed::before { content: attr(data-tab); position: absolute; left: 0; top: -36px; height: 37px; line-height: 38px; padding: 0 20px; background: var(--f); border-radius: 12px 12px 0 0; font: 700 19px/38px "League Spartan", system-ui, sans-serif; }

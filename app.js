@@ -169,7 +169,7 @@
     var B = window.NB_BOOT || {};
     if (role === 'teacher') {
       slot.innerHTML = '<div class="teacher-bar"><span>Signed in as <b>' + esc(B.email) + '</b></span>' +
-        '<a class="linkbtn" href="/teacher/">Teacher hub: add or replace lessons and pages</a>' +
+        '<a class="linkbtn" href="/teacher/notebook/">Notebook hub: add or replace lessons and pages</a>' +
         '<button type="button" class="linkbtn" id="nbImport" hidden>Bring over ink from the old notebook</button>' +
         '<button type="button" class="linkbtn" id="nbSignOut">Sign out</button></div><p class="import-status" id="nbImportStatus" hidden></p>';
       slot.querySelector('#nbSignOut').addEventListener('click', function () { auth.signOut().then(function () { location.reload(); }); });

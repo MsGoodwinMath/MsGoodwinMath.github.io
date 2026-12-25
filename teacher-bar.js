@@ -15,9 +15,11 @@
     { group: 'Class', label: 'Student checklist', href: '/go/checklist/',     note: 'Learning Cycle tracker' },
     { group: 'Class', label: 'Syllabus',        href: '/syllabus/',           note: 'Course syllabus with live dates' },
     { group: 'Class', label: 'Learning outcomes', href: '/scales/',          note: 'Proficiency scales for every objective' },
-    { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Add lessons and notebook pages' },
+    { group: 'Teacher', label: 'Teacher hub',   href: '/teacher/',            note: 'Pacing, interventions, family contact' },
+    { group: 'Teacher', label: 'Notebook hub',  href: '/teacher/notebook/',   note: 'Add lessons and notebook pages' },
     { group: 'Teacher', label: 'Pacing',        href: '/teacher/?tab=pacing', note: 'Spring 2027 pacing guide' },
     { group: 'Teacher', label: 'Interventions', href: '/teacher/?tab=interventions', note: 'Small-group skill pages to print' },
+    { group: 'Teacher', label: 'Family contact', href: '/teacher/?tab=contact', note: 'ParentSquare messages and log' },
     { group: 'Teacher', label: 'Record a lesson', href: '/teacher/record.html', note: 'Screen and voice recorder' },
     { group: 'Teacher', label: 'Short links',   href: '/go/admin/',           note: 'Make /go/ redirect links' },
     { group: 'Teacher', label: 'Teacher resources', href: '/resources/',      note: 'AI prompt builders and how-tos' }

@@ -443,7 +443,7 @@
       (vids.length ? '<p class="muted">Already on these pages: ' + vids.map(function (v) { return esc(v.label || 'video'); }).join(', ') + '. The new one is added after.</p>' : '') +
       '<div class="row"><input type="text" id="rdUrl" placeholder="Paste the YouTube link" aria-label="YouTube link"></div>' +
       '<div class="row" style="margin-top:8px"><input type="text" id="rdLabel" aria-label="Button label" value="' + esc(sp.pages) + '"><button class="btn primary" id="rdAdd">Add to pages</button></div>' +
-      '<p class="muted">Students see the video button on these pages in the Class Hub. You can change or remove it in the Teacher hub.</p>' +
+      '<p class="muted">Students see the video button on these pages in the Class Hub. You can change or remove it in the Notebook hub.</p>' +
       '<div id="rdMsg"></div>' +
       '<div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn danger" id="rdDel">Delete recording</button><button class="btn" id="rdClose">Done</button></div>' +
       '</div>';

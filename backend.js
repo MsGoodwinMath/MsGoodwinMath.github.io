@@ -45,7 +45,7 @@
       var file = files[id] || id;
       if (fromDb[id]) {
         return db.ref('content/files/' + file.replace(/[.#$\[\]\/]/g, '_')).once('value').then(function (snap) {
-          if (!snap.exists()) throw new Error('Pages ' + id + ' were not found. Upload them again in the teacher hub.');
+          if (!snap.exists()) throw new Error('Pages ' + id + ' were not found. Upload them again in the Notebook hub.');
           return String(snap.val());
         });
       }

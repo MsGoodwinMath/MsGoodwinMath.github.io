@@ -60,7 +60,7 @@
   .toast.on { opacity: 1; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/teacher-theme.css?v=1">
+<link rel="stylesheet" href="/teacher-theme.css?v=2">
 </head>
 <body class="mg command">
 <header class="mgbar">
@@ -109,11 +109,12 @@
       { label: 'Semester reflection', href: '/go/s26reflection/',  icon: 'chat',      note: 'End-of-semester feedback', keys: 'survey' }
     ]},
     { id: 'teacher', title: 'Teacher', icon: 'house', accent: '#ec9b5e', tint: '#fdeedf', tiles: [
-      { label: 'Teacher hub',       href: '/teacher/',             icon: 'house',     note: 'Lessons and notebook pages' },
+      { label: 'Teacher hub',       href: '/teacher/',             icon: 'house',     note: 'Pacing, interventions, family contact' },
+      { label: 'Notebook hub',      href: '/teacher/notebook/',    icon: 'notebook',  note: 'Add lessons and notebook pages', keys: 'upload lesson video' },
       { label: 'Pacing guide',      href: '/teacher/?tab=pacing',  icon: 'calendar',  note: 'Spring 2027', keys: 'calendar schedule' },
       { label: 'Interventions',     href: '/teacher/?tab=interventions', icon: 'printer', note: 'Small-group skill pages', keys: 'intervention binder tutoring prerequisite small group printables' },
       { label: 'Class tracker',     href: '/go/tracker/',          icon: 'bars',      note: 'Gradebook and learning cycle', keys: 'grades scores' },
-      { label: 'Family contact',    href: '/go/contact/',          icon: 'mail',      note: 'ParentSquare messages and contact log', keys: 'parent parentsquare log call email family' },
+      { label: 'Family contact',    href: '/teacher/?tab=contact', icon: 'mail',      note: 'ParentSquare messages and contact log', keys: 'parent parentsquare log call email family' },
       { label: 'Record a lesson',   href: '/teacher/record.html',  icon: 'mic',       note: 'Caption narration', keys: 'recorder voice' },
       { label: 'Short links',       href: '/go/admin/',            icon: 'link',      note: 'Make /go/ links', keys: 'url shortener admin' },
       { label: 'First-day printables', href: '/teacher/first-day/', icon: 'printer',  note: 'Print-ready handouts' },

@@ -90,7 +90,7 @@
   @media (max-width: 900px) { .main { grid-template-columns: 1fr; } .list { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); } .desk { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/teacher-theme.css?v=1">
+<link rel="stylesheet" href="/teacher-theme.css?v=2">
 </head>
 <body class="mg">
 <div id="app"><main class="pick"><p class="muted">Loading…</p></main></div>
@@ -121,7 +121,7 @@
     if (started) return;
     var email = u && u.email ? u.email.toLowerCase() : '';
     if (TEACHERS.indexOf(email) < 0) {
-      app.innerHTML = '<main class="pick"><span class="muted">Teacher hub</span><h1>Record a lesson</h1><div class="msg info">Sign in on the <a href="./">Teacher hub</a> first, then come back to this page.</div></main>';
+      app.innerHTML = '<main class="pick"><span class="muted">Notebook hub</span><h1>Record a lesson</h1><div class="msg info">Sign in on the <a href="/teacher/notebook/">Notebook hub</a> first, then come back to this page.</div></main>';
       return;
     }
     started = true; boot();
@@ -173,7 +173,7 @@
     });
   }
   function showPicker(missing) {
-    var html = '<main class="pick"><header class="mgbar"><a href="./">← Teacher hub</a><h1>Record a lesson</h1>' +
+    var html = '<main class="pick"><header class="mgbar"><a href="/teacher/notebook/">← Notebook hub</a><h1>Record a lesson</h1>' +
       '<p class="muted">Pick a lesson, then record each caption in your own voice. When you save, the lesson on the site plays your recordings.</p></header>' +
       (missing ? '<div class="msg err">There\'s no lesson called “' + esc(missing) + '”.</div>' : '') +
       '<div class="folder tabbed" data-tab="Lessons"><div class="card"><b>New lesson file from Claude?</b><p class="muted" style="margin:2px 0 10px">Open the .html file. You can record it, then add it to the site from here.</p>' +
@@ -682,7 +682,7 @@
       }).then(function (text) {
         var link = location.origin + '/lessons/?lesson=' + slug;
         wrap.querySelector('.box').innerHTML = '<h2>Saved</h2><p>Students hear your voice in <b>' + esc(title) + '</b> now.</p><p><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></p>' +
-          '<div class="row" style="justify-content:flex-end"><a class="btn" href="./">Teacher hub</a><button class="btn primary" id="svDone" type="button">Keep recording</button></div>';
+          '<div class="row" style="justify-content:flex-end"><a class="btn" href="/teacher/notebook/">Notebook hub</a><button class="btn primary" id="svDone" type="button">Keep recording</button></div>';
         $('#svDone').onclick = function () {
           wrap.remove();
           var meta = { slug: slug, title: title, group: group, pages: pages, spread: m.spread, db: true };
@@ -691,12 +691,12 @@
         };
       }).catch(function (err) {
         go.disabled = false; go.textContent = 'Save';
-        $('#svMsg').innerHTML = '<div class="msg err">' + esc(/permission/i.test(String(err && err.message)) ? 'Only the teacher account can save. Sign in on the Teacher hub, then try again.' : (err && err.message || err)) + '</div>';
+        $('#svMsg').innerHTML = '<div class="msg err">' + esc(/permission/i.test(String(err && err.message)) ? 'Only the teacher account can save. Sign in on the Notebook hub, then try again.' : (err && err.message || err)) + '</div>';
       });
     };
   }
 })();
 </script>
-<script src="/teacher-bar.js?v=5"></script>
+<script src="/teacher-bar.js?v=6"></script>
 </body>
 </html>
