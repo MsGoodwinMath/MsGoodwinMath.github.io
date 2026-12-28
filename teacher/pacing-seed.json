@@ -177,7 +177,7 @@
     {
      "d": "2027-01-21",
      "obj": "1.1",
-     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional) · ACT: Learn Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -192,6 +192,10 @@
       [
        "1.1",
        "Review for quiz · finish Skill Builder + Core · Extension (optional)"
+      ],
+      [
+       "1.1",
+       "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)"
       ]
      ]
     },
@@ -282,7 +286,7 @@
     {
      "d": "2027-01-28",
      "obj": "1.2",
-     "plan": "Work time: Core",
+     "plan": "Work time: Core · ACT: Plug in the answer choices",
      "grade": "",
      "note": "",
      "was": [
@@ -297,6 +301,10 @@
       [
        "1.2",
        "pp. 24–25 (Special Cases) · Core"
+      ],
+      [
+       "1.2",
+       "Work time: Core"
       ]
      ]
     },
@@ -366,7 +374,7 @@
     {
      "d": "2027-02-03",
      "obj": "1.3",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Skill Builder · ACT: Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -381,6 +389,10 @@
       [
        "1.3",
        "pp. 28–29 (Splitting into Two Cases) · Skill Builder"
+      ],
+      [
+       "1.3",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -471,7 +483,7 @@
     {
      "d": "2027-02-10",
      "obj": "1.4",
-     "plan": "finish Skill Builder + Core · Extension (optional)",
+     "plan": "finish Skill Builder + Core · Extension (optional) · ACT: Spot trap answers",
      "grade": "",
      "note": "",
      "was": [
@@ -486,6 +498,10 @@
       [
        "1.4",
        "Activity: Root Run / Tug of War, or Radical Ready practice quiz · finish Skill Builder + Core · Extension (optional)"
+      ],
+      [
+       "1.4",
+       "finish Skill Builder + Core · Extension (optional)"
       ]
      ]
     },
@@ -662,7 +678,7 @@
     {
      "d": "2027-02-23",
      "obj": "2.2",
-     "plan": "Stations · Work time: Skill Builder",
+     "plan": "Stations · Work time: Skill Builder · ACT: Sketch it, cross off choices",
      "grade": "",
      "note": "",
      "was": [
@@ -685,6 +701,10 @@
       [
        "2.2",
        "Work time: Skill Builder"
+      ],
+      [
+       "2.2",
+       "Stations · Work time: Skill Builder"
       ]
      ]
     },
@@ -775,7 +795,7 @@
     {
      "d": "2027-03-02",
      "obj": "2.3",
-     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional) · ACT: Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -790,6 +810,10 @@
       [
        "2.3",
        "Review for quiz · finish Skill Builder + Core · Extension (optional)"
+      ],
+      [
+       "2.3",
+       "Stations · Review for quiz · finish Skill Builder + Core · Extension (optional)"
       ]
      ]
     },
@@ -817,10 +841,14 @@
     {
      "d": "2027-03-04",
      "obj": "",
-     "plan": "Catch-up / retakes",
+     "plan": "Catch-up / retakes · ACT: Timed set 1",
      "grade": "",
      "note": "",
      "was": [
+      [
+       "",
+       "Catch-up / retakes"
+      ],
       [
        "",
        "Catch-up / retakes"
@@ -1034,7 +1062,7 @@
     {
      "d": "2027-03-17",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 2",
+     "plan": "Work time: Skill Builder 2 · ACT: Pick your own number for x",
      "grade": "",
      "note": "",
      "was": [
@@ -1049,6 +1077,10 @@
       [
        "3.1",
        "pp. 64–65 (Factoring Trinomials (a=1)) · Skill Builder 2"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 2"
       ]
      ]
     },
@@ -1126,7 +1158,7 @@
     {
      "d": "2027-03-23",
      "obj": "3.1",
-     "plan": "Stations · Work time: Core",
+     "plan": "Stations · Work time: Core · ACT: Timed set 2 (skip, return, guess)",
      "grade": "",
      "note": "",
      "was": [
@@ -1141,6 +1173,10 @@
       [
        "3.1",
        "pp. 68–69 (Factoring Trinomials (a≠1), Methods 2 & 3) · start Core"
+      ],
+      [
+       "3.1",
+       "Stations · Work time: Core"
       ]
      ]
     },
@@ -1325,7 +1361,7 @@
     {
      "d": "2027-04-05",
      "obj": "3.2",
-     "plan": "pp. 72–73 (square root property) + radicals bookmark · start Skill Builder",
+     "plan": "pp. 72–73 (square root property) + radicals bookmark · start Skill Builder · ACT: 5-minute refresher",
      "grade": "",
      "note": "",
      "was": [
@@ -1340,6 +1376,10 @@
       [
        "3.1",
        "Review for quiz · finish Skill Builder 1 + Skill Builder 2 + Core · Extension (optional)"
+      ],
+      [
+       "3.2",
+       "pp. 72–73 (square root property) + radicals bookmark · start Skill Builder"
       ]
      ]
     },
@@ -2315,7 +2355,7 @@
     {
      "d": "2027-01-20",
      "obj": "3.1",
-     "plan": "Work time: Skill Builder 1",
+     "plan": "Work time: Skill Builder 1 · ACT: Learn Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -2330,6 +2370,10 @@
       [
        "3.1",
        "Activity: Split the Middle"
+      ],
+      [
+       "3.1",
+       "Work time: Skill Builder 1"
       ]
      ]
     },
@@ -2441,7 +2485,7 @@
     {
      "d": "2027-01-28",
      "obj": "3.1",
-     "plan": "Stations · Work time: Skill Builder 2",
+     "plan": "Stations · Work time: Skill Builder 2 · ACT: Plug in the answer choices",
      "grade": "",
      "note": "",
      "was": [
@@ -2460,6 +2504,10 @@
       [
        "3.1",
        "Work time: Skill Builder 2"
+      ],
+      [
+       "3.1",
+       "Stations · Work time: Skill Builder 2"
       ]
      ]
     },
@@ -2529,7 +2577,7 @@
     {
      "d": "2027-02-03",
      "obj": "3.1",
-     "plan": "Work time: Core",
+     "plan": "Work time: Core · ACT: Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -2544,6 +2592,10 @@
       [
        "3.1",
        "Activity: Factoring Jeopardy"
+      ],
+      [
+       "3.1",
+       "Work time: Core"
       ]
      ]
     },
@@ -2638,7 +2690,7 @@
     {
      "d": "2027-02-10",
      "obj": "3.2",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Skill Builder · ACT: Spot trap answers",
      "grade": "",
      "note": "",
      "was": [
@@ -2653,6 +2705,10 @@
       [
        "3.2",
        "Activity: Pumpkin Chunkin"
+      ],
+      [
+       "3.2",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -2745,7 +2801,7 @@
     {
      "d": "2027-02-17",
      "obj": "3.2",
-     "plan": "Work time: Core",
+     "plan": "Work time: Core · ACT: Sketch it, cross off choices",
      "grade": "",
      "note": "",
      "was": [
@@ -2760,6 +2816,10 @@
       [
        "3.2",
        "Activity: Professor Parabola mystery"
+      ],
+      [
+       "3.2",
+       "Work time: Core"
       ]
      ]
     },
@@ -2938,7 +2998,7 @@
     {
      "d": "2027-03-02",
      "obj": "3.3",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Skill Builder · ACT: Rank It",
      "grade": "",
      "note": "",
      "was": [
@@ -2953,6 +3013,10 @@
       [
        "3.3",
        "Activity: Fetch the Roots"
+      ],
+      [
+       "3.3",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -2980,7 +3044,7 @@
     {
      "d": "2027-03-04",
      "obj": "3.3",
-     "plan": "Work time: Core",
+     "plan": "Work time: Core · ACT: Timed set 1",
      "grade": "",
      "note": "",
      "was": [
@@ -2991,6 +3055,10 @@
       [
        "3.3",
        "Work time: start Core"
+      ],
+      [
+       "3.3",
+       "Work time: Core"
       ],
       [
        "3.3",
@@ -3191,7 +3259,7 @@
     {
      "d": "2027-03-18",
      "obj": "3.4",
-     "plan": "Work time: Skill Builder",
+     "plan": "Work time: Skill Builder · ACT: Pick your own number for x",
      "grade": "",
      "note": "",
      "was": [
@@ -3206,6 +3274,10 @@
       [
        "3.4",
        "pp. 86–87 · Skill Builder"
+      ],
+      [
+       "3.4",
+       "Work time: Skill Builder"
       ]
      ]
     },
@@ -3275,7 +3347,7 @@
     {
      "d": "2027-03-24",
      "obj": "3.4",
-     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional)",
+     "plan": "Review for quiz · finish Skill Builder + Core · Extension (optional) · ACT: Timed set 2 (skip, return, guess)",
      "grade": "",
      "note": "",
      "was": [
@@ -3290,6 +3362,10 @@
       [
        "3.4",
        "Work time: Core"
+      ],
+      [
+       "3.4",
+       "Review for quiz · finish Skill Builder + Core · Extension (optional)"
       ]
      ]
     },
@@ -3449,7 +3525,7 @@
     {
      "d": "2027-04-05",
      "obj": "",
-     "plan": "Catch-up / retakes",
+     "plan": "Catch-up / retakes · ACT: 5-minute refresher",
      "grade": "",
      "note": "",
      "was": [
@@ -3464,6 +3540,10 @@
       [
        "3.4",
        "Work time: Extension (optional)"
+      ],
+      [
+       "",
+       "Catch-up / retakes"
       ]
      ]
     },
@@ -4324,6 +4404,6 @@
  ],
  "retakeDays": 10,
  "extDays": 5,
- "version": 8,
- "note": "The 3.1 quiz (Periods 3 and 4) and the 3.4 quiz (Period 1) move to Thu, Mar 25, before break. Periods 3 and 4 get two more days on 3.2. Period 1 gets three catch-up days: Apr 5, Apr 21 and May 10. Station days are added."
+ "version": 9,
+ "note": "ACT strategies are added to 10 days for each class, all before the April ACT. They go in the bell work slot, so no lessons move. If you skipped the last update, this one includes it: The 3.1 quiz (Periods 3 and 4) and the 3.4 quiz (Period 1) move to Thu, Mar 25, before break. Periods 3 and 4 get two more days on 3.2. Period 1 gets three catch-up days: Apr 5, Apr 21 and May 10. Station days are added."
 }

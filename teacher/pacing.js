@@ -404,7 +404,7 @@
     if (b.dataset.calmode) { calMode = b.dataset.calmode; try { sessionStorage.setItem('pace-calmode', calMode); } catch (x) {} render(); return; }
     if (b.dataset.cal) { calSel = b.dataset.cal; try { sessionStorage.setItem('pace-cal', calSel); } catch (x) {} render(); return; }
     if (b.dataset.a === 'objlinks') { openLinks('Assignment links for ' + b.dataset.o, objLinks(b.dataset.o).length ? objLinks(b.dataset.o) : [{ t: b.dataset.o + ' Skill Builder', u: '' }, { t: b.dataset.o + ' Core', u: '' }, { t: b.dataset.o + ' Extension', u: '' }], function (l) { saveObjLinks(b.dataset.o, l); render(); }); return; }
-    if (b.id === 'print') { window.print(); return; }
+    if (b.id === 'print') { if (tab === 'cal') printCal(); else window.print(); return; }
     if (b.id === 'applySeed') { snapshot('plan update'); var res = applySeed(); render(); alert('Updated ' + res.changed + ' day' + (res.changed === 1 ? '' : 's') + '.' + (res.kept ? ' Left ' + res.kept + ' day' + (res.kept === 1 ? '' : 's') + ' you had edited.' : '')); return; }
     if (b.id === 'forceSeed') {
       if (!confirm('Put the latest plan on every day? Your links, grade dates and notes stay; edited plans get replaced. Undo can reverse it.')) return;
@@ -501,6 +501,49 @@
     }
     return h;
   }
+  /* ---------- printable calendar: one month per page, black on white ---------- */
+  function printCal() {
+    var w = window.open('', '_blank');
+    if (!w) { alert('Your browser blocked the new tab. Allow pop-ups for this site and try again.'); return; }
+    var off = {}; (D.noSchool || []).forEach(function (n) { off[n.d] = n.reason || 'No school'; });
+    var all = []; ORDER.forEach(function (k) { D.classes[k].rows.forEach(function (r) { all.push(r.d); }); }); all.sort();
+    var groups = calSel === 'p1' ? [['sfs']] : calSel === 'p34' ? [['t3', 't4']] : [['t3', 't4'], ['sfs']];
+    var who = calSel === 'p1' ? 'Period 1 (SFS)' : calSel === 'p34' ? 'Periods 3 & 4' : 'All classes', two = groups.length > 1;
+    var h = '', m = P(all[0]); m.setDate(1);
+    var last = P(all[all.length - 1]);
+    while (m <= last) {
+      var y = m.getFullYear(), mo = m.getMonth(), days = [], d;
+      for (d = P(monday(iso(new Date(y, mo, 1)))); d <= new Date(y, mo + 1, 0); d.setDate(d.getDate() + 1)) if (d.getDay() % 6) days.push(iso(d));
+      while (days.length % 5) { days.push(iso(d)); d.setDate(d.getDate() + 1); }
+      var weeks = []; for (var q = 0; q < days.length; q += 5) weeks.push(days.slice(q, q + 5));
+      weeks = weeks.filter(function (wk) { return wk.some(function (x) { return P(x).getMonth() === mo && x >= all[0] && x <= all[all.length - 1]; }); });
+      h += '<section class="pm"><header><h1>' + m.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</h1><span>Algebra 3/4 \u00b7 ' + esc(who) + '</span></header><table><thead><tr>' +
+        ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        weeks.map(function (wk) { return '<tr style="height:' + (6.55 / weeks.length).toFixed(2) + 'in">' + wk.map(function (key) {
+          if (P(key).getMonth() !== mo) return '<td></td>';
+          var num = '<div class="dn">' + P(key).getDate() + '</div>';
+          if (off[key]) return '<td>' + num + '<i>' + esc(off[key]) + '</i></td>';
+          var grade = '', body = groups.map(function (g) {
+            var e = null; g.forEach(function (k) { e = e || entryFor(k, key); });
+            if (!e || e.r.off || (!e.r.obj && !e.r.plan)) return '';
+            if (e.r.grade) grade = e.r.grade;
+            var act = actOf(e.r.plan), plan = String(e.r.plan).split(' \u00b7 ').filter(function (x) { return !isAct(x) && !/^Extension \(optional\)$/i.test(x); }).join(' \u00b7 ');
+            return '<div class="e' + (isQuiz(e.r) ? ' q' : '') + '"><b>' + (two ? (g[0] === 'sfs' ? 'P1 ' : 'P3\u20134 ') : '') + esc(e.r.obj) + '</b> ' + esc(plan) + (act ? '<div class="act">' + esc(act) + '</div>' : '') + '</div>';
+          }).join('');
+          return '<td>' + num + body + (grade ? '<div class="g">' + esc(grade) + '</div>' : '') + '</td>';
+        }).join('') + '</tr>'; }).join('') + '</tbody></table></section>';
+      m = new Date(y, mo + 1, 1);
+    }
+    var css = '*{box-sizing:border-box}body{margin:0;background:#eee;color:#000;font:' + (two ? '8.5pt/1.22' : '10pt/1.3') + ' Lexend,Arial,sans-serif}' +
+      '.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #999;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}.bar button{font:inherit;font-weight:600;border:1px solid #000;background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer}' +
+      '.pm{background:#fff;width:10.2in;margin:16px auto;padding:.1in}.pm header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.06in}h1{font:700 18pt/1 "League Spartan",Lexend,Arial,sans-serif;margin:0}' +
+      'table{width:calc(100% - 3px);border-collapse:collapse;table-layout:fixed}th{font-size:9pt;text-align:left;padding:2px 5px;border-bottom:1.5px solid #000}td{border:.75px solid #777;vertical-align:top;padding:3px 5px;overflow-wrap:break-word}' +
+      '.dn{font-weight:600;font-size:9pt}.e{margin-top:2px}.e+.e{border-top:.5px solid #aaa;margin-top:3px;padding-top:3px}.e.q{border:1.75px solid #000;border-radius:4px;padding:1px 4px;font-weight:600}.act{font-weight:600;text-decoration:underline}.g{font-style:italic;margin-top:3px}' +
+      '@page{size:letter landscape;margin:.4in}@media print{body{background:#fff}.bar{display:none}.pm{width:auto;margin:0;padding:0;break-after:page;break-inside:avoid}.pm:last-child{break-after:auto}}';
+    w.document.open();
+    w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pacing calendar \u00b7 ' + esc(who) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Lexend:wght@400;600&display=swap"><style>' + css + '</style></head><body><div class="bar"><button onclick="window.print()">Print</button><span>One month per page, black and white. To print one class, choose it on the Calendar tab first.</span></div>' + h + '</body></html>');
+    w.document.close();
+  }
   var UNITC = { 1: '#cfe8ff', 2: '#d8f3dc', 3: '#e6d9ff', 4: '#ffe5d0', 5: '#fff1c2', 6: '#ffdbe4' };
   function timeline(all, off, groups) {
     var start = P(monday(all[0])), endD = all[all.length - 1], days = [];
@@ -557,7 +600,7 @@
     if (ag[j][0] < 30) return ag;
     ag[j] = [ag[j][0] - 5, ag[j][1], ag[j][2]];
     var vt = 'Vocabulary pages: add ' + v.label + ' (' + v.terms.map(function (t) { return t.en; }).join(', ') + '). Students look up each definition, then add a picture and their own words.';
-    if (ag[0] && ag[0][1] === 'Bell work') { ag[0] = [ag[0][0] + 5, 'Bell work + vocabulary', (ag[0][2] ? ag[0][2] + ' ' : '') + vt]; return ag; }
+    if (ag[0] && /^Bell work/.test(ag[0][1])) { ag[0] = [ag[0][0] + 5, ag[0][1] + ' + vocabulary', (ag[0][2] ? ag[0][2] + ' ' : '') + vt]; return ag; }
     ag.unshift([5, 'Vocabulary', vt]);
     return ag;
   }
@@ -576,7 +619,34 @@
     if (mon) return [door, btn(12), hunt(7), syl(10, false), pre(15), trk(8), refl(5)];
     return [door, btn(12), [10, 'Table commonalities', 'Each table finds 3 things everyone has in common (not \u201cwe go to Vista\u201d) and 1 unique thing per person. One share-out per table.'], hunt(10), syl(15, true), pre(20), trk(10), refl(10)];
   }
+  /* ACT strategies: a plan piece that starts with "ACT:" goes in the bell work slot */
+  var ACTS = [
+    [/learn rank it/i, 10, 'Model Rank It with one ACT question. Students rank the choices alone: 1 correct, 2 small slip (sign, arithmetic), 3 wrong process, 4 doesn\u2019t make sense. Compare with a partner, then explain one wrong answer: \u201cSomeone would pick ___ if they ___.\u201d'],
+    [/rank it/i, 10, 'One ACT question. Students rank the choices alone (1 correct, 2 small slip, 3 wrong process, 4 doesn\u2019t make sense), compare with a partner, then explain one wrong answer: \u201cSomeone would pick ___ if they ___.\u201d'],
+    [/plug in/i, 10, 'Model working backward: put each answer choice into the problem, starting with a middle number. Students try one ACT question this way.'],
+    [/trap/i, 10, 'Look at one ACT question and find the choice that comes from stopping early or skipping the check. Students check their answer in the original problem before picking.'],
+    [/sketch/i, 10, 'Students make a quick sketch or decide on the sign and size of the answer, cross off choices that can\u2019t work, then solve.'],
+    [/own number/i, 10, 'Model choosing a small number for x (not 0 or 1), finding the value of the original, then testing each choice. If two choices match, try another number.'],
+    [/timed set/i, 15, '9 ACT questions in 10 minutes, the same pace as the real test. Do the quick ones first, mark and skip long ones, come back, and answer every question (no penalty for guessing). Then go over the 1 or 2 most missed.'],
+    [/refresher/i, 5, 'Students name the strategies: plug in choices, sketch and cross off, pick a number, skip and return, never leave a blank.']
+  ];
+  function isAct(x) { return /^\s*ACT:/i.test(x); }
+  function actOf(p) { return String(p || '').split(' \u00b7 ').filter(isAct)[0] || ''; }
   function agendaFor(r, sc, k) {
+    var act = actOf(r.plan); if (!act) return agendaBase(r, sc, k);
+    var q = {}; Object.keys(r).forEach(function (x) { q[x] = r[x]; });
+    q.plan = String(r.plan).split(' \u00b7 ').filter(function (x) { return !isAct(x); }).join(' \u00b7 ');
+    var ag = agendaBase(q, sc, k), nm = act.replace(/^\s*ACT:\s*/i, ''), hit = ACTS.filter(function (a) { return a[0].test(nm); })[0] || [0, 10, ''];
+    if (!ag[0] || ag[0][1] !== 'Bell work') return ag;
+    var add = Math.max(0, hit[1] - ag[0][0]), j = 0, st = -1;
+    ag.forEach(function (a, x) { if (a[1] === 'Stations') st = x; if (a[0] > ag[j][0]) j = x; });
+    if (st >= 0 && add > 5) { ag[st][0] -= 4; ag[st][2] = ag[st][2].replace('18 minutes', '17 minutes'); ag[ag.length - 1][0] -= add - 4; }
+    else if (st >= 0) ag[ag.length - 1][0] -= add;
+    else ag[j][0] -= add;
+    ag[0] = [ag[0][0] + add, 'Bell work: ACT strategy', nm + '. ' + hit[2] + (ag[0][2] ? ' ' + ag[0][2] : '')];
+    return ag;
+  }
+  function agendaBase(r, sc, k) {
     var p = r.plan || '', pr = practicePart(p), head = p.split(' · ')[0], obj = r.obj;
     if (isIntro(p) && k && D.classes[k]) return introAgenda(r, k);
     var work = pr ? pr.replace(/^start /, 'Start ').replace(/^finish /, 'Finish ') : 'Skill Builder / Core';
@@ -718,7 +788,7 @@
   function subRows(ag) {
     return ag.map(function (a) {
       var w = a[1], wl = w.toLowerCase(), d = a[2] || '', t, s;
-      if (/^bell work/.test(wl)) { t = 'Students open bell work on their own device (msgoodwinmath.github.io/go/bellwork) and answer it.' + (/vocab/.test(wl) ? ' Write the vocabulary terms (in the Students column) on the whiteboard.' : ''); s = 'Open bell work on their device and answer it.' + (/vocab/.test(wl) ? ' ' + d : ''); }
+      if (/^bell work/.test(wl)) { t = 'Students open bell work on their own device (msgoodwinmath.github.io/go/bellwork) and answer it.' + (/vocab/.test(wl) ? ' Write the vocabulary terms (in the Students column) on the whiteboard.' : ''); s = 'Open bell work on their device and answer it.' + (/vocab/.test(wl) ? ' ' + d.replace(/^.*?(?=Vocabulary pages:)/, '') : ''); if (/act strategy/.test(wl)) t += ' Skip the ACT strategy; students do the regular bell work question.'; }
       else if (/^vocabulary/.test(wl)) { t = 'Write the terms (in the Students column) on the whiteboard.'; s = d; }
       else if (wl === 'notes') { t = 'Students watch the lesson video on their own device (Links below, also on Canvas) and copy the notes. Walk around and check notebooks.'; s = 'Watch the lesson video for ' + d + ' on their device, pausing to copy each example into their notebook.'; }
       else if (wl === 'stations') { t = 'Skip the teacher station and the rotation. Students work quietly instead. Hand out paper copies to anyone who wants one.'; s = (d.match(/finish ([^;]*)/) ? 'Finish ' + d.match(/finish ([^;]*)/)[1] + '. ' : '') + 'On MyOpenMath (Canvas) or the paper copy.'; }
