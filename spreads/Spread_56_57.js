@@ -56,7 +56,7 @@
     '<text class="t-hand" x="' + CX + '" y="' + (CY - 4) + '" font-size="18" text-anchor="middle">Glue</text>' +
     '<text class="t-hand" x="' + CX + '" y="' + (CY + 17) + '" font-size="18" text-anchor="middle">Here</text>' +
     '<text class="t-body t-note" x="395" y="1169" font-size="23" text-anchor="middle">(Additional sheet goes on top)</text>' +
-    '<text class="t-body" x="714" y="1169" font-size="25">56</text>';
+    '<text class="t-body" x="714" y="1169" font-size="25">58</text>';
 
   /* ---------- page 57 ---------- */
   var X = 792;
@@ -69,7 +69,7 @@
     '<text class="t-math" x="' + (X + 25) + '" y="394" font-size="60" textLength="437" lengthAdjust="spacingAndGlyphs">(<tspan class="v">a</tspan> + <tspan class="v">b</tspan>)(<tspan class="v">c</tspan> + <tspan class="v">d</tspan>) =</text>' +
     '<text class="t-body" x="' + (X + 395) + '" y="1074" font-size="60" text-anchor="middle" textLength="523" lengthAdjust="spacingAndGlyphs">Binomial × Binomial</text>' +
     '<text class="t-body t-note" x="' + (X + 395) + '" y="1169" font-size="23" text-anchor="middle">(Additional sheet goes on top)</text>' +
-    '<text class="t-body" x="' + (X + 714) + '" y="1169" font-size="25">57</text>';
+    '<text class="t-body" x="' + (X + 714) + '" y="1169" font-size="25">59</text>';
 
   var surfaces = [
     { id: 'p56', kind: 'page', page: 'L', x: 0, y: 0, w: 792, h: 1224, art: p56 },

@@ -405,49 +405,49 @@
     "n": 1,
     "en": "Linear equation",
     "es": "ecuación lineal",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 2,
     "en": "Slope",
     "es": "pendiente",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 3,
     "en": "x-intercept",
     "es": "intersección con el eje x",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 4,
     "en": "y-intercept",
     "es": "intersección con el eje y",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 5,
     "en": "Slope-intercept form",
     "es": "forma pendiente-intersección",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 6,
     "en": "Standard form",
     "es": "forma estándar",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 7,
     "en": "Horizontal line",
     "es": "recta horizontal",
-    "pp": 40
+    "pp": 42
    },
    {
     "n": 8,
     "en": "Vertical line",
     "es": "recta vertical",
-    "pp": 40
+    "pp": 42
    }
   ]
  },
@@ -492,19 +492,19 @@
     "n": 9,
     "en": "Point-slope form",
     "es": "forma punto-pendiente",
-    "pp": 42
+    "pp": 44
    },
    {
     "n": 10,
     "en": "Parallel lines",
     "es": "rectas paralelas",
-    "pp": 46
+    "pp": 48
    },
    {
     "n": 11,
     "en": "Perpendicular lines",
     "es": "rectas perpendiculares",
-    "pp": 46
+    "pp": 48
    }
   ]
  },
@@ -549,25 +549,25 @@
     "n": 12,
     "en": "System of equations",
     "es": "sistema de ecuaciones",
-    "pp": 48
+    "pp": 50
    },
    {
     "n": 13,
     "en": "Solution of a system",
     "es": "solución de un sistema",
-    "pp": 48
+    "pp": 50
    },
    {
     "n": 14,
     "en": "Substitution",
     "es": "sustitución",
-    "pp": 50
+    "pp": 52
    },
    {
     "n": 15,
     "en": "Elimination",
     "es": "eliminación",
-    "pp": 50
+    "pp": 52
    }
   ]
  },
@@ -661,49 +661,49 @@
     "n": 1,
     "en": "Polynomial",
     "es": "polinomio",
-    "pp": 56
+    "pp": 58
    },
    {
     "n": 2,
     "en": "Prime number",
     "es": "número primo",
-    "pp": 58
+    "pp": 60
    },
    {
     "n": 3,
     "en": "Factors",
     "es": "factores",
-    "pp": 58
+    "pp": 60
    },
    {
     "n": 4,
     "en": "Divisor",
     "es": "divisor",
-    "pp": 58
+    "pp": 60
    },
    {
     "n": 5,
     "en": "Greatest common factor (GCF)",
     "es": "máximo factor común",
-    "pp": 58
+    "pp": 60
    },
    {
     "n": 6,
     "en": "Factor by grouping",
     "es": "factorizar por agrupación",
-    "pp": 60
+    "pp": 62
    },
    {
     "n": 7,
     "en": "Trinomial",
     "es": "trinomio",
-    "pp": 62
+    "pp": 64
    },
    {
     "n": 8,
     "en": "Difference of squares",
     "es": "diferencia de cuadrados",
-    "pp": 70
+    "pp": 72
    }
   ]
  },
@@ -744,25 +744,25 @@
     "n": 9,
     "en": "Quadratic equation",
     "es": "ecuación cuadrática",
-    "pp": 72
+    "pp": 74
    },
    {
     "n": 10,
     "en": "Square root property",
     "es": "propiedad de la raíz cuadrada",
-    "pp": 72
+    "pp": 74
    },
    {
     "n": 11,
     "en": "Roots / zeros",
     "es": "raíces / ceros",
-    "pp": 74
+    "pp": 76
    },
    {
     "n": 12,
     "en": "Zero product property",
     "es": "propiedad del producto cero",
-    "pp": 74
+    "pp": 76
    }
   ]
  },
@@ -803,25 +803,25 @@
     "n": 13,
     "en": "Completing the square",
     "es": "completar el cuadrado",
-    "pp": 78
+    "pp": 80
    },
    {
     "n": 14,
     "en": "Quadratic formula",
     "es": "fórmula cuadrática",
-    "pp": 80
+    "pp": 82
    },
    {
     "n": 15,
     "en": "Discriminant",
     "es": "discriminante",
-    "pp": 82
+    "pp": 84
    },
    {
     "n": 16,
     "en": "Real numbers",
     "es": "números reales",
-    "pp": 82
+    "pp": 84
    }
   ]
  },
@@ -866,25 +866,25 @@
     "n": 17,
     "en": "Vertex",
     "es": "vértice",
-    "pp": 84
+    "pp": 86
    },
    {
     "n": 18,
     "en": "Axis of symmetry",
     "es": "eje de simetría",
-    "pp": 84
+    "pp": 86
    },
    {
     "n": 19,
     "en": "Maximum",
     "es": "máximo",
-    "pp": 84
+    "pp": 86
    },
    {
     "n": 20,
     "en": "Minimum",
     "es": "mínimo",
-    "pp": 84
+    "pp": 86
    }
   ]
  },
@@ -937,61 +937,61 @@
     "n": 1,
     "en": "Relation",
     "es": "relación",
-    "pp": 92
+    "pp": 96
    },
    {
     "n": 2,
     "en": "Function",
     "es": "función",
-    "pp": 92
+    "pp": 96
    },
    {
     "n": 3,
     "en": "Input",
     "es": "entrada",
-    "pp": 92
+    "pp": 96
    },
    {
     "n": 4,
     "en": "Output",
     "es": "salida",
-    "pp": 92
+    "pp": 96
    },
    {
     "n": 5,
     "en": "Vertical line test",
     "es": "prueba de la recta vertical",
-    "pp": 92
+    "pp": 96
    },
    {
     "n": 6,
     "en": "Discrete",
     "es": "discreta",
-    "pp": 94
+    "pp": 98
    },
    {
     "n": 7,
     "en": "Continuous",
     "es": "continua",
-    "pp": 94
+    "pp": 98
    },
    {
     "n": 8,
     "en": "Sequence",
     "es": "sucesión",
-    "pp": 94
+    "pp": 98
    },
    {
     "n": 9,
     "en": "Domain",
     "es": "dominio",
-    "pp": 96
+    "pp": 100
    },
    {
     "n": 10,
     "en": "Range",
     "es": "rango",
-    "pp": 96
+    "pp": 100
    }
   ]
  },
@@ -1032,13 +1032,13 @@
     "n": 11,
     "en": "Function notation",
     "es": "notación de función",
-    "pp": 98
+    "pp": 102
    },
    {
     "n": 12,
     "en": "Composite function",
     "es": "función compuesta",
-    "pp": 104
+    "pp": 108
    }
   ]
  },
@@ -1083,13 +1083,13 @@
     "n": 13,
     "en": "Increasing",
     "es": "creciente",
-    "pp": 110
+    "pp": 114
    },
    {
     "n": 14,
     "en": "Decreasing",
     "es": "decreciente",
-    "pp": 110
+    "pp": 114
    }
   ]
  },

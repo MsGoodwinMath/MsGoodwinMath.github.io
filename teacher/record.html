@@ -98,6 +98,7 @@
 <script src="/vendor/firebase-auth-compat.js"></script>
 <script src="/vendor/firebase-database-compat.js"></script>
 <script src="/firebase-config.js"></script>
+<script src="/pagenums.js"></script>
 <script src="/vendor/webm-muxer.js"></script>
 <script>
 (function () {
@@ -155,11 +156,11 @@
     ]).then(function (r) {
       DBL = r[1] || {};
       var map = {};
-      (r[0] || []).forEach(function (l) { map[l.slug] = { slug: l.slug, title: l.title, group: l.group, pages: l.pages, file: l.file, spread: l.spread || '', builtIn: true }; });
+      (r[0] || []).forEach(function (l) { map[l.slug] = { slug: l.slug, title: l.title, group: l.group, pages: NBPages.range(l.pages), file: l.file, spread: l.spread || '', builtIn: true }; });
       Object.keys(DBL).forEach(function (slug) {
         var e = DBL[slug] || {}, cur = map[slug] || { slug: slug };
-        if (e.size) { cur.title = e.title || slug; cur.group = e.group; cur.pages = e.pages; cur.db = true; }
-        else { if (e.title) cur.title = e.title; if (e.group) cur.group = e.group; if (e.pages != null) cur.pages = e.pages; }
+        if (e.size) { cur.title = e.title || slug; cur.group = e.group; cur.pages = NBPages.pages(e); cur.db = true; }
+        else { if (e.title) cur.title = e.title; if (e.group) cur.group = e.group; if (e.pages != null) cur.pages = NBPages.pages(e); }
         if (e.spread) cur.spread = e.spread;
         cur.hidden = !!e.hidden;
         if (cur.title) map[slug] = cur;
@@ -651,7 +652,8 @@
         '<label for="svSlug">Link name</label><input id="svSlug" value="' + esc(m.slug) + '">' +
         '<label for="svTitle">Title students see</label><input id="svTitle" value="' + esc(m.title) + '">' +
         '<label for="svGroup">SLO group</label><input id="svGroup" value="' + esc(m.group || '') + '">' +
-        '<label for="svPages">Notebook pages</label><input id="svPages" value="' + esc(m.pages || '') + '">'
+        '<label for="svPages">Notebook pages</label><input id="svPages" value="' + esc(m.pages || '') + '">' +
+        '<label for="svNum">Page numbers in this file</label><select id="svNum"><option value="2">New (2.1 starts on p. 42)</option><option value="1">Old (2.1 started on p. 40)</option></select>'
         : '<p>Students will hear your recordings in <b>' + esc(m.title) + '</b> as soon as it saves.</p>') +
       (missing ? '<div class="msg info">' + missing + ' clip' + (missing === 1 ? ' has' : 's have') + ' no audio yet. They\'ll play silently with captions until you record them.</div>' : '') +
       '<div id="svMsg"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="svNo" type="button">Cancel</button><button class="btn primary" id="svGo" type="button">Save</button></div></div>';
@@ -665,6 +667,8 @@
         title = $('#svTitle').value.trim(); group = $('#svGroup').value.trim() || 'More lessons'; pages = $('#svPages').value.trim();
         if (!slug || !title) { $('#svMsg').innerHTML = '<div class="msg err">Give it a link name and a title.</div>'; return; }
       }
+      var nv = m.fromFile ? +$('#svNum').value : 0;
+      if (nv === 1 && pages === (m.pages || '')) pages = NBPages.range(pages);
       var go = $('#svGo'); go.disabled = true; go.textContent = 'Building…';
       buildLesson().then(function (text) {
         if (text.length > MAX) throw new Error('The lesson is ' + mb(text.length) + ' with your audio. The limit is 9.5 MB. Download the file and send it to Claude to shrink.');
@@ -672,6 +676,7 @@
         var info = lessonInfo(text);
         return db.ref('content/lessonFiles/' + slug).set(text).then(function () {
           var e = { title: title, group: group || info.group, pages: pages || '', parts: info.parts, rec: recOf(text), size: text.length, file: fileName(), updated: firebase.database.ServerValue.TIMESTAMP, override: null };
+          e.pv = 2; if (nv) e.nv = nv;
           if (m.spread) e.spread = m.spread;
           return db.ref('content/lessons/' + slug).update(e);
         }).then(function () { return text; });

@@ -113,14 +113,14 @@
   }
   function allLessons() {
     var map = {};
-    S.hostedLessons.forEach(function (l) { map[l.slug] = { slug: l.slug, title: l.title, group: l.group, pages: l.pages, builtIn: true }; });
+    S.hostedLessons.forEach(function (l) { map[l.slug] = { slug: l.slug, title: l.title, group: l.group, pages: NBPages.range(l.pages), builtIn: true }; });
     Object.keys(S.dbLessons).forEach(function (slug) {
       var e = S.dbLessons[slug] || {}, cur = map[slug] || { slug: slug, builtIn: false };
-      if (e.size) { cur.title = e.title || slug; cur.group = e.group; cur.pages = e.pages; cur.uploaded = e.updated || 1; cur.size = e.size; }
+      if (e.size) { cur.title = e.title || slug; cur.group = e.group; cur.pages = NBPages.pages(e); cur.uploaded = e.updated || 1; cur.size = e.size; }
       else if (cur.builtIn) {
         if (e.title) cur.title = e.title;
         if (e.group) cur.group = e.group;
-        if (e.pages != null) cur.pages = e.pages;
+        if (e.pages != null) cur.pages = NBPages.pages(e);
         if (e.override) cur.edited = true;
       }
       cur.spread = e.spread || '';
@@ -156,7 +156,7 @@
       }
     });
     c.objectives.forEach(function (o) { (o.spreads || []).forEach(function (id) { c.spreads.forEach(function (s) { if (s.id === id && !s.obj) s.obj = o.id; }); }); });
-    return c;
+    return NBPages.spreads(c);
   }
   function objLabel(o) { return /^\d/.test(o.id) ? 'SLO ' + o.id + ' – ' + o.name : o.name; }
   function sloOptions(c, sel) {
@@ -379,7 +379,7 @@
     return '<div class="row2"><div><label class="f" for="lfTitle">Title students see</label><input type="text" id="lfTitle" value="' + esc(info.title || '') + '"></div>' +
       '<div><label class="f" for="lfObj">SLO</label><select id="lfObj"><option value="">(none: put under “More lessons”)</option>' + sloOptions(c, oid) + '</select></div></div>' +
       '<div class="row2"><div><label class="f" for="lfCard">Show it on this notebook card</label><select id="lfCard">' + cards + '</select></div>' +
-      '<div><label class="f" for="lfPages">Notebook pages <span class="muted" style="font-weight:400">(optional, like 72–73)</span></label><input type="text" id="lfPages" value="' + esc(info.pages || '') + '"></div></div>' +
+      '<div><label class="f" for="lfPages">Notebook pages <span class="muted" style="font-weight:400">(optional, like 74–75)</span></label><input type="text" id="lfPages" value="' + esc(info.pages || '') + '"></div></div>' +
       '<p class="note">The lesson’s <b>Video / Slides</b> button goes on the card you pick. “Automatic” uses the notebook pages.</p>';
   }
   function readLessonFields(orig) {
@@ -387,7 +387,7 @@
     var group = !oid ? 'More lessons' : (objIdOf(orig.group) === oid ? orig.group : oid + ' ' + (o ? o.name : ''));
     var spread = $('#lfCard').value;
     var pages = $('#lfPages').value.trim().replace(/\s*-\s*/, '–');
-    if (!pages && spread && /^\d/.test(spread)) pages = spread.replace('-', '–');
+    if (!pages && spread && /^\d/.test(spread)) pages = NBPages.label(spread) || spread;
     if (spread && !oid) { c.objectives.forEach(function (x) { if ((x.spreads || []).indexOf(spread) >= 0 && !oid) { oid = x.id; group = x.id + ' ' + x.name; } }); }
     return { title: $('#lfTitle').value.trim(), group: group, pages: pages, spread: spread };
   }
@@ -402,6 +402,7 @@
       lessonFieldsHtml(d.info) +
       (d.edit ? '<p class="note">Link: <span class="link">' + esc(ORIGIN + '/lessons/?lesson=' + d.slug) + '</span></p>'
         : '<label class="f" for="lesSlug">Link name</label><input type="text" id="lesSlug" value="' + esc(d.slug) + '" spellcheck="false">' +
+          '<label class="f" for="lesNum">Page numbers in this file</label><select id="lesNum"><option value="2">New (2.1 starts on p. 42)</option><option value="1">Old (2.1 started on p. 40)</option></select>' +
           '<p class="note" id="lesLink"></p><div id="lesWhat"></div>') +
       '<div class="actions"><button class="btn primary" id="lesGo">' + (d.edit ? 'Save' : 'Upload lesson') + '</button><button class="btn" id="lesCancel">Cancel</button></div><div id="lesMsg"></div></div>';
     box.innerHTML = html;
@@ -419,22 +420,25 @@
         $('#lesGo').disabled = !slug;
       };
       slugIn.oninput = upd; upd();
+      var orig = d.info.pages || '';   // keep the pages box in the new numbers
+      $('#lesNum').onchange = function () { var box2 = $('#lfPages'); if (box2.value.trim() === orig || box2.value.trim() === NBPages.range(orig)) box2.value = this.value === '1' ? NBPages.range(orig) : orig; };
     }
     $('#lesGo').onclick = function () {
       var f = readLessonFields(d.info);
       if (!f.title) { $('#lesMsg').innerHTML = '<div class="msg err">Give the lesson a title.</div>'; $('#lfTitle').focus(); return; }
       var slug = d.slug.replace(/-+$/, ''); if (!slug) return;
+      var nv = $('#lesNum') ? +$('#lesNum').value : 0;
       var form = $('#lessonForm'); form.dataset.busy = '1';
       var go = $('#lesGo'); go.disabled = true; go.textContent = d.edit ? 'Saving…' : 'Uploading ' + mb(d.text.length) + '…';
       var link = ORIGIN + '/lessons/?lesson=' + slug;
       var job;
       if (d.edit) {
-        var upd2 = { title: f.title, group: f.group, pages: f.pages, spread: f.spread || null, updatedInfo: firebase.database.ServerValue.TIMESTAMP };
+        var upd2 = { title: f.title, group: f.group, pages: f.pages, pv: 2, spread: f.spread || null, updatedInfo: firebase.database.ServerValue.TIMESTAMP };
         if (!d.uploaded) upd2.override = true;
         job = db.ref('content/lessons/' + slug).update(upd2);
       } else {
         job = db.ref('content/lessonFiles/' + slug).set(d.text).then(function () {
-          return db.ref('content/lessons/' + slug).set({ title: f.title, group: f.group, pages: f.pages, spread: f.spread || null, parts: d.info.parts,
+          return db.ref('content/lessons/' + slug).set({ title: f.title, group: f.group, pages: f.pages, pv: 2, nv: nv, spread: f.spread || null, parts: d.info.parts,
             size: d.text.length, file: d.name, updated: firebase.database.ServerValue.TIMESTAMP });
         });
       }
@@ -499,8 +503,8 @@
     panel.querySelectorAll('[data-pundo]').forEach(function (b) {
       b.onclick = function () {
         var id = b.dataset.pundo, s = spreadById[id] || {};
-        var msg = s.builtIn ? 'Undo your changes to pages ' + id + '? The built-in version, title and SLO come back. Ink stays.'
-          : 'Remove pages ' + id + ' from the notebook? Ink on them is kept in case you add them again.';
+        var msg = s.builtIn ? 'Undo your changes to pages ' + (s.label || id) + '? The built-in version, title and SLO come back. Ink stays.'
+          : 'Remove pages ' + (s.label || id) + ' from the notebook? Ink on them is kept in case you add them again.';
         if (!confirm(msg)) return;
         var upd = {}; upd['spreads/' + safeKey(id)] = null;
         if (s.uploaded && s.file) upd['files/' + safeKey(s.file)] = null;
@@ -521,14 +525,30 @@
       (s.edited ? '<button class="btn small danger" data-pundo="' + esc(s.id) + '">' + (s.builtIn ? 'Undo changes' : 'Remove') + '</button>' : '') + '</td></tr>';
   }
 
+  /* A page file numbered the new way (what Canva prints now): store it under the spread's permanent ID. See /pagenums.js. */
+  function useNew(p) {
+    var id = NBPages.idFor(p.id);
+    if (id === null) return { error: 'pages ' + p.label + ' are a unit divider. Dividers aren\'t kept in the online notebook.' };
+    if (id === p.id) return Object.assign({}, p, { numbering: 2, label: NBPages.label(id) || p.label });
+    var q = p.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var code = p.code.replace(new RegExp('(\\bid\\s*:\\s*[\'"])' + q + '([\'"])'), function (m, a, b) { return a + id + b; });
+    var n = parseSpread(code);
+    if (n.error || n.id !== id) return { error: 'the page numbers couldn\'t be read. Ask Claude for a fresh copy.' };
+    return Object.assign(n, { numbering: 2, label: NBPages.label(id) || n.label, title: n.title || p.title });
+  }
+
   function pickPage(file, expectId) {
     S.flashP = '';
     var reader = new FileReader();
     reader.onload = function () {
       var p = parseSpread(reader.result);
       if (p.error) return showPageDraft({ error: file.name + ': ' + p.error });
-      if (expectId && p.id !== expectId) return showPageDraft({ error: file.name + ' is pages ' + p.label + ', not ' + expectId.replace(/-/g, '–') + '. Pick the file for ' + expectId.replace(/-/g, '–') + ', or add this one as its own pages.' });
+      if (expectId && p.id !== expectId && NBPages.idFor(p.id) === expectId) p = useNew(p);
+      else if (expectId) p.numbering = 1;
+      if (p.error) return showPageDraft({ error: file.name + ': ' + p.error });
+      if (expectId && p.id !== expectId) return showPageDraft({ error: file.name + ' is pages ' + p.label + ', not ' + (NBPages.label(expectId) || expectId) + '. Pick the file for ' + (NBPages.label(expectId) || expectId) + ', or add this one as its own pages.' });
       if (p.code.length > MAX) return showPageDraft({ error: file.name + ' is too large (' + mb(p.code.length) + ').' });
+      if (!p.numbering) { var raw = p; p = useNew(p); if (p.error) return showPageDraft({ error: file.name + ': ' + p.error }); p.raw = raw; }
       p.name = file.name;
       showPageDraft(p);
     };
@@ -546,12 +566,20 @@
       c.objectives.forEach(function (o) { (o.spreads || []).forEach(function (id) { if (firstPage(id) < firstPage(d.id) && (!best || firstPage(id) > firstPage(best.id))) best = { id: id, obj: o.id }; }); });
       guessObj = best ? best.obj : '';
     }
-    box.innerHTML = '<div class="preview"><dl class="facts"><dt>File</dt><dd>' + esc(d.name) + '</dd><dt>Pages</dt><dd><b>' + esc(d.label) + '</b></dd></dl>' +
+    box.innerHTML = '<div class="preview"><dl class="facts"><dt>File</dt><dd>' + esc(d.name) + '</dd><dt>Pages</dt><dd><b>' + esc(NBPages.label(d.id) || d.label) + '</b></dd></dl>' +
+      (d.raw ? '<label class="f" for="pgNum">Page numbers in this file</label><select id="pgNum"><option value="2">New (2.1 starts on p. 42)</option><option value="1">Old (2.1 started on p. 40)</option></select>' : '') +
       (ex ? '<div class="msg info">These pages are already in the notebook. This <b>replaces</b> them. Ink stays.</div>' : '<div class="msg info">These are <b>new pages</b>.</div>') +
       '<div class="row2"><div><label class="f" for="pgTitle">Title students see</label><input type="text" id="pgTitle" value="' + esc(d.title || (ex ? ex.title || '' : '')) + '" placeholder="e.g. Quadratic Formula">' +
         (d.title ? '<p class="muted" style="margin:4px 0 0;font-size:12px">Filled in from the file.' + (ex && ex.title && ex.title !== d.title ? ' It was “' + esc(ex.title) + '”.' : '') + ' You can change it.</p>' : '') + '</div>' +
       '<div><label class="f" for="pgObj">SLO</label><select id="pgObj">' + sloOptions(c, guessObj) + '</select></div></div>' +
       '<div class="actions"><button class="btn primary" id="pgGo">' + (ex ? 'Replace pages' : 'Add pages') + '</button><button class="btn" id="pgCancel">Cancel</button></div><div id="pgMsg"></div></div>';
+    if (d.raw) {
+      $('#pgNum').value = String(d.numbering);
+      $('#pgNum').onchange = function () {
+        var n = this.value === '1' ? Object.assign({}, d.raw, { numbering: 1 }) : useNew(d.raw);
+        n.raw = d.raw; n.name = d.name; showPageDraft(n);
+      };
+    }
     $('#pgCancel').onclick = function () { S.draftPage = null; box.innerHTML = ''; };
     $('#pgGo').onclick = function () {
       var title = $('#pgTitle').value.trim(), obj = $('#pgObj').value;
@@ -561,11 +589,11 @@
       var file = (ex && ex.uploaded && ex.file) || ('Spread_' + d.id.replace(/[^A-Za-z0-9]+/g, '_'));
       var upd = {};
       upd['files/' + safeKey(file)] = d.code;
-      upd['spreads/' + safeKey(d.id)] = { label: d.label, title: title, obj: obj, file: file, src: 'db', size: d.code.length, updated: firebase.database.ServerValue.TIMESTAMP };
+      upd['spreads/' + safeKey(d.id)] = { label: NBPages.label(d.id) || d.label, title: title, obj: obj, file: file, src: 'db', size: d.code.length, updated: firebase.database.ServerValue.TIMESTAMP };
       db.ref('content').update(upd).then(function () {
         form.dataset.busy = ''; S.draftPage = null;
         var link = ORIGIN + '/?obj=' + encodeURIComponent(obj) + '&spread=' + encodeURIComponent(d.id);
-        S.flashP = '<div class="msg ok">Saved pages ' + esc(d.label) + '. Students see them now. Link: <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></div>';
+        S.flashP = '<div class="msg ok">Saved pages ' + esc(NBPages.label(d.id) || d.label) + '. Students see them now. Link: <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></div>';
         render();
       }).catch(function (err) {
         form.dataset.busy = ''; go.disabled = false; go.textContent = ex ? 'Replace pages' : 'Add pages';

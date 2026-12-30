@@ -35,6 +35,7 @@
   <script src="/vendor/firebase-app-compat.js"></script>
   <script src="/vendor/firebase-database-compat.js"></script>
   <script src="/firebase-config.js"></script>
+  <script src="/pagenums.js"></script>
   <script>
   (function () {
     var BASE = '/lessons/';
@@ -48,17 +49,18 @@
     }
     var firstPage = function (l) { var n = parseInt(l.pages, 10); return isNaN(n) ? 9999 : n; };
     function mergeLessons(base, extra) {
-      var list = (base || []).slice();
+      var list = (base || []).slice(), P = function (ps) { return (ps || []).map(function (p) { return { v: p.v, t: p.t, p: NBPages.text(p.p) }; }); };
+      list.forEach(function (l) { l.pages = NBPages.range(l.pages); l.parts = P(l.parts); });
       Object.keys(extra || {}).forEach(function (slug) {
         var e = extra[slug] || {};
         var base0 = list.filter(function (l) { return l.slug === slug; })[0];
         list = list.filter(function (l) { return l.slug !== slug; });
         if (e.hidden) return;
-        if (e.size) { list.push({ slug: slug, title: e.title || slug, group: e.group || 'More lessons', pages: e.pages || '', parts: e.parts || [], src: 'db', spread: e.spread || '' }); return; }
+        if (e.size) { list.push({ slug: slug, title: e.title || slug, group: e.group || 'More lessons', pages: NBPages.pages(e) || '', parts: e.nv === 2 ? e.parts || [] : P(e.parts), nv: e.nv, src: 'db', spread: e.spread || '' }); return; }
         if (base0) {   // a built-in lesson with edited details
           if (e.title) base0.title = e.title;
           if (e.group) base0.group = e.group;
-          if (e.pages != null) base0.pages = e.pages;
+          if (e.pages != null) base0.pages = NBPages.pages(e);
           if (e.spread) base0.spread = e.spread;
           list.push(base0);
         }
@@ -102,7 +104,7 @@
         c.spreads.push({ id: id, label: e.label || id });
         c.objectives.forEach(function (o) { if (o.id === e.obj && (o.spreads || []).indexOf(id) < 0) (o.spreads = o.spreads || []).push(id); });
       });
-      return c;
+      return NBPages.spreads(c);
     }
     /* The class notebook spread that holds a lesson's first page, e.g. "/?obj=3.2&spread=72-73". */
     function notebookLink(l) {
@@ -111,7 +113,7 @@
       var sp = l && l.spread ? cfg.spreads.filter(function (x) { return x.id === l.spread; })[0] || null : null;
       if (!sp && !r) return null;
       cfg.spreads.forEach(function (s) {
-        var m = String(s.id).match(/^(\d+)(?:-(\d+))?$/);
+        var m = /^\d/.test(s.id) && String(s.label || '').match(/^(\d+)(?:–(\d+))?$/);
         if (m && !sp && r && r[0] >= +m[1] && r[0] <= +(m[2] || m[1])) sp = s;
       });
       if (!sp) return null;
@@ -400,7 +402,7 @@
             ';window.LESSON_LINK=' + safeJson(location.origin + BASE + '?lesson=' + current.slug + '&view=') +
             ';window.LESSON_LIST=' + safeJson(LESSONS.map(function (l) { return { slug: l.slug, title: l.title, group: l.group }; })) +
             ';window.LESSON_CURRENT=' + safeJson(current.slug) + ';<\/script>';
-          var html = res[0];
+          var html = current.nv === 2 ? res[0] : NBPages.text(res[0]);   // older lessons say the old page numbers
           html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + boot; }) : boot + html;
           frame.srcdoc = html;
           frame.hidden = false;

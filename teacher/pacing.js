@@ -73,6 +73,7 @@
     D.version = SEED.version; save('version', SEED.version);
     return { changed: changed, kept: kept };
   }
+  var renumbering = false;
   function start() {
     checkSeed();
     loadResources().then(function () { var a = document.activeElement; if (D && !(a && a.tagName === 'INPUT' && view.contains(a))) render(); });
@@ -87,6 +88,17 @@
       }
       ORDER.forEach(function (k) { if (v.classes[k]) v.classes[k].rows = (v.classes[k].rows || []).filter(Boolean); });
       v.noSchool = (v.noSchool || []).filter(Boolean);
+      if (v.pageNum !== 2) {   // plan saved before the unit dividers: move its page numbers once (see /pagenums.js)
+        ORDER.forEach(function (k) { if (v.classes[k]) v.classes[k].rows.forEach(NBPages.row); });
+        if (!renumbering) {
+          renumbering = true;
+          REF.transaction(function (d) {
+            if (!d || !d.classes || d.pageNum === 2) return d;
+            Object.keys(d.classes).forEach(function (k) { var rows = d.classes[k].rows || []; Object.keys(rows).forEach(function (i) { NBPages.row(rows[i]); }); });
+            d.pageNum = 2; return d;
+          }).catch(function () { renumbering = false; });
+        }
+      }
       var first = !D; D = v;
       var a = document.activeElement;
       if (first || !(a && a.tagName === 'INPUT' && view.contains(a))) render();
@@ -136,16 +148,16 @@
       (r[0].units || []).forEach(function (u) { RES.units[u.id] = u.name; });
       (r[0].spreads || []).forEach(function (sp) { RES.spreads[sp.id] = sp.title || sp.label || sp.id; });
       Object.keys(r[2]).forEach(function (k) { var sp = r[2][k] || {}; var id = k.replace(/_/g, '-'); if (sp.hidden) delete RES.spreads[id]; else if (sp.title) RES.spreads[id] = sp.title; });
-      (r[1] || []).forEach(function (l) { if (l.pages) RES.lessons[nd(l.pages)] = { slug: l.slug, title: l.title }; });
-      Object.keys(r[3]).forEach(function (slug) { var l = r[3][slug] || {}; if (l.hidden) { Object.keys(RES.lessons).forEach(function (pg) { if (RES.lessons[pg].slug === slug) delete RES.lessons[pg]; }); } else if (l.pages) RES.lessons[nd(l.pages)] = { slug: slug, title: l.title || slug }; });
+      (r[1] || []).forEach(function (l) { if (l.pages) RES.lessons[nd(NBPages.range(l.pages))] = { slug: l.slug, title: l.title }; });
+      Object.keys(r[3]).forEach(function (slug) { var l = r[3][slug] || {}; if (l.hidden) { Object.keys(RES.lessons).forEach(function (pg) { if (RES.lessons[pg].slug === slug) delete RES.lessons[pg]; }); } else if (l.pages) RES.lessons[nd(NBPages.pages(l))] = { slug: slug, title: l.title || slug }; });
     });
   }
   function autoLinks(plan) {
     var out = [], re = /pp?\.\s*(\d+)\s*[\u2013\u2014-]\s*(\d+)/g, m;
     while ((m = re.exec(plan || ''))) {
-      var id = m[1] + '-' + m[2];
-      if (RES.spreads[id]) out.push({ k: 'nb', t: 'pp. ' + m[1] + '\u2013' + m[2], u: '/?spread=' + id, title: 'Notebook: ' + RES.spreads[id] });
-      var ls = RES.lessons[id];
+      var shown = m[1] + '-' + m[2], id = NBPages.idFor(shown);   // links use the spread's permanent ID
+      if (id && RES.spreads[id]) out.push({ k: 'nb', t: 'pp. ' + m[1] + '\u2013' + m[2], u: '/?spread=' + id, title: 'Notebook: ' + RES.spreads[id] });
+      var ls = RES.lessons[shown];
       if (ls) out.push({ k: 'vid', t: 'Lesson', u: '/lessons/?lesson=' + encodeURIComponent(ls.slug), title: 'Lesson video: ' + ls.title });
     }
     if (isIntro(plan)) out.push({ k: 'nb', t: 'First-day printables', u: '/teacher/first-day/', title: 'First day: seat cards, By the numbers cards, scavenger hunt, pre-assessments' });

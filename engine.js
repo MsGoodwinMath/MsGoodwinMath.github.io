@@ -7,7 +7,16 @@
   var NB = window.NB = window.NB || {};
   NB.spreads = NB.spreads || {};
   NB.spreadOrder = NB.spreadOrder || [];
-  NB.registerSpread = function (def) { if (!NB.spreads[def.id]) NB.spreadOrder.push(def.id); NB.spreads[def.id] = def; };
+  NB.registerSpread = function (def) {
+    var l = window.NBPages && NBPages.label(def.id), n = l ? l.split('–') : [];
+    if (l && l !== String(def.id).replace('-', '–')) {   // renumbered pages: see pagenums.js
+      var bySide = {}; (def.pages || []).forEach(function (p, i) { if (n[i]) { p.num = +n[i]; bySide[p.side] = n[i]; } });
+      (def.surfaces || []).forEach(function (s) {   // cover the old number printed in the page picture
+        if (s.kind !== 'page' || !bySide[s.page] || typeof s.art !== 'string' || s.art.indexOf('<image') < 0) return;
+        s.art += '<rect x="' + (s.x + 700) + '" y="1147" width="62" height="30" fill="#fff"/><text x="' + (s.x + 728) + '" y="1169" text-anchor="middle" font-family="Quicksand, Lexend, sans-serif" font-size="20" font-weight="500" fill="#000">' + bySide[s.page] + '</text>';
+      });
+    }
+    if (!NB.spreads[def.id]) NB.spreadOrder.push(def.id); NB.spreads[def.id] = def; };
 
   /* ---------------- geometry helpers for spread authors ---------------- */
   function f1(n) { return Math.round(n * 10) / 10; }
